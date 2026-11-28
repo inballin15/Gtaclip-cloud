@@ -397,11 +397,11 @@
    }
   ]
  },
- "updated": "2026-11-28T18:03:12Z",
+ "updated": "2026-11-28T18:08:44Z",
  "paused": true,
  "switched_at": "2026-11-27T16:56:58Z",
  "postnow": [],
- "next_slot": "2026-11-28T18:07:00Z",
+ "next_slot": "2026-11-28T21:07:00Z",
  "up_next": null,
  "videos": [
   {
@@ -4363,6 +4363,6 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-11-28T18:03:12Z",
+ "stats_updated": "2026-11-28T18:08:44Z",
  "log": []
 }
