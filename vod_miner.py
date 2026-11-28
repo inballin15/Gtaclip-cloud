@@ -126,7 +126,7 @@ def main() -> None:
                 except Exception as e:  # noqa: BLE001
                     chat = None
                     log(f"chat skipped: {e}")
-                moments = viral.find_moments(audio, max_clips=PER_CHUNK, log=log, streamer=s.get("name", login), chat=chat)
+                moments = viral.find_moments(audio, max_clips=int(s.get("vod_per_chunk", PER_CHUNK)), log=log, streamer=s.get("name", login), chat=chat)
             except Exception as e:  # noqa: BLE001
                 log(f"{login}: VOD audio failed {str(e)[:150]}")
                 shutil.rmtree(tmp, ignore_errors=True)

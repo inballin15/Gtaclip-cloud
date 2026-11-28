@@ -65,6 +65,7 @@ KEEP_UPLOAD_HOURS = 48   # clips made from your own uploads stay 2 days
 NOCAM_MIN_VIEWS = 200   # no-webcam clips are only kept (full-screen gameplay) when 200+ people already watched them
 KEEP_EDITED_HOURS = 7 * 24   # clips YOU edited (layout / words) stay a week, and never lose their spot (Nov 26)
 KEEP_NEW_HOURS = 36      # clips stay postable for 36 h after they were clipped (Nov 23: quality over newest)
+PROVEN_VIEWS = 75   # a Twitch clip this many people watched isn't removed just because its words look empty (Nov 28)
 REPLACE_QUEUE_EACH_RUN = False   # (the old all-at-once swap stays off - see REPLACE_MIN_NEW)
 REPLACE_MIN_NEW = 5   # once 5+ finished clips under REPLACE_AGE_H old are ready, older stream clips leave the queue
 PER_STREAMER_MAX = 5   # most clips one streamer can have waiting in the queue (their best ones)
@@ -3514,7 +3515,14 @@ def main() -> None:
                 if not c:
                     continue
                 c.update(viral=r["score"], viral_why=r["why"], viral_verdict=r["verdict"])
-                if r["score"] <= 10 and not c.get("hook_by_user") and not c.get("post_now") and c.get("source") != "upload":
+                proven = (c.get("views") or 0) >= PROVEN_VIEWS and not re.search(
+                    r"sex|nud|naked|slur|racis|drug|explicit|suggestive|not gta|another game|different game", r["why"] or "", re.I)
+                if r["score"] <= 10 and proven:
+                    # Nov 28: silent action clips ("Nick is evil bro", 184 views) were removed as "nothing happens" because the
+                    # text AI only reads the words. Real Twitch views prove people liked it - the picture check still judges it.
+                    c["viral"] = max(float(r["score"]), 35.0)
+                    log(f"AI said '{r['why']}' about {cid}, but {c.get('views')} Twitch views - kept for the picture check")
+                elif r["score"] <= 10 and not c.get("hook_by_user") and not c.get("post_now") and c.get("source") != "upload":
                     c.update(status="skip", skip_reason=f"AI: {r['why'] or 'not postable'}")
                     log(f"AI removed {cid}: {r['why']}")
                     continue
