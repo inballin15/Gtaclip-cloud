@@ -397,12 +397,12 @@
    }
   ]
  },
- "updated": "2026-11-29T20:44:23Z",
- "paused": true,
- "switched_at": "2026-11-27T16:56:58Z",
+ "updated": "2026-11-29T20:47:33Z",
+ "paused": false,
+ "switched_at": "2026-11-29T20:47:33Z",
  "postnow": [],
  "next_slot": "2026-11-29T21:07:00Z",
- "up_next": null,
+ "up_next": "ElatedFantasticFiddleheadsPoooound-2Ww-d_woCV0C2vcq",
  "videos": [
   {
    "link": "https://youtube.com/shorts/yPjwtlDC5ic",
@@ -4492,6 +4492,8 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-11-29T20:44:23Z",
- "log": []
+ "stats_updated": "2026-11-29T20:47:33Z",
+ "log": [
+  "[20:47:35Z] Automatic posting is ON — next post at the next :07 or :37 (7am–10:37pm)."
+ ]
 }
