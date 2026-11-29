@@ -96,9 +96,14 @@ def ask(prompt: str, name: str, search: bool = True, tries: int = 6):
                 m = re.search(r'"retryDelay":\s*"(\d+)', d)
                 if e.code in (429, 503):
                     wait = max(wait, int(m.group(1)) + 2 if m else 30)
+                    if search and attempt >= 1:   # web search has its own (small) free limit: write without it
+                        search = False
+                        log(f"{name}: web search is at its free limit - writing from what the AI knows")
+                    if "PerDay" in d:
+                        log(f"{name}: today's free AI limit on {model}")
                 if e.code == 400 and search and "tool" in d.lower():
                     search = False   # this model can't search: write from what it knows (sources stay empty)
-                log(f"{name} ({model}): HTTP {e.code}")
+                log(f"{name} ({model}): HTTP {e.code} {re.sub(r'\s+', ' ', d)[:160]}")
             except Exception as e:  # noqa: BLE001
                 wait = max(wait, 15)
                 log(f"{name} ({model}): {str(e)[:100]}")
