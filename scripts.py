@@ -281,6 +281,8 @@ def tidy(s: dict, src: list[dict]) -> dict:
         return re.sub(r"\b(\d+|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b(?=\s+(?:\w+\s+){0,3}?(?:tips?|ways?|things?|mistakes?|secrets?|tricks?))",
                       rep, txt, flags=re.I)
     s["title"] = fixn(str(s.get("title") or ""))
+    if s["title"].lower().count(GAME.lower()) > 1:   # "... in GTA 6 (GTA 6)" -> "... in GTA 6"
+        s["title"] = re.sub(r"\s*\(" + re.escape(GAME) + r"\)\s*$", "", s["title"], flags=re.I)
     for p in parts:
         if p["kind"] == "intro":
             p["say"] = [fixn(x) for x in p["say"]]
