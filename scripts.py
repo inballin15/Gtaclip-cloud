@@ -221,7 +221,7 @@ def write(topic: str, done_titles: list[str]) -> dict | None:
         f"stakes ('Do not start your next mission until you watch this' / 'Stop playing {GAME} until you know these'), "
         "then why it matters, then the promise with the exact count ('I'm going through N tips I wish I knew'), then "
         "a tease that it goes from something useful 'all the way to' the biggest one. Then 6-10 TIPS. Each tip's first "
-        "line says its number with a link from the last ('Now that your money is sorted, tip number two...'). Strongest "
+        "line says its number with a link from the LAST tip's subject - a different link every time, never the same phrase twice ('Now that your cash is safe, tip number two...', 'Speaking of cars, number three...'). Strongest "
         "tip near the end, say it's the most important. ONCE, at the start of a tip about halfway through, a playful "
         "subscribe joke ('The biggest mistake you can make is not subscribing. Nah, I'm kidding - but subscribe "
         f"anyway, this channel covers everything {GAME}.'). OUTRO: a short heartfelt line + subscribe for more.\n"
@@ -267,6 +267,23 @@ def tidy(s: dict, src: list[dict]) -> dict:
             n += 1
         parts.append({"kind": kind, "n": n if kind == "tip" else 0, "title": str(p.get("title") or "").strip()[:40],
                       "say": say, "record": str(p.get("record") or "").strip()})
+    # the count in the title / intro must match the tips (the AI often says 7 and writes 6)
+    W = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
+    def fixn(txt: str, cap: bool = False) -> str:
+        def rep(m):
+            w = m.group(0)
+            if w.isdigit():
+                return str(n) if 3 <= int(w) <= 15 else w
+            if w.lower() in W[3:] and n < len(W):
+                r = W[n]
+                return r.upper() if w.isupper() else r.title() if w[0].isupper() else r
+            return w
+        return re.sub(r"\b(\d+|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b(?=\s+(?:\w+\s+){0,3}?(?:tips?|ways?|things?|mistakes?|secrets?|tricks?))",
+                      rep, txt, flags=re.I)
+    s["title"] = fixn(str(s.get("title") or ""))
+    for p in parts:
+        if p["kind"] == "intro":
+            p["say"] = [fixn(x) for x in p["say"]]
     # chapters from the reading time
     t, ch = 0.0, []
     for p in parts:
