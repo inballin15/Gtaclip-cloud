@@ -397,7 +397,7 @@
    }
   ]
  },
- "updated": "2026-11-29T10:04:15Z",
+ "updated": "2026-11-29T10:08:51Z",
  "paused": true,
  "switched_at": "2026-11-27T16:56:58Z",
  "postnow": [],
@@ -4478,8 +4478,6 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-11-29T10:04:15Z",
- "log": [
-  "[10:04:17Z] spotted your youtube post of vod2943284130_23051: https://youtube.com/shorts/yPjwtlDC5ic"
- ]
+ "stats_updated": "2026-11-29T10:08:51Z",
+ "log": []
 }
