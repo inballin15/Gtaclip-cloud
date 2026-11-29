@@ -1527,8 +1527,16 @@ function clipCard(r, st) {
   const pl = el('button', 'play'); pl.setAttribute('aria-label', 'Play'); pl.append(el('i', null, '▶'));
   const tr = trimOf(r);
   pl.onclick = () => { const vd = el('video'); vd.controls = true; vd.playsInline = true; vd.setAttribute('playsinline', ''); vd.autoplay = true; vb.append(vd);
+    const siteCopy = () => { if (!(tr && trimPlay(r, tr, vd, vb))) { vd.src = U(vidOf(r)); withPreview(r, vd, vb); } };
+    let tries = 0;
+    vd.addEventListener('error', () => {   // Nov 28: a video that won't play never leaves a dead player
+      tries++;
+      if (tries === 1 && LOCALV[r.id] && vd.src === LOCALV[r.id].url) {   // your phone's copy didn't play: use the site's copy
+        console.warn('phone copy would not play - using the site copy'); delete LOCALV[r.id]; dropLocal(r.id); siteCopy(); vd.play().catch(() => {}); return; }
+      if (tries <= 2) { const u = U(r.final_abs || vidOf(r)); vd.src = u + (u.includes('?') ? '&' : '?') + 'retry=' + Date.now(); vd.play().catch(() => {}); }
+    });
     if (localOf(r)) vd.src = localOf(r).url;   // the video your phone just made from your edit
-    else if (!(tr && trimPlay(r, tr, vd, vb))) { vd.src = U(vidOf(r)); withPreview(r, vd, vb); }
+    else siteCopy();
     pl.remove(); vd.play().catch(() => {}); };
   vb.append(pl); c.append(vb);
   const b = el('div', 'cbody');
@@ -1795,7 +1803,9 @@ function dropLocal(id) { try { caches.open(LCACHE).then((c) => c.delete(`/local/
       const res = await c.match(req); const at = +(res.headers.get('x-at') || 0);
       const id = decodeURIComponent(new URL(req.url).pathname.replace('/local/', ''));
       if (Date.now() - at > 6 * 3600e3) { c.delete(req); continue; }
-      const blob = await res.blob(); if (!LOCALV[id]) LOCALV[id] = { url: URL.createObjectURL(blob), blob, at };
+      const blob = new Blob([await res.arrayBuffer()], { type: 'video/mp4' });   // (iPhones won't play a saved copy without its type)
+      if (blob.size < 1000) { c.delete(req); continue; }
+      if (!LOCALV[id]) LOCALV[id] = { url: URL.createObjectURL(blob), blob, at };
     }
     lastSig = ''; render();
   } catch (e) { /* no storage: this visit only */ }
