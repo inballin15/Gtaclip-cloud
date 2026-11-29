@@ -1,0 +1,63 @@
+name: scripts to record (you read them for long videos)
+# The AI researches a tips topic (Google Search) and writes a script for YOU to read, with what gameplay to record for
+# each part. Shows on the site: Long videos -> Scripts to record. Once a day by itself, or ask on the site. Nothing posts.
+on:
+  schedule:
+    - cron: "23 11 * * *"     # ~6:23am ET: a fresh script each morning
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Topic (leave empty: the AI picks what's most searched right now)"
+        required: false
+        default: ""
+
+concurrency:
+  group: scripts
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  contents: write
+  issues: write
+
+jobs:
+  write:
+    if: >-
+      github.event_name != 'issues' || (startsWith(github.event.issue.title, 'script:') &&
+      github.event.issue.user.login == github.repository_owner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            scripts.py
+            viral.py
+          sparse-checkout-cone-mode: false
+      - name: write the script
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          IN_TOPIC: ${{ github.event.inputs.topic }}
+        run: |
+          t="${IN_TOPIC}"
+          if [ -n "$ISSUE_TITLE" ]; then t="${ISSUE_TITLE#script:}"; fi
+          export SCRIPT_TOPIC="$(echo "$t" | sed 's/^ *//;s/ *$//')"
+          pip install -q numpy imageio-ffmpeg >/dev/null 2>&1 || true
+          python scripts.py
+      - name: tell the site
+        if: always() && github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ job.status }}" = "success" ]; then m="Your script is ready: Long videos -> Scripts to record."; else m="The AI couldn't write it right now (busy or today's free limit) - tap again later."; fi
+          gh issue close ${{ github.event.issue.number }} -R "${{ github.repository }}" -c "$m" || true
+      - name: put the new site on Cloudflare (direct)
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run cfdeploy.yml -R "${{ github.repository }}" || true

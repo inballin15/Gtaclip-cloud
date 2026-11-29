@@ -118,6 +118,12 @@ h2{font-size:15px;margin:0 0 10px;letter-spacing:-.1px}
 .upitem{background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:11px 13px;margin-bottom:10px;display:flex;flex-direction:column;gap:6px}
 .bar{height:8px;border-radius:6px;background:var(--p3);overflow:hidden}.bar>div{height:100%;background:linear-gradient(90deg,var(--pink),var(--cyan));transition:width .4s var(--ease)}
 .empty{text-align:center;color:var(--mut);padding:34px 12px}
+.scr{background:var(--card,rgba(255,255,255,.04));border:1px solid var(--line,rgba(255,255,255,.08));border-radius:16px;padding:14px;margin-bottom:10px}
+.scr h3{margin:0 0 4px;font-size:16px;line-height:1.25}.scr .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.prompt .pt{margin:18px 0 6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.prompt .say{font-size:21px;line-height:1.45;font-weight:600;margin:0 0 10px}
+.prompt .rec{font-size:13px;line-height:1.4;padding:9px 11px;border-radius:10px;background:rgba(255,46,136,.1);border:1px solid rgba(255,46,136,.25);margin-bottom:6px}
+.prompt .rec b{color:#ff5ba3}
 /* posted */
 .vrow{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.vrow:last-child{border:0}
 .vrow .t{flex:1;min-width:0}.vrow .t div:first-child{font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1313,6 +1319,7 @@ async function loadLongs() { if (Date.now() - longsAt < 60e3 && LONGS) return LO
   try { LONGS = await getJSON(PAGES + 'longs.json?t=' + Date.now()); longsAt = Date.now(); } catch (e) { LONGS = LONGS || { videos: [] }; } return LONGS; }
 function renderLong(v, ql) {
   v.append(variantSeg(ql));
+  const sbox = el('div'); v.append(sbox); renderScripts(sbox);   // Nov 29: scripts for you to read + record
   const up = el('button', 'big alt', '\uff0b Make a long video \u2014 upload gameplay'); up.style.marginBottom = '10px'; up.onclick = () => openUpload('long'); v.append(up);
   for (const u of uploads.filter((x) => x.kind === 'long' && Date.now() - x.at < 2 * 86400e3).slice(0, 4)) v.append(uploadItem(u));
   const box = el('div'); v.append(box);
@@ -1323,6 +1330,59 @@ function renderLong(v, ql) {
     box.append(Object.assign(el('div', 'mut', `${vids.filter((x) => x.status === 'done').length} ready \u00b7 the AI watches your gameplay, writes the tips script, narrates and edits it \u00b7 nothing posts by itself`), { style: 'margin:0 2px 10px' }));
     if (!vids.length) { box.append(el('div', 'empty', 'Upload your gameplay above \u2014 the finished tips video shows up here.')); return; }
     for (const x of vids) box.append(longCard(x));
+  });
+}
+// SCRIPTS TO RECORD (Nov 29): the AI researches a tips topic and writes a script for YOU to read, with what to record
+let SCRIPTS = null; let scriptsAt = 0;
+async function loadScripts() { if (Date.now() - scriptsAt < 60e3 && SCRIPTS) return SCRIPTS;
+  try { SCRIPTS = await getJSON(PAGES + 'scripts.json?t=' + Date.now()); scriptsAt = Date.now(); } catch (e) { SCRIPTS = SCRIPTS || { scripts: [] }; } return SCRIPTS; }
+function scriptText(x) {   // the whole thing as plain text (to paste into notes / a teleprompter app)
+  const out = [x.title, ''];
+  for (const p of x.parts || []) {
+    out.push(p.kind === 'intro' ? 'INTRO' : p.kind === 'outro' ? 'OUTRO' : `TIP ${p.n}: ${p.title}`);
+    out.push(...p.say); if (p.record) out.push(`[RECORD: ${p.record}]`); out.push('');
+  }
+  return out.join('\n');
+}
+function readScript(x) {
+  const w = el('div', 'prompt');
+  w.append(el('div', 'mut', `${x.tips} tips · about ${x.minutes} min to read · read the big lines, record what's in the pink boxes`));
+  for (const p of x.parts || []) {
+    w.append(el('div', 'pt', p.kind === 'intro' ? 'Intro' : p.kind === 'outro' ? 'Outro' : `Tip ${p.n} · ${p.title}`));
+    for (const ln of p.say) w.append(el('p', 'say', ln));
+    if (p.record) { const r = el('div', 'rec'); r.append(el('b', null, 'Record: '), document.createTextNode(p.record)); w.append(r); }
+  }
+  if ((x.sources || []).length) {
+    w.append(el('div', 'pt', 'Where the tips came from (check in-game before recording)'));
+    for (const s of x.sources) { const a = el('a', 'mut', s.title || s.url); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; a.style.display = 'block'; a.style.margin = '3px 0'; w.append(a); }
+  }
+  sheet(x.title, [w]);
+}
+function scriptCard(x) {
+  const c = el('div', 'scr'); c.append(el('h3', null, x.title));
+  c.append(el('div', 'mut', `${x.tips} tips · ~${x.minutes} min · written ${ago(x.made)}`));
+  const row = el('div', 'row');
+  const rd = el('button', 'btn', 'Read it'); rd.onclick = () => readScript(x);
+  const cp = el('button', 'btn ghost', 'Copy script'); cp.onclick = () => navigator.clipboard.writeText(scriptText(x)).then(() => toast('Script copied'));
+  const ct = el('button', 'btn ghost', 'Copy title'); ct.onclick = () => navigator.clipboard.writeText(x.title || '').then(() => toast('Title copied'));
+  const cd = el('button', 'btn ghost', 'Copy description'); cd.onclick = () => navigator.clipboard.writeText(x.description + ((x.tags || []).length ? '\n\n' + x.tags.map((t) => '#' + t.replace(/\s+/g, '')).join(' ') : '')).then(() => toast('Description copied'));
+  row.append(rd, cp, ct, cd); c.append(row); return c;
+}
+function renderScripts(box) {
+  const hd = el('div', 'whohd', 'Scripts to record'); hd.append(el('span', null, 'you read them · a new one every morning')); box.append(hd);
+  const nw = el('button', 'big', '✎ Write me a new script');
+  nw.onclick = () => {
+    const ti = el('input'); ti.placeholder = 'Topic (optional) — e.g. money tips, best cars, early game mistakes'; ti.maxLength = 120;
+    const go = el('button', 'big', 'Write it (about 2 min)');
+    go.onclick = async () => { go.disabled = true; go.textContent = 'Sending…'; const ok = await ghTap('script: ' + ti.value.trim());
+      closeSheet(); if (ok) toast('Writing your script — it shows up here in about 2 minutes'); };
+    sheet('New script', [el('div', 'mut', 'The AI looks up what players are searching for right now and writes a tips script for you to read, with what gameplay to record for each part.'), ti, go]);
+  };
+  nw.style.marginBottom = '10px'; box.append(nw);
+  const list = el('div'); box.append(list); list.append(el('div', 'mut', 'Loading scripts…'));
+  loadScripts().then((d) => { list.textContent = ''; const xs = (d && d.scripts) || [];
+    if (!xs.length) { list.append(el('div', 'empty', 'Your first script is being written — check back in a few minutes.')); return; }
+    for (const x of xs.slice(0, 8)) list.append(scriptCard(x));
   });
 }
 function longCard(x) {

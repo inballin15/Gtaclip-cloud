@@ -1,0 +1,230 @@
+"""Scripts for YOU to read and record (Nov 29).
+
+The AI researches a tips topic (Google Search, so the tips are real and current), then writes a long-video script in
+the same style as the long-video maker (Vexies-style: warning hook with stakes, numbered tips with links between them,
+a mid-video subscribe joke, a heartfelt outro). Every part has:
+  say    - the lines you read out loud
+  record - the gameplay to capture for that part (what to show on screen while you say it)
+plus a title, description with chapters, tags and the sources the tips came from.
+
+Saved to the site (scripts.json on gh-pages) -> Long videos -> "Scripts to record".
+Runs: once a day by itself (a new topic), or when you ask on the site ("script: <topic>" issue / workflow_dispatch).
+Nothing posts. No money spent (Google's free AI quota).
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+REPO = os.environ.get("GITHUB_REPOSITORY", "inballin15/Gtaclip-cloud")
+GAME = os.environ.get("SCRIPT_GAME", "GTA 6")
+KEEP = 30           # newest scripts kept on the site
+WPS = 2.6           # a person reads about 2.6 words a second on camera
+
+
+def log(m: str) -> None:
+    print(f"[{time.strftime('%H:%M:%SZ', time.gmtime())}] {m}", flush=True)
+
+
+def git(*a: str, inp: bytes | None = None, env: dict | None = None) -> str:
+    r = subprocess.run(["git", *a], input=inp, capture_output=True, env={**os.environ, **(env or {})})
+    if r.returncode:
+        raise RuntimeError(r.stderr.decode()[:400])
+    return r.stdout.decode().strip()
+
+
+def _models(key: str) -> list[str]:
+    sys.path.insert(0, str(ROOT))
+    try:
+        import viral
+        ms = list(viral.gemini_models(key, log))
+    except Exception:  # noqa: BLE001
+        ms = []
+    ms = ms or ["gemini-3-flash-preview", "gemini-3.1-flash-lite-preview"]
+    return sorted(ms, key=lambda m: "lite" in m)
+
+
+def _json_from(txt: str):
+    m = re.search(r"```(?:json)?\s*(\{.*\})\s*```", txt, re.S) or re.search(r"(\{.*\})", txt, re.S)
+    return json.loads(m.group(1)) if m else None
+
+
+def ask(prompt: str, name: str, search: bool = True, tries: int = 6):
+    """One Gemini request with Google Search (so tips are real) -> (json, sources). Waits out 'busy' answers."""
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        log("no Gemini key")
+        return None, []
+    models = _models(key)
+    for attempt in range(tries):
+        wait = 0
+        for model in models:
+            body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.7}}
+            if search:
+                body["tools"] = [{"google_search": {}}]
+            try:
+                req = urllib.request.Request(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
+                    data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+                with urllib.request.urlopen(req, timeout=240) as r:
+                    res = json.loads(r.read())
+                cand = res["candidates"][0]
+                txt = "".join(p.get("text", "") for p in cand["content"]["parts"])
+                src = []
+                for ch in (cand.get("groundingMetadata") or {}).get("groundingChunks") or []:
+                    w = ch.get("web") or {}
+                    if w.get("uri"):
+                        src.append({"title": w.get("title") or "", "url": w["uri"]})
+                out = _json_from(txt)
+                if out:
+                    return out, src
+                log(f"{name} ({model}): answer wasn't JSON")
+            except urllib.error.HTTPError as e:
+                d = ""
+                try:
+                    d = e.read().decode()[:1500]
+                except Exception:  # noqa: BLE001
+                    pass
+                m = re.search(r'"retryDelay":\s*"(\d+)', d)
+                if e.code in (429, 503):
+                    wait = max(wait, int(m.group(1)) + 2 if m else 30)
+                if e.code == 400 and search and "tool" in d.lower():
+                    search = False   # this model can't search: write from what it knows (sources stay empty)
+                log(f"{name} ({model}): HTTP {e.code}")
+            except Exception as e:  # noqa: BLE001
+                wait = max(wait, 15)
+                log(f"{name} ({model}): {str(e)[:100]}")
+        if not wait:
+            break
+        log(f"{name}: AI busy - waiting {min(wait, 120)}s")
+        time.sleep(min(wait, 120))
+    return None, []
+
+
+def write(topic: str, done_titles: list[str]) -> dict | None:
+    today = time.strftime("%B %d, %Y", time.gmtime())
+    prompt = (
+        f"Today is {today}. You write a YouTube TIPS & TRICKS script for {GAME} that the creator will READ OUT LOUD "
+        "himself (voiceover) while showing gameplay he records. First SEARCH the web for what players are actually "
+        f"searching for and struggling with in {GAME} right now, and for accurate, current tips (patch notes, guides, "
+        "Reddit, wikis). Every tip must be real and correct for the current version - never invent prices, places, "
+        "mechanics or numbers. If you are not sure something is true, leave it out.\n"
+        + (f"TOPIC the creator wants: {topic}\n" if topic else
+           "Pick the TOPIC yourself: the most searched, most useful one right now that a gameplay tips video can "
+           "show (money, early game mistakes, hidden features, best cars/weapons, settings, missable things...).\n")
+        + (("Don't repeat these earlier scripts: " + " | ".join(done_titles[:20]) + "\n") if done_titles else "")
+        + "STYLE (copy the biggest GTA guide channels, e.g. Vexies): an INTRO whose first line is a warning with "
+        f"stakes ('Do not start your next mission until you watch this' / 'Stop playing {GAME} until you know these'), "
+        "then why it matters, then the promise with the exact count ('I'm going through N tips I wish I knew'), then "
+        "a tease that it goes from something useful 'all the way to' the biggest one. Then 6-10 TIPS. Each tip's first "
+        "line says its number with a link from the last ('Now that your money is sorted, tip number two...'). Strongest "
+        "tip near the end, say it's the most important. ONCE, at the start of a tip about halfway through, a playful "
+        "subscribe joke ('The biggest mistake you can make is not subscribing. Nah, I'm kidding - but subscribe "
+        f"anyway, this channel covers everything {GAME}.'). OUTRO: a short heartfelt line + subscribe for more.\n"
+        "WRITE FOR SPEAKING: casual, energetic, short sentences, 'you', contractions, numbers as words, no emojis, "
+        "no stage directions inside the lines. 2-5 lines per tip, each line 8-24 words. Whole video 7-11 minutes.\n"
+        "For EVERY part also write RECORD: exactly what gameplay to capture so the screen matches the words "
+        "(where to go, what to do, what menu to open, what to show up close), 1-2 short sentences, practical.\n"
+        f"TITLE like the top {GAME} guide channels: number + strong claim + one or two CAPS words + '({GAME})', max 70 "
+        "characters, true to the script. THUMBNAIL: 2-4 big words + the moment to screenshot. DESCRIPTION: line 1 a short "
+        f"urgent hook ending in '...', line 2 'The ULTIMATE {GAME} <topic> Guide (NO SPOILERS)' (only if no story "
+        "spoilers), then one sentence. 6 tags.\n"
+        "Answer with ONLY this JSON (no other text):\n"
+        '{"topic": "", "title": "", "thumbnail": {"text": "", "shot": ""}, "description": "", "tags": [""], '
+        '"parts": [{"kind": "intro|tip|outro", "n": 0, "title": "2-5 word on-screen title", '
+        '"say": ["line", "line"], "record": "what to capture"}]}')
+    out, src = ask(prompt, "writing the script")
+    if not isinstance(out, dict) or not out.get("parts"):
+        return None
+    return tidy(out, src)
+
+
+def tidy(s: dict, src: list[dict]) -> dict:
+    parts, n = [], 0
+    for p in s.get("parts") or []:
+        say = [re.sub(r"\s+", " ", str(x)).strip() for x in (p.get("say") or []) if str(x).strip()]
+        if not say:
+            continue
+        kind = p.get("kind") if p.get("kind") in ("intro", "tip", "outro") else "tip"
+        if kind == "tip":
+            n += 1
+        parts.append({"kind": kind, "n": n if kind == "tip" else 0, "title": str(p.get("title") or "").strip()[:40],
+                      "say": say, "record": str(p.get("record") or "").strip()})
+    # chapters from the reading time
+    t, ch = 0.0, []
+    for p in parts:
+        p["at"] = int(t)
+        ch.append(f"{int(t // 60)}:{int(t % 60):02d} " + ("Intro" if p["kind"] == "intro" else "Outro" if p["kind"] == "outro"
+                                                          else f"Tip #{p['n']} - {p['title']}"))
+        t += sum(len(x.split()) for x in p["say"]) / WPS + 4   # + a few seconds of gameplay between parts
+    desc = str(s.get("description") or "").strip()
+    if ch and "Timestamps" not in desc:
+        desc += "\n\nTimestamps:\n" + "\n".join(ch)
+    seen, srcs = set(), []
+    for x in src:
+        if x["url"] not in seen:
+            seen.add(x["url"])
+            srcs.append(x)
+    words = sum(len(x.split()) for p in parts for x in p["say"])
+    return {"id": "s" + time.strftime("%Y%m%d%H%M", time.gmtime()), "made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "game": GAME, "topic": str(s.get("topic") or "").strip(), "title": str(s.get("title") or "").strip()[:100],
+            "thumbnail": s.get("thumbnail") or {}, "description": desc, "tags": [str(x) for x in (s.get("tags") or [])][:8],
+            "parts": parts, "tips": n, "words": words, "minutes": round(t / 60, 1), "sources": srcs[:12]}
+
+
+def publish(entry: dict) -> None:
+    for attempt in range(8):
+        git("fetch", "-q", "--depth=1", "origin", "+gh-pages:refs/remotes/origin/gh-pages")
+        base = git("rev-parse", "origin/gh-pages")
+        try:
+            cur = json.loads(git("show", "origin/gh-pages:scripts.json"))
+        except Exception:  # noqa: BLE001
+            cur = {"scripts": []}
+        items = [x for x in cur.get("scripts", []) if x.get("id") != entry["id"]]
+        items.insert(0, entry)
+        blob = git("hash-object", "-w", "--stdin", inp=json.dumps(
+            {"updated": entry["made"], "scripts": items[:KEEP]}, indent=1, ensure_ascii=False).encode())
+        idx = {"GIT_INDEX_FILE": "/tmp/idx-scripts"}
+        Path("/tmp/idx-scripts").unlink(missing_ok=True)
+        git("read-tree", base, env=idx)
+        git("update-index", "--add", "--cacheinfo", f"100644,{blob},scripts.json", env=idx)
+        tree = git("write-tree", env=idx)
+        c = git("-c", "user.name=gtaclip-bot", "-c", "user.email=gtaclip-bot@users.noreply.github.com",
+                "commit-tree", tree, "-p", base, "-m", f"script {entry['id']}")
+        try:
+            git("push", "-q", "origin", f"{c}:refs/heads/gh-pages")
+            log(f"on the site: {entry['title']}")
+            return
+        except RuntimeError as e:
+            log(f"site changed, retrying ({attempt + 1}): {str(e)[:80]}")
+            time.sleep(3 + 3 * attempt)
+    raise RuntimeError("couldn't publish")
+
+
+def main() -> None:
+    topic = os.environ.get("SCRIPT_TOPIC", "").strip()
+    try:
+        done = [x.get("title", "") for x in json.loads(git("show", "origin/gh-pages:scripts.json")).get("scripts", [])]
+    except Exception:  # noqa: BLE001
+        done = []
+    if os.environ.get("SCRIPT_LOCAL"):
+        print(json.dumps(write(topic, done), indent=1)[:6000])
+        return
+    entry = write(topic, done)
+    if not entry:
+        log("the AI couldn't write a script right now (busy or daily limit) - try again later")
+        sys.exit(1)
+    log(f"{entry['title']} - {entry['tips']} tips, ~{entry['minutes']} min, {len(entry['sources'])} sources")
+    publish(entry)
+
+
+if __name__ == "__main__":
+    main()

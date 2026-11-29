@@ -2614,6 +2614,7 @@ git archive origin/gh-pages v/m 2>/dev/null | tar -x -C "$SITE" || true
 git show origin/gh-pages:mine.json > "$SITE/mine.json" 2>/dev/null || rm -f "$SITE/mine.json"
 git archive origin/gh-pages v/l 2>/dev/null | tar -x -C "$SITE" || true      # long videos (their own maker)
 git show origin/gh-pages:longs.json > "$SITE/longs.json" 2>/dev/null || rm -f "$SITE/longs.json"
+git show origin/gh-pages:scripts.json > "$SITE/scripts.json" 2>/dev/null || rm -f "$SITE/scripts.json"   # scripts for you to record (scripts.py)
 """
 
 
