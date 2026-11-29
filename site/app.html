@@ -1828,6 +1828,7 @@ function dImg(g, src, W, H, sx, sy, sw, sh, dx, dy, dw, dh) {   // drawImage tha
   if (sw >= 1 && sh >= 1 && dw > 0 && dh > 0) g.drawImage(src, sx, sy, sw, sh, dx, dy, dw, dh);
 }
 const SCR = document.createElement('canvas'); SCR.width = 48; SCR.height = 85;
+const SCRW = document.createElement('canvas'); SCRW.width = 54; SCRW.height = 34;   // webcam-strip blur (wide)
 function softBg(g, src, sx, sy, sw, sh, cw, ch, dim, W = 1e9, H = 1e9) {   // blurred, darker background: works on every phone (no canvas filter needed)
   const t = 9 / 16; if (sw / sh > t) { const nw = sh * t; sx += (sw - nw) / 2; sw = nw; } else { const nh = sw / t; sy += (sh - nh) / 2; sh = nh; }
   const s = SCR.getContext('2d'); s.imageSmoothingEnabled = true; s.clearRect(0, 0, SCR.width, SCR.height); dImg(s, src, W, H, sx, sy, sw, sh, 0, 0, SCR.width, SCR.height);
@@ -1847,9 +1848,18 @@ function drawLayout(g, src, W, H, S, cw, ch, view, t) {   // your layout from on
   const pk = S.peak_at != null && t != null && t >= S.peak_at - 0.08;   // the payoff edit: face zoom + black & white
   const top = S.top_h || TOP; const tp = top / 1920 * ch; const k = cw / 1080;
   if (S.mode === 'split') {
-    if (S.cam) { const [x, y, w, h] = S.cam; let sw = Math.min(W, w * W), sh = Math.min(H, h * H, sw / (1080 / top)); let sx = Math.max(0, Math.min(x * W, W - sw)), sy = Math.max(0, Math.min(y * H, H - sh));
+    if (S.cam) {   // Nov 28: the WHOLE webcam box, as large as fits, on a blurred copy of itself - same as the clip maker
+      const [x, y, w, h] = S.cam; let sx = Math.max(0, x * W), sy = Math.max(0, y * H), sw = Math.max(2, Math.min(W - sx, w * W)), sh = Math.max(2, Math.min(H - sy, h * H));
+      const bw0 = sw / W * 1920, bh0 = sh / H * 1080, kf = Math.min(1080 / bw0, top / bh0, 2.8); const fw = bw0 * kf * k, fh = bh0 * kf * k;
+      if (fw < cw - 2 || fh < tp - 2) {
+        const a = cw / tp; let bx = sx + sw * 0.15, by = sy + sh * 0.15, bw = sw * 0.7, bh = sh * 0.7;
+        if (bw / bh > a) { const nw = bh * a; bx += (bw - nw) / 2; bw = nw; } else { const nh = bw / a; by += (bh - nh) / 2; bh = nh; }
+        const s2 = SCRW.getContext('2d'); s2.imageSmoothingEnabled = true; s2.clearRect(0, 0, SCRW.width, SCRW.height); dImg(s2, src, W, H, bx, by, bw, bh, 0, 0, SCRW.width, SCRW.height);
+        g.save(); g.beginPath(); g.rect(0, 0, cw, tp); g.clip(); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(SCRW, 0, 0, SCRW.width, SCRW.height, 0, 0, cw, tp);
+        g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(0, 0, cw, tp); g.restore();
+      }
       if (pk) { const z = 1.32; const nw = sw / z, nh = sh / z; sx += (sw - nw) / 2; sy += (sh - nh) / 2.6; sw = nw; sh = nh; }
-      dImg(g, src, W, H, sx, sy, sw, sh, 0, 0, cw, tp); }
+      dImg(g, src, W, H, sx, sy, sw, sh, (cw - fw) / 2, (tp - fh) / 2, fw, fh); }
     const z = S.zoom || 1, pan = S.pan || 0; const sw = W / z, sh = H / z, sx = (W - sw) / 2 * (1 + pan), sy = (H - sh) / 2;
     const scale = (ch - tp) / sh; const vis = Math.min(sw, cw / scale); const vx = sx + (sw - vis) / 2 * (1 + pan);
     dImg(g, src, W, H, Math.max(0, vx), sy, vis, sh, 0, tp, cw, ch - tp);
@@ -2065,7 +2075,7 @@ function openEditor(r) {
     const W = img.naturalWidth || (mv && mv.videoWidth) || 1920, H = img.naturalHeight || (mv && mv.videoHeight) || 1080;
     let [x, y, w, h] = (ul.cam || r.cam_used || r.cam || '0,0,0.25,0.25').split(',').map(Number);
     if (S.mode === 'react') S.cam = [x, y, w, h];   // reaction layout shows the whole webcam box as it is
-    else { const ch = Math.min(h, w * W / H / A()); y = y + (h - ch) * 0.1; S.cam = [x, y, w, w * W / H / A()]; }
+    else S.cam = [x, y, w, h];   // Nov 28: keep the webcam box exactly as it was (it used to be cut to a short strip here)
     hist[0] = JSON.stringify(S); if (hi === 0) hist[hi] = hist[0];
   }
   const drawBox = () => { if (!S.cam) return; const [x, y, w, h] = S.cam; Object.assign(box.style, { left: x * 100 + '%', top: y * 100 + '%', width: w * 100 + '%', height: h * 100 + '%' }); };
@@ -2076,7 +2086,7 @@ function openEditor(r) {
     const dx = (e.clientX - bdrag.x0) / bdrag.rw, dy = (e.clientY - bdrag.y0) / bdrag.rh; let [x, y, w, h] = bdrag.c0;
     if (bdrag.mode === 'move') { x = Math.min(Math.max(0, x + dx), 1 - w); y = Math.min(Math.max(0, y + dy), 1 - h); }
     else if (S.mode === 'react') { w = Math.min(Math.max(0.06, w + dx), 1 - x); h = Math.min(Math.max(0.06, h + dy), 1 - y); }
-    else { w = Math.min(Math.max(0.06, w + dx), 1 - x); h = w * W / H / A(); if (y + h > 1) { h = 1 - y; w = h * A() * H / W; } }
+    else { w = Math.min(Math.max(0.06, w + dx), 1 - x); h = Math.min(Math.max(0.06, h + dy), 1 - y); }   // any shape: the whole box is shown
     S.cam = [x, y, w, h]; drawBox(); draw();
   });
   const bend = () => { if (bdrag) commit(); bdrag = null; }; box.addEventListener('pointerup', bend); box.addEventListener('pointercancel', bend);
