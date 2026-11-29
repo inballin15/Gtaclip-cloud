@@ -1,0 +1,37 @@
+name: site video check
+# Loads every queued clip's video from the live site like an iPhone does (byte ranges) and reports any that fail.
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: check every video
+        run: |
+          B=https://gtaclip-studio.pages.dev
+          UA="Mozilla/5.0 (iPhone; CPU iPhone OS 19_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.1 Mobile/15E148 Safari/604.1"
+          curl -s -A "$UA" "$B/queue.json?t=$(date +%s)" -o q.json
+          curl -s -A "$UA" "https://raw.githubusercontent.com/${{ github.repository }}/edits/edits.json" -o e.json
+          python3 - <<'PY'
+          import json
+          q = json.load(open("q.json")); e = json.load(open("e.json"))
+          urls = []
+          for r in q.get("ready", []):
+              for k in ("final", "clean"):
+                  if r.get(k): urls.append((r["id"], k, r[k]))
+              ed = e.get(r["id"]) or {}
+              if ed.get("video"): urls.append((r["id"], "edit", ed["video"]))
+          open("urls.txt", "w").write("\n".join(f"{a}\t{b}\t{c}" for a, b, c in urls))
+          print(len(q.get("ready", [])), "clips,", len(urls), "videos; updated", q.get("updated"))
+          PY
+          bad=0
+          while IFS=$'\t' read -r id k u; do
+            h=$(curl -s -A "$UA" -r 0-1 -o /dev/null -w "%{http_code} %{content_type} %{size_download}" --max-time 30 "$B/$u")
+            t=$(curl -s -A "$UA" -r 0- -o /tmp/f -w "%{http_code} %{size_download}" --max-time 60 "$B/$u"); 
+            m=$(head -c 12 /tmp/f | od -An -c | tr -d ' \n' | cut -c5-12)
+            tail=$(curl -s -A "$UA" -r -100000 -o /tmp/t -w "%{http_code} %{size_download}" --max-time 30 "$B/$u")
+            ok=1; [[ "$h" == "206 video/mp4 2" ]] || ok=0; [[ "$m" == ftyp* ]] || ok=0; [[ "$tail" == 206* ]] || ok=0
+            if [ $ok = 0 ]; then bad=$((bad+1)); echo "BAD  $id $k | first2: $h | whole: $t box:$m | last100k: $tail | $u"; else echo "ok   $id $k ($t)"; fi
+          done < urls.txt
+          echo "== $bad bad"
