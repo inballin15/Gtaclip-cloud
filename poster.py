@@ -200,6 +200,10 @@ def handle_requests(ctl: dict, ready_ids: set[str], posted_ids: set[str]) -> Non
             on = tl.startswith("resume:")
             ctl["paused"] = not on
             ctl["switched_at"] = iso(NOW)
+            if on:   # Nov 29: turning it on never posts right away for a slot that already started - first post = the NEXT slot
+                _ds = due_slot()
+                if _ds:
+                    ctl["last_slot"] = iso(_ds)
             msg = ("Automatic posting is ON — next post at the next :07 or :37 (7am–10:37pm)." if on
                    else "Automatic posting is STOPPED. Nothing posts on the schedule until you press Start.")
             close_issue(it["number"], msg)
