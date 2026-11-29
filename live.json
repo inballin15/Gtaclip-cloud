@@ -1,6 +1,6 @@
 {
  "insights": {
-  "updated": "2026-11-29T19:25:31Z",
+  "updated": "2026-11-29T21:27:44Z",
   "videos": 77,
   "v": 5,
   "findings": [
@@ -397,12 +397,12 @@
    }
   ]
  },
- "updated": "2026-11-29T21:19:30Z",
+ "updated": "2026-11-29T21:27:44Z",
  "paused": false,
  "switched_at": "2026-11-29T20:47:33Z",
  "postnow": [],
  "next_slot": "2026-11-30T00:07:00Z",
- "up_next": "vod2944332558_17903",
+ "up_next": "vod2944332558_21291",
  "videos": [
   {
    "link": "https://www.tiktok.com/@gtaclip96/video/7713702892984732941",
@@ -4541,8 +4541,8 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-11-29T21:19:30Z",
+ "stats_updated": "2026-11-29T21:27:44Z",
  "log": [
-  "[21:19:33Z] spotted your tiktok post of ElatedFantasticFiddleheadsPoooound-2Ww-d_woCV0C2vcq: https://www.tiktok.com/@gtaclip96/video/7713702892984732941"
+  "[21:27:45Z] hook learner: 77 videos, 1 lessons"
  ]
 }
