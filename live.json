@@ -397,7 +397,7 @@
    }
   ]
  },
- "updated": "2026-11-29T11:25:17Z",
+ "updated": "2026-11-29T11:31:05Z",
  "paused": true,
  "switched_at": "2026-11-27T16:56:58Z",
  "postnow": [],
@@ -1391,12 +1391,12 @@
  "submitted": {},
  "budget": {
   "day": "2026-11-29",
-  "used": 1,
+  "used": 2,
   "cap": 31,
   "slots": 6,
-  "remain30": 652,
+  "remain30": 651,
   "reset30": "2026-12-18T22:03:15Z",
-  "remain24": 597,
+  "remain24": 596,
   "active": [
    [
     8,
@@ -3162,6 +3162,20 @@
  },
  "stats": [
   {
+   "service": "youtube",
+   "link": "https://www.youtube.com/shorts/yPjwtlDC5ic",
+   "sent": "2026-11-29T09:47:19.000Z",
+   "hook": "",
+   "clip": "",
+   "streamer": "",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "reposts": 0,
+   "saves": 0
+  },
+  {
    "service": "tiktok",
    "link": "https://www.tiktok.com/@gtaclip96/video/7712261835482877215?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "sent": "2026-11-25T23:55:02.000Z",
@@ -3379,7 +3393,7 @@
    "clip": "",
    "streamer": "",
    "views": 951,
-   "likes": 19,
+   "likes": 18,
    "comments": 0,
    "shares": 0,
    "reposts": 0,
@@ -4478,6 +4492,6 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-11-29T11:25:17Z",
+ "stats_updated": "2026-11-29T11:31:05Z",
  "log": []
 }
