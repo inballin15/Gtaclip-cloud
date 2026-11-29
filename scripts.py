@@ -20,6 +20,7 @@ import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -57,7 +58,7 @@ def _json_from(txt: str):
     return json.loads(m.group(1)) if m else None
 
 
-def ask(prompt: str, name: str, search: bool = True, tries: int = 6):
+def ask(prompt: str, name: str, search: bool = True, tries: int = 6, no_fallback: bool = False):
     """One Gemini request with Google Search (so tips are real) -> (json, sources). Waits out 'busy' answers."""
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
@@ -96,7 +97,7 @@ def ask(prompt: str, name: str, search: bool = True, tries: int = 6):
                 m = re.search(r'"retryDelay":\s*"(\d+)', d)
                 if e.code in (429, 503):
                     wait = max(wait, int(m.group(1)) + 2 if m else 30)
-                    if search and attempt >= 1:   # web search has its own (small) free limit: write without it
+                    if search and attempt >= 1 and not no_fallback:   # web search has its own (small) free limit
                         search = False
                         log(f"{name}: web search is at its free limit - writing from what the AI knows")
                     if "PerDay" in d:
@@ -112,6 +113,66 @@ def ask(prompt: str, name: str, search: bool = True, tries: int = 6):
         log(f"{name}: AI busy - waiting {min(wait, 120)}s")
         time.sleep(min(wait, 120))
     return None, []
+
+
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+
+
+def _get(url: str, timeout: int = 15) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read(2_000_000).decode("utf-8", "replace")
+
+
+def _text(html: str) -> str:
+    html = re.sub(r"(?is)<(script|style|nav|footer|header|noscript|svg)[^>]*>.*?</\1>", " ", html)
+    t = re.sub(r"(?s)<[^>]+>", " ", html)
+    t = re.sub(r"&nbsp;|&#160;", " ", t)
+    t = re.sub(r"&amp;", "&", t)
+    t = re.sub(r"&#39;|&rsquo;|&lsquo;", "'", t)
+    t = re.sub(r"&quot;|&ldquo;|&rdquo;", '"', t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def research(topic: str) -> list[dict]:
+    """Our own web lookup (when the AI's search is at its free limit): search results -> the pages' text.
+    Returns [{"title", "url", "text"}] - the script is written ONLY from these."""
+    q = f"{GAME} {topic or 'tips tricks guide'} tips"
+    urls = []
+    try:
+        h = _get("https://html.duckduckgo.com/html/?q=" + urllib.parse.quote(q))
+        for m in re.finditer(r'class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', h, re.S):
+            u = m.group(1)
+            if "uddg=" in u:
+                u = urllib.parse.unquote(re.search(r"uddg=([^&]+)", u).group(1))
+            if u.startswith("http") and not any(b in u for b in ("youtube.com", "tiktok.com", "facebook.com", "instagram.com", "x.com/")):
+                urls.append((u, _text(m.group(2))))
+    except Exception as e:  # noqa: BLE001
+        log(f"web search: {str(e)[:80]}")
+    try:   # Reddit: what players are actually talking about
+        j = json.loads(_get("https://www.reddit.com/r/GTA6/search.json?" + urllib.parse.urlencode(
+            {"q": topic or "tips", "restrict_sr": 1, "sort": "top", "t": "month", "limit": 8})))
+        for c in j.get("data", {}).get("children", []):
+            d = c.get("data", {})
+            body = (d.get("selftext") or "").strip()
+            if len(body) > 200:
+                urls.append(("https://www.reddit.com" + d.get("permalink", ""), d.get("title", ""), body))
+    except Exception as e:  # noqa: BLE001
+        log(f"reddit: {str(e)[:80]}")
+    out = []
+    for item in urls[:14]:
+        if len(out) >= 7:
+            break
+        u, title = item[0], item[1]
+        try:
+            txt = item[2] if len(item) > 2 else _text(_get(u))
+        except Exception:  # noqa: BLE001
+            continue
+        if GAME.split()[0].lower() not in txt.lower() or len(txt) < 400:
+            continue
+        out.append({"title": title[:120], "url": u, "text": txt[:6000]})
+    log(f"looked up {len(out)} pages for '{q}'")
+    return out
 
 
 def write(topic: str, done_titles: list[str]) -> dict | None:
@@ -146,10 +207,23 @@ def write(topic: str, done_titles: list[str]) -> dict | None:
         '{"topic": "", "title": "", "thumbnail": {"text": "", "shot": ""}, "description": "", "tags": [""], '
         '"parts": [{"kind": "intro|tip|outro", "n": 0, "title": "2-5 word on-screen title", '
         '"say": ["line", "line"], "record": "what to capture"}]}')
-    out, src = ask(prompt, "writing the script")
+    out, src = ask(prompt, "writing the script (AI web search)", search=True, tries=2, no_fallback=True)
+    if isinstance(out, dict) and out.get("parts") and src:
+        return tidy(out, src)
+    pages = research(topic)   # the AI's search is at its limit: look it up ourselves
+    if len(pages) < 2:
+        log("couldn't look up enough real tips right now - not writing a made-up script")
+        return None
+    srcs = "\n\n".join(f"SOURCE {i + 1} ({p['url']}): {p['text']}" for i, p in enumerate(pages))
+    p2 = (prompt.replace("First SEARCH the web for what players are actually searching for and struggling with in "
+                         f"{GAME} right now, and for accurate, current tips (patch notes, guides, Reddit, wikis).",
+                         "Use ONLY the SOURCES below (current guides and player posts).")
+          + "\nIMPORTANT: every tip, number, place and mechanic must come from the SOURCES. Don't add anything they "
+          "don't say. If the sources only support 5 good tips, write 5.\n\nSOURCES:\n" + srcs)
+    out, _ = ask(p2, "writing the script (from looked-up pages)", search=False)
     if not isinstance(out, dict) or not out.get("parts"):
         return None
-    return tidy(out, src)
+    return tidy(out, [{"title": p["title"], "url": p["url"]} for p in pages])
 
 
 def tidy(s: dict, src: list[dict]) -> dict:
