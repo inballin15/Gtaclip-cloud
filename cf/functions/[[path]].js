@@ -53,6 +53,13 @@ export async function onRequest({ request, env }) {
     const cache = caches.default;
     let hit = null;
     try { hit = await cache.match(range ? new Request(ckey.url, { headers: { range } }) : ckey); } catch (e) { /* no cache here */ }
+    if (hit && range && hit.status !== 206) {   // Nov 28: a range asked, but the cache gave the WHOLE file (200) - iPhones won't play that
+      const size0 = +hit.headers.get('content-length') || 0;
+      const rr0 = size0 ? parseRange(range, size0) : null;
+      if (rr0 === 'bad') return new Response(null, { status: 416, headers: { 'content-range': `bytes */${size0}` } });
+      if (rr0) return slice(hit, rr0[0], rr0[1], size0, ct, etag);
+      hit = null;   // size unknown: answer from the file itself below
+    }
     if (hit) { const r = new Response(hit.body, hit); r.headers.set('accept-ranges', 'bytes'); r.headers.set('content-type', ct); return r; }
     const full = await env.ASSETS.fetch(key);
     if (full.status !== 200) return full;
