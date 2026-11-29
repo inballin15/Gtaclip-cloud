@@ -163,6 +163,22 @@ def research(topic: str) -> list[dict]:
             log(f"{name}: {str(e)[:80]}")
         if len(urls) >= 8:
             break
+    try:   # the GTA wiki (fandom): open lookup service, facts about the game
+        api = "https://gta.fandom.com/api.php?"
+        j = json.loads(_get(api + urllib.parse.urlencode({"action": "query", "list": "search", "format": "json", "srlimit": 8,
+                                                          "srsearch": f"Grand Theft Auto VI {topic or 'gameplay'}"})))
+        hits = [h["title"] for h in j.get("query", {}).get("search", [])]
+        log(f"GTA wiki: {len(hits)} pages")
+        for t in hits[:6]:
+            try:
+                pj = json.loads(_get(api + urllib.parse.urlencode({"action": "parse", "page": t, "prop": "text", "format": "json",
+                                                                   "redirects": 1})))
+                body = _text(pj.get("parse", {}).get("text", {}).get("*", ""))
+                urls.append(("https://gta.fandom.com/wiki/" + urllib.parse.quote(t.replace(" ", "_")), t, body))
+            except Exception:  # noqa: BLE001
+                pass
+    except Exception as e:  # noqa: BLE001
+        log(f"GTA wiki: {str(e)[:80]}")
     try:   # Reddit: what players are actually talking about
         j = json.loads(_get("https://www.reddit.com/r/GTA6/search.json?" + urllib.parse.urlencode(
             {"q": topic or "tips", "restrict_sr": 1, "sort": "top", "t": "month", "limit": 8})))
@@ -182,7 +198,7 @@ def research(topic: str) -> list[dict]:
             txt = item[2] if len(item) > 2 else _text(_get(u))
         except Exception:  # noqa: BLE001
             continue
-        if GAME.split()[0].lower() not in txt.lower() or len(txt) < 400:
+        if not re.search(r"(?i)gta\s*(6|vi)|grand theft auto vi|leonida|vice city", txt) or len(txt) < 400:
             continue
         out.append({"title": title[:120], "url": u, "text": txt[:6000]})
     log(f"looked up {len(out)} pages for '{q}'")
