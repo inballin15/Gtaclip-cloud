@@ -50,6 +50,9 @@ def _models(key: str) -> list[str]:
     except Exception:  # noqa: BLE001
         ms = []
     ms = ms or ["gemini-3-flash-preview", "gemini-3.1-flash-lite-preview"]
+    for extra in ("gemini-2.5-flash", "gemini-flash-latest"):   # (their free web-search limit is separate)
+        if extra not in ms:
+            ms.append(extra)
     return sorted(ms, key=lambda m: "lite" in m)
 
 
@@ -137,18 +140,29 @@ def _text(html: str) -> str:
 def research(topic: str) -> list[dict]:
     """Our own web lookup (when the AI's search is at its free limit): search results -> the pages' text.
     Returns [{"title", "url", "text"}] - the script is written ONLY from these."""
-    q = f"{GAME} {topic or 'tips tricks guide'} tips"
+    q = f"{GAME} {topic or 'tips and tricks'} guide"
     urls = []
-    try:
-        h = _get("https://html.duckduckgo.com/html/?q=" + urllib.parse.quote(q))
-        for m in re.finditer(r'class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', h, re.S):
-            u = m.group(1)
-            if "uddg=" in u:
-                u = urllib.parse.unquote(re.search(r"uddg=([^&]+)", u).group(1))
-            if u.startswith("http") and not any(b in u for b in ("youtube.com", "tiktok.com", "facebook.com", "instagram.com", "x.com/")):
-                urls.append((u, _text(m.group(2))))
-    except Exception as e:  # noqa: BLE001
-        log(f"web search: {str(e)[:80]}")
+    bad = ("youtube.com", "tiktok.com", "facebook.com", "instagram.com", "x.com/", "twitter.com", "bing.com", "duckduckgo.com",
+           "microsoft.com", "google.com")
+
+    def add(u, title):
+        u = urllib.parse.unquote(re.search(r"uddg=([^&]+)", u).group(1)) if "uddg=" in u else u
+        if u.startswith("http") and not any(b in u for b in bad) and u not in [x[0] for x in urls]:
+            urls.append((u, _text(title)))
+    for name, url, pat in (
+            ("duckduckgo", "https://html.duckduckgo.com/html/?q=", r'class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>'),
+            ("duckduckgo lite", "https://lite.duckduckgo.com/lite/?q=", r"<a[^>]+href=\"([^\"]+)\"[^>]*class='result-link'[^>]*>(.*?)</a>"),
+            ("bing", "https://www.bing.com/search?setlang=en&q=", r'<h2[^>]*><a[^>]+href="([^"]+)"[^>]*>(.*?)</a>')):
+        try:
+            h = _get(url + urllib.parse.quote(q))
+            n0 = len(urls)
+            for m in re.finditer(pat, h, re.S):
+                add(m.group(1), m.group(2))
+            log(f"{name}: {len(urls) - n0} results")
+        except Exception as e:  # noqa: BLE001
+            log(f"{name}: {str(e)[:80]}")
+        if len(urls) >= 8:
+            break
     try:   # Reddit: what players are actually talking about
         j = json.loads(_get("https://www.reddit.com/r/GTA6/search.json?" + urllib.parse.urlencode(
             {"q": topic or "tips", "restrict_sr": 1, "sort": "top", "t": "month", "limit": 8})))
@@ -267,7 +281,7 @@ def publish(entry: dict) -> None:
             cur = json.loads(git("show", "origin/gh-pages:scripts.json"))
         except Exception:  # noqa: BLE001
             cur = {"scripts": []}
-        items = [x for x in cur.get("scripts", []) if x.get("id") != entry["id"]]
+        items = [x for x in cur.get("scripts", []) if x.get("id") != entry["id"] and x.get("sources")]   # never keep unsourced
         items.insert(0, entry)
         blob = git("hash-object", "-w", "--stdin", inp=json.dumps(
             {"updated": entry["made"], "scripts": items[:KEEP]}, indent=1, ensure_ascii=False).encode())

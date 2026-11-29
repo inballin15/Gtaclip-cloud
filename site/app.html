@@ -1380,7 +1380,7 @@ function renderScripts(box) {
   };
   nw.style.marginBottom = '10px'; box.append(nw);
   const list = el('div'); box.append(list); list.append(el('div', 'mut', 'Loading scripts…'));
-  loadScripts().then((d) => { list.textContent = ''; const xs = (d && d.scripts) || [];
+  loadScripts().then((d) => { list.textContent = ''; const xs = ((d && d.scripts) || []).filter((x) => (x.sources || []).length);   // only scripts built on looked-up tips
     if (!xs.length) { list.append(el('div', 'empty', 'Your first script is being written — check back in a few minutes.')); return; }
     for (const x of xs.slice(0, 8)) list.append(scriptCard(x));
   });
