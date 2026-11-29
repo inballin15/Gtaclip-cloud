@@ -1826,8 +1826,8 @@ def make_ed(cid: str, c: dict) -> bool:
             raw_get(c, raw, cid)
         except Exception:  # noqa: BLE001
             pass
-    if not GH_TOKEN or not raw.exists() or c.get("asis"):
-        return False
+    if not GH_TOKEN or not raw.exists() or c.get("asis") or c.pop("_raw_from_ed", False):
+        return False   # (_raw_from_ed: the footage IS the saved editor copy - keep that one, don't re-upload it)
     mom = c.get("moment") or {}
     win0 = float((c.get("raw_win") or [mom.get("start", 0)])[0]) if up else 0.0
     rs = duration_of(raw)
@@ -2158,6 +2158,38 @@ RAW_REL = "raws"   # your clips' footage, ready to use (colours fixed, bars off)
 
 def _raw_key(c: dict) -> str:
     return hashlib.sha1(json.dumps([c.get("raw_win"), c.get("bars"), c.get("src_commit"), c.get("src_link"), 1]).encode()).hexdigest()[:10]
+
+
+def ed_get(c: dict, raw: Path, cid: str) -> bool:
+    """Nov 28: the clip's full footage from its saved editor copy (the 'site-big' release, ~40 MB, seconds) instead of
+    downloading it from Twitch again (a stream clip took 16 min that way and the edit ran out of time).
+    Only when that copy covers the whole footage from 0 s (stream / Twitch clips), so every time in the clip stays right."""
+    e = c.get("ed") or {}
+    if c.get("source") == "upload" or not e.get("path") or float(e.get("t0") or 0) > 0.01:
+        return False
+    name = "v__" + e["path"][2:].replace("/", "__") if e["path"].startswith("v/") else ""
+    a = next((x for x in _ed_assets() if x["name"] == name), None) if name else None
+    if not a:
+        return False
+    try:
+        import requests
+        tmp_raw = raw.with_suffix(".dl.mp4")
+        with requests.get(f"https://api.github.com/repos/{REPO}/releases/assets/{a['id']}", stream=True, timeout=180,
+                          headers={"Accept": "application/octet-stream", **({"Authorization": f"Bearer {GH_TOKEN}"} if GH_TOKEN else {})}) as r:
+            r.raise_for_status()
+            with open(tmp_raw, "wb") as fh:
+                for chunk in r.iter_content(1 << 20):
+                    fh.write(chunk)
+        if tmp_raw.stat().st_size != a.get("size") or duration_of(tmp_raw) < 1:
+            tmp_raw.unlink(missing_ok=True)
+            return False
+        tmp_raw.replace(raw)
+        c["_raw_from_ed"] = True
+        log(f"got the footage from the saved editor copy (fast, no Twitch download): {cid}")
+        return True
+    except Exception as e2:  # noqa: BLE001
+        log(f"saved editor copy not available for {cid}: {e2}")
+        return False
 
 
 def raw_get(c: dict, raw: Path, cid: str) -> bool:
@@ -3616,6 +3648,8 @@ def main() -> None:
                 if not (VID / f"{cid}_final.mp4").exists():
                     c["status"] = "expired"
                 continue
+        if not raw.exists() and GH_TOKEN and ed_get(c, raw, cid):
+            pass   # (Nov 28) the saved full-quality copy: seconds, not a 16-minute Twitch download
         if not raw.exists():
             log(f"raw missing for {cid}; re-downloading")
             try:
@@ -3623,7 +3657,8 @@ def main() -> None:
                 shutil.move(str(f), raw)
             except Exception as e:  # noqa: BLE001
                 log(f"re-download failed {cid}: {e}")
-                c["status"] = "expired"
+                if not ((VID / f"{cid}_final.mp4").exists() and yours(c)):   # never lose a clip you worked on
+                    c["status"] = "expired"
                 continue
         try:
             (VID / f"{cid}.mp4").unlink(missing_ok=True)  # old preview copies
