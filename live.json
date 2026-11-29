@@ -397,7 +397,7 @@
    }
   ]
  },
- "updated": "2026-11-29T21:30:39Z",
+ "updated": "2026-11-29T21:34:46Z",
  "paused": false,
  "switched_at": "2026-11-29T20:47:33Z",
  "postnow": [],
@@ -1403,12 +1403,12 @@
  "submitted": {},
  "budget": {
   "day": "2026-11-29",
-  "used": 5,
+  "used": 6,
   "cap": 31,
   "slots": 6,
-  "remain30": 648,
-  "reset30": "2026-12-18T22:03:28Z",
-  "remain24": 597,
+  "remain30": 647,
+  "reset30": "2026-12-18T22:03:15Z",
+  "remain24": 596,
   "active": [
    [
     8,
@@ -1513,11 +1513,11 @@
    "posted_at": "2026-11-29T21:07:03Z",
    "video": "https://gtaclip-studio.pages.dev/v/ElatedFantasticFiddleheadsPoooound-2Ww-d_woCV0C2vcq_final.mp4?v=19090daa22&r=1795956967",
    "poster": "https://gtaclip-studio.pages.dev/v/ElatedFantasticFiddleheadsPoooound-2Ww-d_woCV0C2vcq.jpg",
-   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7713702892984732941",
+   "tiktok": "https://tiktok.com/@gtaclip96/video/7713702892984732941",
    "youtube": "",
    "status": {
     "tiktok": {
-     "state": "uploading",
+     "state": "live",
      "buffer_id": "6b0c93fc29c771e720d9b179",
      "error": ""
     }
@@ -3211,6 +3211,20 @@
  },
  "stats": [
   {
+   "service": "tiktok",
+   "link": "https://tiktok.com/@gtaclip96/video/7713702892984732941",
+   "sent": "2026-11-29T21:07:50.694Z",
+   "hook": "Kai Cenat freaked out after his character randomly took a nap in GTA 6 😳",
+   "clip": "ElatedFantasticFiddleheadsPoooound-2Ww-d_woCV0C2vcq",
+   "streamer": "Kai Cenat",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "reposts": 0,
+   "saves": 0
+  },
+  {
    "service": "youtube",
    "link": "https://www.youtube.com/shorts/yPjwtlDC5ic",
    "sent": "2026-11-29T09:47:19.000Z",
@@ -4541,6 +4555,6 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-11-29T21:30:39Z",
+ "stats_updated": "2026-11-29T21:34:46Z",
  "log": []
 }
