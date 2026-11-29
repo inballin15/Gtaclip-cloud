@@ -31,7 +31,7 @@ jobs:
             t=$(curl -s -A "$UA" -r 0- -o /tmp/f -w "%{http_code} %{size_download}" --max-time 60 "$B/$u"); 
             m=$(head -c 12 /tmp/f | od -An -c | tr -d ' \n' | cut -c5-12)
             tail=$(curl -s -A "$UA" -r -100000 -o /tmp/t -w "%{http_code} %{size_download}" --max-time 30 "$B/$u")
-            ok=1; [[ "$h" == "206 video/mp4 2" ]] || ok=0; [[ "$m" == ftyp* ]] || ok=0; [[ "$tail" == 206* ]] || ok=0
+            ok=1; [[ "$h" == "206 video/mp4 2" ]] || ok=0; [[ "$m" == *ftyp* ]] || ok=0; [[ "$tail" == 206* ]] || ok=0
             if [ $ok = 0 ]; then bad=$((bad+1)); echo "BAD  $id $k | first2: $h | whole: $t box:$m | last100k: $tail | $u"; else echo "ok   $id $k ($t)"; fi
           done < urls.txt
           echo "== $bad bad"
