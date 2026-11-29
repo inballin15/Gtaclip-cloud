@@ -397,7 +397,7 @@
    }
   ]
  },
- "updated": "2026-11-29T05:20:54Z",
+ "updated": "2026-11-29T05:25:30Z",
  "paused": true,
  "switched_at": "2026-11-27T16:56:58Z",
  "postnow": [],
@@ -1366,12 +1366,12 @@
  "submitted": {},
  "budget": {
   "day": "2026-11-29",
-  "used": 0,
+  "used": 1,
   "cap": 31,
   "slots": 6,
-  "remain30": 653,
+  "remain30": 652,
   "reset30": "2026-12-18T22:03:15Z",
-  "remain24": 598,
+  "remain24": 597,
   "active": [
    [
     8,
@@ -4442,6 +4442,6 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-11-29T05:20:54Z",
+ "stats_updated": "2026-11-29T05:25:30Z",
  "log": []
 }
