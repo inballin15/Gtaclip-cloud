@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T01:00:15Z",
+ "updated": "2026-11-29T03:01:27Z",
  "videos": 76,
  "v": 5,
  "findings": [
@@ -161,8 +161,8 @@
  },
  "style_weights": {
   "box": {
-   "white": 0.777,
-   "black": 0.223
+   "white": 0.778,
+   "black": 0.222
   },
   "cam": {
    "small": 0.318,
