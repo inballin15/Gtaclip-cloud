@@ -11,6 +11,8 @@ jobs:
         run: |
           B=https://gtaclip-studio.pages.dev
           UA="Mozilla/5.0 (iPhone; CPU iPhone OS 19_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.1 Mobile/15E148 Safari/604.1"
+          curl -sL -A "$UA" "$B/app?t=$(date +%s)" -o app.html; echo "site version: $(grep -o "render.mjs?v=[0-9]*" app.html | head -1) fallback: $(grep -c "phone copy would not play" app.html)"
+          curl -s -A "$UA" "$B/sw.js?t=$(date +%s)" | grep -o "gc-cliphq-[0-9]*" | head -1
           curl -s -A "$UA" "$B/queue.json?t=$(date +%s)" -o q.json
           curl -s -A "$UA" "https://raw.githubusercontent.com/${{ github.repository }}/edits/edits.json" -o e.json
           python3 - <<'PY'
