@@ -397,11 +397,11 @@
    }
   ]
  },
- "updated": "2026-11-29T01:36:18Z",
+ "updated": "2026-11-29T01:40:33Z",
  "paused": true,
  "switched_at": "2026-11-27T16:56:58Z",
  "postnow": [],
- "next_slot": "2026-11-29T01:37:00Z",
+ "next_slot": "2026-11-29T13:37:00Z",
  "up_next": null,
  "videos": [
   {
@@ -1462,7 +1462,9 @@
    "error": "InvalidInputError: Invalid post: Video could not be read from its URL."
   }
  ],
- "blocked": [],
+ "blocked": [
+  "vod2943284130_23051"
+ ],
  "posts": {
   "vod2943284130_9502": {
    "id": "vod2943284130_9502",
@@ -4442,6 +4444,6 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-11-29T01:36:18Z",
+ "stats_updated": "2026-11-29T01:40:33Z",
  "log": []
 }
