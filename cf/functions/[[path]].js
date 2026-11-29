@@ -61,9 +61,13 @@ export async function onRequest({ request, env }) {
       hit = null;   // size unknown: answer from the file itself below
     }
     if (hit) { const r = new Response(hit.body, hit); r.headers.set('accept-ranges', 'bytes'); r.headers.set('content-type', ct); return r; }
-    const full = await env.ASSETS.fetch(key);
+    let full = await env.ASSETS.fetch(key);
     if (full.status !== 200) return full;
-    const size = +full.headers.get('content-length') || 0;
+    let size = +full.headers.get('content-length') || 0;
+    if (!size) {   // Nov 28: Cloudflare didn't say the size - read the file (all under 25 MB) so ranges ALWAYS get 206 (iPhones need it)
+      const ab = await full.arrayBuffer(); size = ab.byteLength;
+      full = new Response(ab, { status: 200, headers: { 'content-type': ct, 'content-length': String(size) } });
+    }
     const rr = range && size ? parseRange(range, size) : null;
     if (rr === 'bad') return new Response(null, { status: 416, headers: { 'content-range': `bytes */${size}` } });
     const body = new Response(full.body, { headers: { 'content-type': ct, 'accept-ranges': 'bytes', 'cache-control': 'public, max-age=86400', ...(etag ? { etag } : {}), ...(size ? { 'content-length': String(size) } : {}) } });
