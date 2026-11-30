@@ -397,12 +397,12 @@
    }
   ]
  },
- "updated": "2026-11-30T18:03:01Z",
+ "updated": "2026-11-30T18:07:40Z",
  "paused": false,
  "switched_at": "2026-11-29T20:47:33Z",
  "postnow": [],
- "next_slot": "2026-11-30T18:07:00Z",
- "up_next": "CogentTubularButterflyUWot-grvnfYVKR2zHAGXL",
+ "next_slot": "2026-11-30T21:07:00Z",
+ "up_next": "GentleCredulousCattleTBTacoRight-0LK0Cvup34qjMhPe",
  "videos": [
   {
    "link": "https://www.tiktok.com/@gtaclip96/video/7714016465095101709",
@@ -1398,12 +1398,12 @@
  "submitted": {},
  "budget": {
   "day": "2026-11-30",
-  "used": 7,
+  "used": 9,
   "cap": 32,
   "slots": 7,
-  "remain30": 634,
-  "reset30": "2026-12-18T22:03:15Z",
-  "remain24": 583,
+  "remain30": 632,
+  "reset30": "2026-12-18T22:03:28Z",
+  "remain24": 598,
   "active": [
    [
     8,
@@ -1500,6 +1500,43 @@
  ],
  "blocked": [],
  "posts": {
+  "CogentTubularButterflyUWot-grvnfYVKR2zHAGXL": {
+   "id": "CogentTubularButterflyUWot-grvnfYVKR2zHAGXL",
+   "hook": "ohnePixel FREAKED OUT after seeing a $6K repair bill for his Bugatti",
+   "streamer": "ohnePixel",
+   "login": "ohnepixel",
+   "campaign": "",
+   "tag": "#ohnePixel",
+   "caption": "",
+   "why": "1:07 PM slot",
+   "posted_at": "2026-11-30T18:07:40Z",
+   "video": "https://gtaclip-studio.pages.dev/v/CogentTubularButterflyUWot-grvnfYVKR2zHAGXL_final.mp4?v=8743f46560&r=1796060093",
+   "poster": "https://gtaclip-studio.pages.dev/v/CogentTubularButterflyUWot-grvnfYVKR2zHAGXL.jpg",
+   "tiktok": "",
+   "youtube": "",
+   "status": {
+    "tiktok": {
+     "state": "uploading",
+     "buffer_id": "6b0dbb71a5d374c1a86cdf05",
+     "error": ""
+    }
+   },
+   "platforms": [
+    "tiktok"
+   ],
+   "hook_kind": "ai",
+   "hook_variant": "lowcaps",
+   "style": {
+    "box": "white",
+    "cam": "medium",
+    "hooklen": "story",
+    "punch": "off",
+    "pbar": "on",
+    "cap": "story"
+   },
+   "viral": 88,
+   "seconds": 21
+  },
   "CheerfulLachrymoseCormorantHeyGuys-F31ls6l5zzvt0RJI": {
    "id": "CheerfulLachrymoseCormorantHeyGuys-F31ls6l5zzvt0RJI",
    "hook": "Kai Cenat ROASTED an NPC after she called him a dirty introvert",
@@ -4758,6 +4795,9 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-11-30T18:03:01Z",
- "log": []
+ "stats_updated": "2026-11-30T18:07:40Z",
+ "log": [
+  "[18:07:41Z] posting CogentTubularButterflyUWot-grvnfYVKR2zHAGXL (1:07 PM slot) to tiktok: ohnePixel FREAKED OUT after seeing a $6K repair bill for his Bugatti",
+  "[18:07:55Z]   tiktok: uploading "
+ ]
 }
