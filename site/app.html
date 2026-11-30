@@ -1578,6 +1578,56 @@ function openGetPaid(r) {
   sheet(camp && CR[camp] ? `Get paid · ${camp}` : 'Get paid', nodes);
 }
 
+// ---------------------------------------------------------------- INSTANT edits (Nov 30, like TikTok)
+// Save stores your edit and the card plays it AT ONCE, drawn live from the footage with your layout, text and cut -
+// nothing to wait for. The real video files are made in the background (your phone's copy for Save to Photos,
+// GitHub's copy for posting); once GitHub's newer copy is on the site it takes over.
+let LIVEED = ls.get('gc-live', {});
+function liveOf(r) { const v = LIVEED[r.id]; if (!v) return null;
+  if ((r.rendered || 0) * 1000 > v.at + 30000 || Date.now() - v.at > 2 * 86400e3) { delete LIVEED[r.id]; ls.set('gc-live', LIVEED); return null; }
+  return v; }
+function setLive(r, S, ED) { if (!ED) return; LIVEED[r.id] = { at: Date.now(), S: JSON.parse(JSON.stringify(S)), ED: { src: ED.src, t0: +ED.t0 || 0, t1: +ED.t1 || 0 } };
+  ls.set('gc-live', LIVEED); lastSig = ''; render(); }
+function withCam(r, S) {   // never a layout without its webcam (same rule as the phone's video maker)
+  if (!S.cam && S.mode !== 'irl' && S.mode !== 'full') {
+    const c = String((r.user_layout || {}).cam || r.cam_used || r.cam || '').split(',').map(Number);
+    return c.length === 4 && c.every((v) => isFinite(v)) ? { ...S, cam: c } : { ...S, mode: 'full' };
+  }
+  return S;
+}
+async function livePlayer(r, lv, holder) {
+  const S = withCam(r, lv.S), ED = lv.ED; const CW = 720, CH = 1280, k = CW / 1080;
+  const cv = el('canvas'); cv.width = CW; cv.height = CH; cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;background:#000;z-index:3';
+  const g = cv.getContext('2d');
+  const v = document.createElement('video'); v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = ED.src;
+  const cut = (S.span || baseCutOf(r)).map(Number); const a = Math.max(0, cut[0] - ED.t0), b = Math.max(a + 0.5, cut[1] - ED.t0);
+  const lay = S.mode === 'irl' ? `irl:${(S.irl_x ?? 0.5).toFixed(3)}` : S.mode;
+  const r2 = { ...r, layout_used: lay, layout: lay, user_layout: { ...(r.user_layout || {}), top_h: S.top_h } };
+  const text = (S.hook || '').trim(); let hk = null, top = 0;
+  try { hk = text ? await hookCanvas(text, S.hook_style || 'white', S.hook_scale || 1) : null; } catch (e) { hk = null; }
+  if (hk) top = Math.max(150, Math.min(1920 - hk.height - 300, hookTop(r2, hk.height, S.hook_y)));
+  const ctaY = hk ? ctaCenter(r2, top, hk.height) : 900;
+  const view = (r.layout_used || r.layout) === 'react' ? r.react_view : null;
+  let RMx = RMOD; if (!RMx && !r.plain) import(PAGES + 'vendor/render.mjs?v=15').then((m) => { RMx = RMOD = m; }).catch(() => {});
+  let raf = 0, alive = true;
+  const frame = () => {
+    if (!alive) return;
+    if (!document.body.contains(cv)) { alive = false; v.pause(); v.removeAttribute('src'); return; }
+    if (v.readyState >= 2 && v.videoWidth) {
+      if (v.currentTime >= b - 0.02) { v.currentTime = a; }
+      const t = Math.max(0, v.currentTime - a);
+      try { drawLayout(g, v, v.videoWidth, v.videoHeight, S, CW, CH, view, t); } catch (e) { /* next frame */ }
+      if (hk) g.drawImage(hk, (CW - hk.width * k) / 2, top * k, hk.width * k, hk.height * k);
+      if (RMx && !r.plain) { g.save(); g.scale(k, k); try { RMx.drawCta(g, t, ctaY); } catch (e) { /* */ } g.restore(); }
+    }
+    raf = requestAnimationFrame(frame);
+  };
+  v.addEventListener('loadedmetadata', () => { v.currentTime = a; v.play().catch(() => {}); }, { once: true });
+  cv.onclick = () => { if (v.paused) v.play().catch(() => {}); else v.pause(); };
+  holder.append(cv); raf = requestAnimationFrame(frame);
+  try { v.load(); } catch (e) { /* */ }
+  return cv;
+}
 function clipCard(r, st) {
   const c = el('div', 'clip' + (r.nowing ? ' now' : '')); c.id = 'c-' + r.id;
   const vb = el('div', 'vbox'); vb.style.backgroundImage = `url(${PAGES + (r.vposter || r.poster)})`;
@@ -1589,7 +1639,12 @@ function clipCard(r, st) {
   if (r.viral != null) { const s = el('div', 'score ' + (r.viral_verdict || '')); s.append(document.createTextNode(r.viral), el('small', null, { post: 'Post it', maybe: 'Maybe', skip: 'Skip' }[r.viral_verdict] || 'score')); vb.append(s); }
   const pl = el('button', 'play'); pl.setAttribute('aria-label', 'Play'); pl.append(el('i', null, '▶'));
   const tr = trimOf(r);
-  pl.onclick = () => { const vd = el('video'); vd.controls = true; vd.playsInline = true; vd.setAttribute('playsinline', ''); vd.autoplay = true; vb.append(vd);
+  const lvE = liveOf(r); const lvl = localOf(r);
+  if (lvE && !(lvl && lvl.at > lvE.at + 1000)) top.append(el('span', 'pill', 'Edited \u2713'));
+  pl.onclick = () => {
+    const lv = liveOf(r); const lc = localOf(r);
+    if (lv && !(lc && lc.at > lv.at + 1000)) { pl.remove(); livePlayer(r, lv, vb); return; }   // your edit, instantly
+    const vd = el('video'); vd.controls = true; vd.playsInline = true; vd.setAttribute('playsinline', ''); vd.autoplay = true; vb.append(vd);
     const siteCopy = () => { if (!(tr && trimPlay(r, tr, vd, vb))) { vd.src = U(vidOf(r)); withPreview(r, vd, vb); } };
     let tries = 0;
     vd.addEventListener('error', () => {   // Nov 28: a video that won't play never leaves a dead player
@@ -2372,16 +2427,23 @@ function openEditor(r) {
       if (S.hook_y !== b0.hook_y && S.hook_y != null) t.hook_y = +S.hook_y.toFixed(3);
       if (Math.abs(S.hook_scale - b0.hook_scale) > 0.01) t.hook_scale = +S.hook_scale.toFixed(2);
       if (!Object.keys(t).length) { ls.set(draftKey, null); close(); return; }
-      if (await quickText(r, t)) { ls.set(draftKey, null); close(); }
-      else { sv.disabled = false; sv.textContent = 'Save'; }
+      // instant (Nov 30): the editor closes at once and the card plays your new text; sending happens behind
+      ls.set(draftKey, null); close(); if (ED) setLive(r, S, ED); toast('Saved ✓');
+      quickText(r, t);
       return;
     }
     const canPhone = !!(ED && ED.full && window.VideoEncoder && window.VideoDecoder && !(S.speed > 1.01));
     const Sx = JSON.parse(JSON.stringify(S));
     if (canPhone && ghKey()) {   // instant: your phone starts at once; GitHub's posting copy is asked for at the same time
-      ls.set(draftKey, null); delete TRIMS[r.id]; ls.set('gc-trims', TRIMS); close(); toast('Saved ✓');
+      ls.set(draftKey, null); delete TRIMS[r.id]; ls.set('gc-trims', TRIMS); close(); setLive(r, Sx, ED); toast('Saved ✓');
       localMake(r, Sx, ED);
       ghTap('layout: ' + r.id, JSON.stringify(out)).then((ok) => { if (!ok) toast('Saved on your phone — the posting copy didn’t start, tap Save again'); });
+      return;
+    }
+    if (ED) {   // instant (Nov 30): closes now, the card plays your edit from the footage; GitHub's copy is asked for behind
+      ls.set(draftKey, null); delete TRIMS[r.id]; ls.set('gc-trims', TRIMS); close(); setLive(r, Sx, ED); toast('Saved ✓');
+      if (canPhone) localMake(r, Sx, ED); else startJob(r.id, 'remake');
+      ghTap('layout: ' + r.id, JSON.stringify(out)).then((ok) => { if (!ok) toast('Saved on this phone — the posting copy didn’t start, open Edit and tap Save again'); });
       return;
     }
     if (await ghTap('layout: ' + r.id, JSON.stringify(out))) {
