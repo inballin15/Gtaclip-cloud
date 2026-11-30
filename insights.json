@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T23:30:44Z",
- "videos": 77,
+ "updated": "2026-11-30T01:31:37Z",
+ "videos": 78,
  "v": 5,
  "findings": [
   {
    "feature": "streamer",
    "value": "xQc",
-   "x": 12.56,
+   "x": 12.43,
    "n": 3
   },
   {
@@ -36,13 +36,13 @@
   {
    "feature": "hook style",
    "value": "question",
-   "x": 0.32,
+   "x": 0.31,
    "n": 3
   },
   {
    "feature": "emotion word",
    "value": "STUNNED",
-   "x": 0.34,
+   "x": 0.33,
    "n": 6
   },
   {
@@ -54,26 +54,26 @@
   {
    "feature": "CAPS words",
    "value": "4-6",
-   "x": 0.42,
+   "x": 0.41,
    "n": 6
   },
   {
    "feature": "style:box",
    "value": "black",
-   "x": 0.44,
+   "x": 0.43,
    "n": 8
   },
   {
    "feature": "question",
    "value": "yes",
    "x": 2.16,
-   "n": 4
+   "n": 5
   },
   {
-   "feature": "streamer",
-   "value": "Kai",
-   "x": 2.05,
-   "n": 3
+   "feature": "hook style",
+   "value": "formula",
+   "x": 0.49,
+   "n": 17
   },
   {
    "feature": "style:hooklen",
@@ -82,22 +82,16 @@
    "n": 12
   },
   {
-   "feature": "hook style",
-   "value": "formula",
-   "x": 0.5,
-   "n": 17
-  },
-  {
    "feature": "streamer",
-   "value": "caseoh_",
-   "x": 1.99,
+   "value": "Kai",
+   "x": 2.02,
    "n": 3
   },
   {
    "feature": "streamer",
-   "value": "IShowSpeed",
-   "x": 1.93,
-   "n": 12
+   "value": "caseoh_",
+   "x": 1.96,
+   "n": 3
   },
   {
    "feature": "style:cam",
@@ -106,16 +100,22 @@
    "n": 11
   },
   {
+   "feature": "streamer",
+   "value": "IShowSpeed",
+   "x": 1.91,
+   "n": 12
+  },
+  {
    "feature": "style:cam",
    "value": "medium",
-   "x": 0.55,
+   "x": 0.54,
    "n": 26
   },
   {
    "feature": "CAPS words",
    "value": "0-1",
-   "x": 1.81,
-   "n": 38
+   "x": 1.8,
+   "n": 39
   },
   {
    "feature": "CAPS words",
@@ -127,13 +127,13 @@
    "feature": "hook style",
    "value": "unknown",
    "x": 1.64,
-   "n": 42
+   "n": 43
   },
   {
    "feature": "streamer",
    "value": "?",
-   "x": 1.59,
-   "n": 18
+   "x": 1.61,
+   "n": 19
   },
   {
    "feature": "posted",
@@ -142,21 +142,21 @@
    "n": 15
   },
   {
-   "feature": "posted",
-   "value": "morning (7-11)",
-   "x": 1.52,
-   "n": 14
+   "feature": "style:punch",
+   "value": "off",
+   "x": 0.65,
+   "n": 9
   }
  ],
  "guidance": [
-  "AVOID: emotion word = STUNNED (0.34x views, 6 videos)"
+  "AVOID: emotion word = STUNNED (0.33x views, 6 videos)"
  ],
  "weights": {
   "formula": 0.069,
   "news": 0.069,
   "quote": 0.069,
   "question": 0.069,
-  "vibe": 0.639,
+  "vibe": 0.64,
   "lowcaps": 0.084
  },
  "style_weights": {
@@ -165,8 +165,8 @@
    "black": 0.223
   },
   "cam": {
-   "small": 0.318,
-   "medium": 0.682
+   "small": 0.319,
+   "medium": 0.681
   },
   "hooklen": {
    "tiny": 0.189,
@@ -177,8 +177,8 @@
    "on": 0.546
   },
   "pbar": {
-   "off": 0.44,
-   "on": 0.56
+   "off": 0.439,
+   "on": 0.561
   },
   "cap": {
    "question": 0.34,
@@ -244,6 +244,11 @@
   }
  },
  "feed": [
+  {
+   "at": "2026-11-30T01:31:37Z",
+   "kind": "data",
+   "text": "judged 78 videos (was 77)"
+  },
   {
    "at": "2026-11-29T15:18:14Z",
    "kind": "data",
@@ -388,11 +393,6 @@
    "at": "2026-11-24T22:05:45Z",
    "kind": "data",
    "text": "judged 49 videos (was 48)"
-  },
-  {
-   "at": "2026-11-24T22:05:45Z",
-   "kind": "dropped",
-   "text": "DO: hook length = medium (60-90) (1.41x views, 8 videos)"
   }
  ]
 }
