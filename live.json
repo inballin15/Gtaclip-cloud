@@ -397,7 +397,7 @@
    }
   ]
  },
- "updated": "2026-11-30T13:57:59Z",
+ "updated": "2026-11-30T14:03:08Z",
  "paused": false,
  "switched_at": "2026-11-29T20:47:33Z",
  "postnow": [],
@@ -1400,12 +1400,12 @@
  "submitted": {},
  "budget": {
   "day": "2026-11-30",
-  "used": 3,
+  "used": 4,
   "cap": 32,
   "slots": 7,
-  "remain30": 638,
-  "reset30": "2026-12-18T22:03:25Z",
-  "remain24": 587,
+  "remain30": 637,
+  "reset30": "2026-12-18T22:03:15Z",
+  "remain24": 586,
   "active": [
    [
     8,
@@ -1514,11 +1514,11 @@
    "posted_at": "2026-11-30T13:37:19Z",
    "video": "https://gtaclip-studio.pages.dev/v/vod2944941080_25741_final.mp4?v=d08b8afb48&r=1796035552",
    "poster": "https://gtaclip-studio.pages.dev/v/vod2944941080_25741.jpg",
-   "tiktok": "",
+   "tiktok": "https://tiktok.com/@gtaclip96/video/7713958140684832013",
    "youtube": "",
    "status": {
     "tiktok": {
-     "state": "uploading",
+     "state": "live",
      "buffer_id": "6b0d7c136f58797dad6640ff",
      "error": ""
     }
@@ -3324,6 +3324,20 @@
  "stats": [
   {
    "service": "tiktok",
+   "link": "https://tiktok.com/@gtaclip96/video/7713958140684832013",
+   "sent": "2026-11-30T13:38:05.252Z",
+   "hook": "How did his car even explode that fast in GTA 6? 💀",
+   "clip": "",
+   "streamer": "yourragegaming",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "reposts": 0,
+   "saves": 0
+  },
+  {
+   "service": "tiktok",
    "link": "https://tiktok.com/@gtaclip96/video/7713772791195028767",
    "sent": "2026-11-30T01:38:48.444Z",
    "hook": "Would you have stayed to film the alligator or run away immediately? 😳",
@@ -4695,6 +4709,6 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-11-30T13:57:59Z",
+ "stats_updated": "2026-11-30T14:03:08Z",
  "log": []
 }
