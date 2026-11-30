@@ -28,6 +28,10 @@ MAX_BACK_H = 8          # never look further back than this (the queue only keep
 CHUNK_MIN = 90          # most minutes of one broadcast checked per run
 TAIL_SKIP_S = 60        # leave the last minute of a live stream for next time (still being written)
 PER_CHUNK = 3           # best moments kept per checked chunk
+# Nicholas, Nov 30: "why limit it to 5 - I just want the funniest moments". A streamer with vod_min_ai keeps EVERY
+# moment the AI rates at least that funny/strong (0-10), up to a safety cap (vod_max) - not a fixed number per chunk.
+# If the AI can't answer (quota), it falls back to the best vod_per_chunk by signals as before.
+VOD_MAX = 15
 
 
 def log(m: str) -> None:
@@ -126,7 +130,17 @@ def main() -> None:
                 except Exception as e:  # noqa: BLE001
                     chat = None
                     log(f"chat skipped: {e}")
-                moments = viral.find_moments(audio, max_clips=int(s.get("vod_per_chunk", PER_CHUNK)), log=log, streamer=s.get("name", login), chat=chat)
+                per = int(s.get("vod_per_chunk", PER_CHUNK))
+                bar = s.get("vod_min_ai")
+                moments = viral.find_moments(audio, max_clips=int(s.get("vod_max", VOD_MAX)) if bar else per, log=log,
+                                             streamer=s.get("name", login), chat=chat)
+                if bar:
+                    rated = [m for m in moments if m.get("ai_score") is not None]
+                    if rated:
+                        moments = [m for m in rated if m["ai_score"] >= float(bar)]
+                        log(f"{s.get('name', login)}: {len(moments)} of {len(rated)} moments rated {bar}+/10 by the AI - keeping all of them")
+                    else:
+                        moments = moments[:per]   # AI unavailable: best few by signals, as before
             except Exception as e:  # noqa: BLE001
                 log(f"{login}: VOD audio failed {str(e)[:150]}")
                 shutil.rmtree(tmp, ignore_errors=True)
