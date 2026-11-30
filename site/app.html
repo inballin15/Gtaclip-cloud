@@ -797,6 +797,8 @@ function render() {
   // keep playing videos playing
   const playing = m.querySelector('video:not([paused])');
   if (playing && (tab === 'clips' || tab === 'mine' || tab === 'today') && !playing.paused) return;
+  const livePlaying = [...m.querySelectorAll('canvas[data-live]')].some((c) => c._v && !c._v.paused);
+  if (livePlaying && (tab === 'clips' || tab === 'today')) return;
   const same = m.dataset.tab === tab;
   m.replaceChildren(v); if (same) { v.classList.add('still'); window.scrollTo(0, scroll); } else countUp(v);
   m.dataset.tab = tab;
@@ -1595,9 +1597,9 @@ function withCam(r, S) {   // never a layout without its webcam (same rule as th
   }
   return S;
 }
-async function livePlayer(r, lv, holder) {
+async function livePlayer(r, lv, holder, autoplay = true) {
   const S = withCam(r, lv.S), ED = lv.ED; const CW = 720, CH = 1280, k = CW / 1080;
-  const cv = el('canvas'); cv.width = CW; cv.height = CH; cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;background:#000;z-index:3';
+  const cv = el('canvas'); cv.width = CW; cv.height = CH; cv.dataset.live = r.id; cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;background:#000;z-index:2';
   const g = cv.getContext('2d');
   const v = document.createElement('video'); v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = ED.src;
   const cut = (S.span || baseCutOf(r)).map(Number); const a = Math.max(0, cut[0] - ED.t0), b = Math.max(a + 0.5, cut[1] - ED.t0);
@@ -1609,11 +1611,12 @@ async function livePlayer(r, lv, holder) {
   const ctaY = hk ? ctaCenter(r2, top, hk.height) : 900;
   const view = (r.layout_used || r.layout) === 'react' ? r.react_view : null;
   let RMx = RMOD; if (!RMx && !r.plain) import(PAGES + 'vendor/render.mjs?v=15').then((m) => { RMx = RMOD = m; }).catch(() => {});
-  let raf = 0, alive = true;
+  let raf = 0, alive = true, dirty = true; cv._v = v;
+  v.addEventListener('seeked', () => { dirty = true; });
   const frame = () => {
     if (!alive) return;
-    if (!document.body.contains(cv)) { alive = false; v.pause(); v.removeAttribute('src'); return; }
-    if (v.readyState >= 2 && v.videoWidth) {
+    if (!cv.isConnected && cv._gone) { alive = false; v.pause(); v.removeAttribute('src'); return; }
+    if (v.readyState >= 2 && v.videoWidth && (dirty || !v.paused)) { dirty = false;
       if (v.currentTime >= b - 0.02) { v.currentTime = a; }
       const t = Math.max(0, v.currentTime - a);
       try { drawLayout(g, v, v.videoWidth, v.videoHeight, S, CW, CH, view, t); } catch (e) { /* next frame */ }
@@ -1622,8 +1625,11 @@ async function livePlayer(r, lv, holder) {
     }
     raf = requestAnimationFrame(frame);
   };
-  v.addEventListener('loadedmetadata', () => { v.currentTime = a; v.play().catch(() => {}); }, { once: true });
+  v.addEventListener('loadedmetadata', () => { v.currentTime = a; if (autoplay) v.play().catch(() => {}); }, { once: true });
+  cv._play = () => { v.play().catch(() => {}); };
   cv.onclick = () => { if (v.paused) v.play().catch(() => {}); else v.pause(); };
+  // the card list is rebuilt now and then: a card that leaves the page for good stops its player (checked lazily)
+  const mo = setInterval(() => { if (!cv.isConnected) { cv._gone = (cv._gone || 0) + 1; if (cv._gone > 3) { clearInterval(mo); alive = false; v.pause(); v.removeAttribute('src'); try { v.load(); } catch (e) { /* */ } } } else cv._gone = 0; }, 1000);
   holder.append(cv); raf = requestAnimationFrame(frame);
   try { v.load(); } catch (e) { /* */ }
   return cv;
@@ -1641,9 +1647,16 @@ function clipCard(r, st) {
   const tr = trimOf(r);
   const lvE = liveOf(r); const lvl = localOf(r);
   if (lvE && !(lvl && lvl.at > lvE.at + 1000)) top.append(el('span', 'pill', 'Edited \u2713'));
+  // your edit shows on the card at once (its first frame, drawn from the footage) - no old picture
+  const keepLive = document.querySelector(`canvas[data-live="${CSS.escape(r.id)}"]`);
+  let liveCv = null;
+  if (lvE && !(lvl && lvl.at > lvE.at + 1000)) {
+    if (keepLive && keepLive._lvAt === lvE.at) { liveCv = keepLive; vb.append(keepLive); if (!keepLive._v.paused) pl.style.display = 'none'; }   // a rebuild keeps it playing
+    else livePlayer(r, lvE, vb, false).then((cv) => { liveCv = cv; cv._lvAt = lvE.at; }).catch(() => {});
+  }
   pl.onclick = () => {
     const lv = liveOf(r); const lc = localOf(r);
-    if (lv && !(lc && lc.at > lv.at + 1000)) { pl.remove(); livePlayer(r, lv, vb); return; }   // your edit, instantly
+    if (lv && !(lc && lc.at > lv.at + 1000)) { pl.style.display = 'none'; if (liveCv) liveCv._play(); else livePlayer(r, lv, vb).then((cv) => { liveCv = cv; cv._lvAt = lv.at; }); return; }   // your edit, instantly
     const vd = el('video'); vd.controls = true; vd.playsInline = true; vd.setAttribute('playsinline', ''); vd.autoplay = true; vb.append(vd);
     const siteCopy = () => { if (!(tr && trimPlay(r, tr, vd, vb))) { vd.src = U(vidOf(r)); withPreview(r, vd, vb); } };
     let tries = 0;
@@ -1656,7 +1669,7 @@ function clipCard(r, st) {
     if (localOf(r)) vd.src = localOf(r).url;   // the video your phone just made from your edit
     else siteCopy();
     pl.remove(); vd.play().catch(() => {}); };
-  vb.append(pl); c.append(vb);
+  pl.style.zIndex = 4; vb.append(pl); c.append(vb);
   const b = el('div', 'cbody');
   const meta = el('div', 'row'); meta.append(badge(st), el('span', 'mut', `${r.final_s || r.seconds || '?'}s · ${r.created ? ago(r.created) : ''}`)); b.append(meta);
   if (r.view_ok === false) b.append(el('div', 'note warn', `Held back — needs a look: ${r.view_why || 'doesn\u2019t fit the TikTok screen'}. Fix it in Edit (it re-checks).`));

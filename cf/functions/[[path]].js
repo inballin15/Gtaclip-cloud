@@ -88,7 +88,11 @@ export async function onRequest({ request, env }) {
   // 2) a file over 25 MB: from the GitHub release
   const name = path.replace(/^\/+/, '').replace(/\//g, '__');
   const h = new Headers(); if (range) h.set('range', range);
-  const r = await fetch(BIG + encodeURIComponent(name), { headers: h, redirect: 'follow', cf: { cacheTtl: 3600, cacheEverything: true } });
+  // Nov 30: a byte-range ask goes straight to GitHub (it answers 206 at once) - before, Cloudflare first pulled the
+  // WHOLE file (your 60-80 MB clips) into its cache, so iPhones gave up (crossed-out play button); and a re-made clip
+  // keeps its file name, so the cache key now includes the version (?v=...&r=...) - never the old video
+  const src = BIG + encodeURIComponent(name) + (url.search || '');
+  const r = await fetch(src, range ? { headers: h, redirect: 'follow' } : { headers: h, redirect: 'follow', cf: { cacheTtl: 3600, cacheEverything: true } });
   if (!r.ok && r.status !== 206) return new Response('not found', { status: 404 });
   const out = new Headers();
   for (const k of ['content-length', 'content-range', 'etag', 'last-modified']) { const v = r.headers.get(k); if (v) out.set(k, v); }
