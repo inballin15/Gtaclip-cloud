@@ -1942,7 +1942,8 @@ def view_check(video: Path, lay: str, info: dict | None) -> tuple[bool, str]:
         return False, "the video won't open"
     if max(float(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY).mean()) for f in frames) < 22:
         probs.append("the picture is black / too dark")
-    else:   # Nov 25: a dead black band (an empty gap in the layout) anywhere on screen, in most frames
+    elif lay != "full":   # Nov 25: a dead black band (an empty gap in the layout) anywhere on screen, in most frames
+                         # (Nov 30: not in Full screen - the black bars above / below the stream ARE the look)
         bands = []
         for f in frames:
             g_ = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
@@ -3264,8 +3265,8 @@ def main() -> None:
                 for k in ("final_hash", "clean_v", "final_v", "react_view", "react_by", "cam_used", "layout_used"):
                     c0.pop(k, None)
                 log(f"{cid0}: Kai is playing (a duo's webcam isn't a reaction) - re-made game-big")
-    if st.get("band_recheck_v", 0) < 1:   # one time (Nov 25): black-band check only looks where people can see
-        st["band_recheck_v"] = 1
+    if st.get("band_recheck_v", 0) < 2:   # one time (Nov 25): black-band check only looks where people can see
+        st["band_recheck_v"] = 2         # (v2 Nov 30: Full screen clips are never held back for their black bars)
         n = 0
         for cid0, c0 in clips.items():
             f0 = VID / f"{cid0}_final.mp4"
