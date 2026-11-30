@@ -1,13 +1,13 @@
 {
  "insights": {
-  "updated": "2026-11-30T19:49:36Z",
-  "videos": 81,
+  "updated": "2026-11-30T21:52:57Z",
+  "videos": 82,
   "v": 5,
   "findings": [
    {
     "feature": "streamer",
     "value": "xQc",
-    "x": 12.08,
+    "x": 11.92,
     "n": 3
    },
    {
@@ -23,21 +23,21 @@
     "n": 5
    },
    {
+    "feature": "streamer",
+    "value": "Lacy",
+    "x": 0.27,
+    "n": 12
+   },
+   {
     "feature": "hook length",
     "value": "long (90+)",
     "x": 0.28,
     "n": 4
    },
    {
-    "feature": "streamer",
-    "value": "Lacy",
-    "x": 0.28,
-    "n": 12
-   },
-   {
     "feature": "hook style",
     "value": "question",
-    "x": 0.31,
+    "x": 0.3,
     "n": 3
    },
    {
@@ -51,6 +51,12 @@
     "value": "Clix",
     "x": 0.39,
     "n": 6
+   },
+   {
+    "feature": "streamer",
+    "value": "Nick Eh 30",
+    "x": 2.53,
+    "n": 3
    },
    {
     "feature": "CAPS words",
@@ -67,56 +73,62 @@
    {
     "feature": "question",
     "value": "yes",
-    "x": 2.12,
+    "x": 2.09,
     "n": 5
-   },
-   {
-    "feature": "streamer",
-    "value": "Kai",
-    "x": 1.97,
-    "n": 3
    },
    {
     "feature": "style:box",
     "value": "black",
-    "x": 0.51,
+    "x": 0.5,
     "n": 9
    },
    {
-    "feature": "hook style",
-    "value": "formula",
-    "x": 0.52,
-    "n": 18
-   },
-   {
     "feature": "streamer",
-    "value": "caseoh_",
-    "x": 1.91,
+    "value": "Kai",
+    "x": 1.93,
     "n": 3
    },
    {
     "feature": "streamer",
+    "value": "caseoh_",
+    "x": 1.88,
+    "n": 3
+   },
+   {
+    "feature": "style:pbar",
+    "value": "on",
+    "x": 1.84,
+    "n": 5
+   },
+   {
+    "feature": "streamer",
     "value": "IShowSpeed",
-    "x": 1.85,
+    "x": 1.82,
     "n": 12
    },
    {
+    "feature": "hook style",
+    "value": "formula",
+    "x": 0.56,
+    "n": 19
+   },
+   {
     "feature": "style:cam",
-    "value": "medium",
-    "x": 0.55,
-    "n": 27
+    "value": "small",
+    "x": 0.56,
+    "n": 12
    },
    {
     "feature": "CAPS words",
     "value": "0-1",
     "x": 1.76,
-    "n": 41
+    "n": 42
    },
    {
     "feature": "style:cam",
-    "value": "small",
+    "value": "medium",
     "x": 0.57,
-    "n": 12
+    "n": 28
    },
    {
     "feature": "CAPS words",
@@ -125,28 +137,16 @@
     "n": 34
    },
    {
-    "feature": "style:pbar",
-    "value": "on",
-    "x": 1.66,
-    "n": 4
-   },
-   {
     "feature": "hook style",
     "value": "unknown",
-    "x": 1.61,
+    "x": 1.6,
     "n": 44
    },
    {
     "feature": "streamer",
     "value": "?",
-    "x": 1.56,
+    "x": 1.54,
     "n": 19
-   },
-   {
-    "feature": "posted",
-    "value": "night (19+)",
-    "x": 0.65,
-    "n": 16
    }
   ],
   "guidance": [
@@ -162,39 +162,42 @@
   },
   "style_weights": {
    "box": {
-    "white": 0.766,
-    "black": 0.234
+    "white": 0.772,
+    "black": 0.228
    },
    "cam": {
-    "small": 0.328,
-    "medium": 0.672
+    "small": 0.319,
+    "medium": 0.681
    },
    "hooklen": {
-    "tiny": 0.182,
-    "story": 0.818
+    "tiny": 0.176,
+    "story": 0.824
    },
    "punch": {
-    "off": 0.452,
-    "on": 0.548
+    "off": 0.44,
+    "on": 0.56
    },
    "pbar": {
-    "off": 0.416,
-    "on": 0.584
+    "off": 0.398,
+    "on": 0.602
    },
    "cap": {
-    "question": 0.326,
-    "short": 0.357,
-    "story": 0.317
+    "plain": 0.47,
+    "short": 0.53
+   },
+   "look": {
+    "classic": 0.5,
+    "cinematic": 0.5
    }
   },
   "top": [
    {
     "hook": "IShowSpeed lost it after staying awake for 3 days playing GTA 6",
-    "views": 2562
+    "views": 2564
    },
    {
     "hook": "xQc was SHOCKED saying GTA 6 is a 7.8 without Verya on PC",
-    "views": 1479
+    "views": 1481
    },
    {
     "hook": "Speed found him",
@@ -202,7 +205,7 @@
    },
    {
     "hook": "Kai Cenat SHOCKED seeing UFO in GTA 6",
-    "views": 1250
+    "views": 1251
    },
    {
     "hook": "What do you think about Nick not being family freindly?",
@@ -210,7 +213,7 @@
    }
   ],
   "style_counts": {
-   "formula": 18,
+   "formula": 19,
    "news": 2,
    "quote": 5,
    "question": 3,
@@ -219,32 +222,40 @@
   },
   "style_tested": {
    "box": {
-    "white": 28,
+    "white": 29,
     "black": 9
    },
    "cam": {
     "small": 12,
-    "medium": 27
+    "medium": 28
    },
    "hooklen": {
     "tiny": 12,
-    "story": 19
+    "story": 20
    },
    "punch": {
     "off": 10,
-    "on": 13
+    "on": 14
    },
    "pbar": {
     "off": 6,
-    "on": 4
+    "on": 5
    },
    "cap": {
-    "question": 0,
-    "short": 2,
-    "story": 0
+    "plain": 0,
+    "short": 2
+   },
+   "look": {
+    "classic": 0,
+    "cinematic": 0
    }
   },
   "feed": [
+   {
+    "at": "2026-11-30T21:52:57Z",
+    "kind": "data",
+    "text": "judged 82 videos (was 81)"
+   },
    {
     "at": "2026-11-30T19:49:36Z",
     "kind": "data",
@@ -389,15 +400,10 @@
     "at": "2026-11-25T10:11:54Z",
     "kind": "data",
     "text": "judged 53 videos (was 52)"
-   },
-   {
-    "at": "2026-11-25T08:10:26Z",
-    "kind": "data",
-    "text": "judged 52 videos (was 49)"
    }
   ]
  },
- "updated": "2026-11-30T21:47:17Z",
+ "updated": "2026-11-30T21:52:57Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -4778,6 +4784,8 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-11-30T21:47:17Z",
- "log": []
+ "stats_updated": "2026-11-30T21:52:57Z",
+ "log": [
+  "[21:52:58Z] hook learner: 82 videos, 1 lessons"
+ ]
 }
