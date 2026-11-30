@@ -397,7 +397,7 @@
    }
   ]
  },
- "updated": "2026-11-30T16:21:07Z",
+ "updated": "2026-11-30T16:25:10Z",
  "paused": false,
  "switched_at": "2026-11-29T20:47:33Z",
  "postnow": [],
@@ -1500,7 +1500,9 @@
    "error": "InvalidInputError: Invalid post: Video could not be read from its URL."
   }
  ],
- "blocked": [],
+ "blocked": [
+  "upmx3gualt_1"
+ ],
  "posts": {
   "vod2944941080_25741": {
    "id": "vod2944941080_25741",
@@ -4709,6 +4711,6 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-11-30T16:21:07Z",
+ "stats_updated": "2026-11-30T16:25:10Z",
  "log": []
 }
