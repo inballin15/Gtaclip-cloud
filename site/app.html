@@ -2479,11 +2479,12 @@ async function uploadVideo(file, login, streamer, extra = {}) {
   if (file.size > 60e6) {
     u.state = 'shrinking'; u.pct = 0; saveUploads(); lastSig = ''; render();
     try {
-      const mod = await import(PAGES + 'vendor/shrink.mjs?v=1');
+      const mod = await import(PAGES + 'vendor/shrink.mjs?v=2');
       let lastP = -1;
       const small = await mod.shrinkVideo(file, { onPct: (p) => { const q = Math.floor(p * 100); if (q !== lastP) { lastP = q; u.pct = q; lastSig = ''; render(); } } });
       if (small) { u.note = `Shrunk on your phone: ${Math.round(file.size / 1e6)} MB \u2192 ${Math.round(small.size / 1e6)} MB`; file = small; u.size = file.size; }
-    } catch (e) { u.note = ''; console.warn('shrink skipped', e); }
+      else u.note = `Not shrunk (${mod.why || 'no reason'}) \u2014 uploading the original ${Math.round(file.size / 1e6)} MB.`;
+    } catch (e) { u.note = `Not shrunk (${String((e && e.message) || e).slice(0, 80)}) \u2014 uploading the original.`; }
     u.state = 'uploading'; u.pct = 0; u.msg = u.note || ''; saveUploads(); lastSig = ''; render();
   }
   // Nov 30: the real reason is shown on every retry, and if 8 MB pieces keep failing the whole upload starts

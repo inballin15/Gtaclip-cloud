@@ -27,12 +27,17 @@ const waitQ = (codec) => new Promise((r) => {
   setTimeout(go, 3);
 });
 
+export let why = '';   // why the last video wasn't shrunk (shown on the upload card)
+const no = (w) => { why = w; return null; };
+
 export function supported() {
   return typeof window.VideoEncoder === 'function' && typeof window.VideoDecoder === 'function' && typeof window.VideoFrame === 'function';
 }
 
 export async function shrinkVideo(file, { onPct = () => {}, minSize = 60e6 } = {}) {
-  if (!supported() || file.size < minSize) return null;
+  why = '';
+  if (!supported()) return no('this browser can\'t re-make videos');
+  if (file.size < minSize) return no('already small');
   await loadScript(new URL('./mp4box.all.js', import.meta.url).href);
   // ---- 1. read just the file's table of contents (mp4box says which bytes it needs; the picture data is skipped)
   const mp = window.MP4Box.createFile();
@@ -47,19 +52,19 @@ export async function shrinkVideo(file, { onPct = () => {}, minSize = 60e6 } = {
     pos = next > pos ? next : end;
   }
   mp.flush();
-  if (!info) return null;
+  if (!info) return no('couldn\'t read the video file');
   const vt = info.videoTracks[0], at = info.audioTracks[0];
-  if (!vt) return null;
+  if (!vt) return no('no picture track');
   const m = vt.matrix || [];
-  if (m.length >= 4 && (m[1] !== 0 || m[3] !== 0)) return null;   // a rotated (camera) video: upload as is
+  if (m.length >= 4 && (m[1] !== 0 || m[3] !== 0)) return no('rotated video');   // a rotated (camera) video: upload as is
   const trakV = mp.getTrackById(vt.id);
   const entry = trakV.mdia.minf.stbl.stsd.entries[0];
   const box = entry.avcC || entry.hvcC;
-  if (!box) return null;
+  if (!box) return no('video type ' + vt.codec + ' not supported');
   const ds = new window.DataStream(undefined, 0, window.DataStream.BIG_ENDIAN); box.write(ds);
   const description = new Uint8Array(ds.buffer, 8);
   const vs = trakV.samples || [];
-  if (vs.length < 10) return null;
+  if (vs.length < 10) return no('too short');
   const ts = vs[0].timescale || trakV.mdia.mdhd.timescale;
   const dur = vt.duration / vt.timescale || (vs[vs.length - 1].cts + vs[vs.length - 1].duration) / ts;
   const srcFps = Math.min(60, Math.round(vs.length / Math.max(0.1, dur)));
@@ -67,11 +72,11 @@ export async function shrinkVideo(file, { onPct = () => {}, minSize = 60e6 } = {
 
   // ---- 2. the phone's encoder: same picture size (max 1440 across / 2560 long side), same fps (max 60)
   const sw = vt.video.width, sh = vt.video.height;
-  const k = Math.min(1, 1440 / Math.min(sw, sh), 2560 / Math.max(sw, sh));
+  const k = Math.min(1, 1080 / Math.min(sw, sh), 2560 / Math.max(sw, sh));   // 1080p-class: what TikTok / Shorts keep
   let W = even(sw * k), H = even(sh * k);
   const FPS = srcFps >= 45 ? 60 : 30;
   const pick = async (w, h) => {
-    const br = Math.round(Math.min(20e6, Math.max(4e6, w * h * FPS * 0.07)));
+    const br = Math.round(Math.min(16e6, Math.max(3e6, w * h * FPS * 0.06)));
     for (const codec of ['avc1.640034', 'avc1.640033', 'avc1.640032', 'avc1.64002a', 'avc1.4d0033', 'avc1.42e033']) {
       for (const hw of ['prefer-hardware', undefined]) {
         const c = { codec, width: w, height: h, bitrate: br, framerate: FPS, avc: { format: 'avc' } };
@@ -83,12 +88,12 @@ export async function shrinkVideo(file, { onPct = () => {}, minSize = 60e6 } = {
   };
   let cfg = await pick(W, H);
   if (!cfg) { const k2 = 1920 / Math.max(W, H); W = even(W * k2); H = even(H * k2); cfg = await pick(W, H); }
-  if (!cfg) return null;
-  if (cfg.bitrate > srcBps * 0.6) return null;   // already small: shrinking wouldn't save much
+  if (!cfg) return no('no video encoder for ' + W + 'x' + H);
+  if (cfg.bitrate > srcBps * 0.8) return no(`already compact (${Math.round(srcBps / 1e6)} Mbps, ${Math.round(dur / 60)} min long)`);   // already small: shrinking wouldn't save much
 
   let dcfg = { codec: vt.codec, codedWidth: sw, codedHeight: sh, description, hardwareAcceleration: 'prefer-hardware' };
   const decOk = async (c) => { try { return (await window.VideoDecoder.isConfigSupported(c)).supported; } catch (e) { return false; } };
-  if (!(await decOk(dcfg))) { delete dcfg.hardwareAcceleration; if (!(await decOk(dcfg))) return null; }
+  if (!(await decOk(dcfg))) { delete dcfg.hardwareAcceleration; if (!(await decOk(dcfg))) return no('this phone can\'t read ' + vt.codec + ' here'); }
 
   // ---- 3. sound: copied as is
   let aCfg = null, as = [], aTs = 1;
@@ -188,5 +193,5 @@ export async function shrinkVideo(file, { onPct = () => {}, minSize = 60e6 } = {
   if (pend.length) parts.push(new Blob(pend));
   onPct(1);
   const out = new File(parts, (file.name || 'video').replace(/\.[^.]+$/, '') + '_small.mp4', { type: 'video/mp4' });
-  return out.size < file.size * 0.8 ? out : null;
+  return out.size < file.size * 0.85 ? out : no(`shrinking only saved ${Math.round((1 - out.size / file.size) * 100)}%`);
 }
