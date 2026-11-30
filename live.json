@@ -397,7 +397,7 @@
    }
   ]
  },
- "updated": "2026-11-30T18:26:05Z",
+ "updated": "2026-11-30T18:29:13Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -4794,8 +4794,6 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-11-30T18:26:05Z",
- "log": [
-  "[18:26:07Z] Automatic posting is STOPPED. Nothing posts on the schedule until you press Start."
- ]
+ "stats_updated": "2026-11-30T18:29:13Z",
+ "log": []
 }
