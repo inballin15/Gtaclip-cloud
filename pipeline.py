@@ -3854,7 +3854,7 @@ def main() -> None:
             # but the subtitles on/off you picked when making them always wins.
             c["style"] = {**learn.pick_style(LEARNED_INS, cid), **(c.get("style") or {})}
         if c.get("style") is not None and "cap" not in c["style"]:   # caption test (Nov 27) for clips made before it
-            c["style"]["cap"] = learn.pick_style(LEARNED_INS, cid).get("cap", "question")
+            c["style"]["cap"] = learn.pick_style(LEARNED_INS, cid).get("cap", "plain")
         sty = {**(c.get("style") or {}), **{k: v for k, v in (c.get("user_layout") or {}).items() if k in ("subs", "punch")}}
         span_u = (c.get("user_layout") or {}).get("span")   # your own start / end from the Studio's Trim
         up = c.get("source") == "upload"

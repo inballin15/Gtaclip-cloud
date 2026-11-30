@@ -383,7 +383,9 @@ def texts(c: dict) -> tuple[str, str, str]:
     em = ["😳", "😂", "🔥", "💀", "🤯"][int(hashlib.md5((c.get("id") or hook).encode()).hexdigest(), 16) % 5]
     credit = (f" Credit: {streamer} (https://www.twitch.tv/{login})" if login else f" Credit: {streamer}" if streamer else "")
     tag3 = " ".join((f"{tag} {tags}".split())[:3])
-    style = ((c.get("style") or {}).get("cap") or "question")   # caption test (Nov 27): views decide which wins
+    style = ((c.get("style") or {}).get("cap") or "plain")   # caption test (Nov 27): views decide which wins
+    if style in ("question", "story"):   # Nov 30: the question captions got 3 comments in a month - plain "what happened" now
+        style = "plain"
     at = f" 🎥 @{login}" if login else ""
     if style == "short":      # one short line + 3 tags
         tt = f"{plain} {em}\n\n{tag3} #fyp"
@@ -391,9 +393,12 @@ def texts(c: dict) -> tuple[str, str, str]:
     elif style == "story":    # what happens + the question
         tt = f"{plain}. {q} {em}\n{fol}\n\n{kw}{at}\n\n{tag3} #fyp"
         yt = f"{plain}. {q} {em}\n{sub}\n\n{kw}.{credit}\n\n{tag3} #Shorts"
-    else:                     # the question first (comments), then follow line, plain sentence + keywords for search
+    elif style == "question":   # (kept for old records; not used any more)
         tt = f"{q} {em}\n{fol}\n\n{plain}\n{kw}{at}\n\n{tag} {tags} #fyp"
         yt = f"{q} {em}\n{sub}\n\n{plain}\n{kw}.{credit}\n\n{tag} {tags} #Shorts"
+    else:                     # Nov 30 "plain": what happened (search finds it - 27% of views come from search) + follow line
+        tt = f"{plain} {em}\n{fol}\n\n{kw}{at}\n\n{tag} {tags} #fyp"
+        yt = f"{plain} {em}\n{sub}\n\n{kw}.{credit}\n\n{tag} {tags} #Shorts"
     tt = cap or tt.replace("\n\n ", "\n\n").strip()
     yt = cap or yt.replace("\n\n ", "\n\n").strip()
     # YouTube title / the caption you paste on YouTube: ONE line that fits YouTube's 100 characters, hashtags included
@@ -748,6 +753,11 @@ BUDGET: dict = {}
 # Nicholas, Nov 21: hourly test posts for the rest of today only (4:07-9:07 PM ET), normal schedule from tomorrow
 ONE_DAY_SLOTS = {"2026-11-21": [(16, 7), (17, 7), (18, 7), (19, 7), (20, 7), (21, 7)]}
 ACTIVE_SLOTS = list(SLOTS)
+# Nov 30 (Nicholas, after his TikTok analytics: reach fell as shares dropped): fewer, stronger posts - 3 a day at the
+# best times (7:07 PM, 4:07 PM, 11:37 AM ET), and only clips the AI rates a clear "post" (no weak filler: an empty
+# slot is better than a clip nobody shares)
+MAX_SLOTS = 3
+MIN_VIRAL = 70
 
 
 def plan_budget(b: dict) -> None:
@@ -767,7 +777,7 @@ def plan_budget(b: dict) -> None:
             except Exception:  # noqa: BLE001
                 days = 30
             b["cap"] = int(max(0, min(200, (left - RESERVE) / days)))
-    k = max(0, min(len(SLOTS), (b["cap"] - 24 // STATS_HOURS) // SLOT_COST))
+    k = max(0, min(len(SLOTS), MAX_SLOTS, (b["cap"] - 24 // STATS_HOURS) // SLOT_COST))
     ACTIVE_SLOTS = sorted(SLOT_PRIORITY[:k])
     if day in ONE_DAY_SLOTS:          # a one-off schedule for a single day (ends by itself at midnight ET)
         ACTIVE_SLOTS = sorted(ONE_DAY_SLOTS[day])
@@ -941,7 +951,8 @@ def main() -> None:
               and not same_moment(r, recs)                         # not a 2nd clip of a moment already posted
               and (r.get("pic_ok") is True or ctl.get("ai_off"))   # only clips that passed the AI picture check
               and r.get("view_ok") is not False                       # and the view check (fits TikTok's screen)
-              and hd_ready(r)]                                       # and whose sharp AI webcam is in
+              and hd_ready(r)                                        # and whose sharp AI webcam is in
+              and (ctl.get("ai_off") or (r.get("viral") or 0) >= MIN_VIRAL)]   # Nov 30: only the strongest clips
         # clips with a proper hook first; automatic placeholder hooks only if nothing else is left
         last_streamer = next((r.get("streamer") for r in sorted(recs.values(), key=lambda r: r.get("posted_at", ""), reverse=True)), "")
         # newest clips with a real hook first, then the AI viral score (clips rated "skip" go last)
