@@ -45,10 +45,23 @@ jobs:
           [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::CLOUDFLARE_API_TOKEN secret is missing"; exit 1; }
           [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "::error::CLOUDFLARE_ACCOUNT_ID secret is missing"; exit 1; }
           echo "secrets present (token ${#CLOUDFLARE_API_TOKEN} chars, account id ${#CLOUDFLARE_ACCOUNT_ID} chars)"
+      # Nov 30: the site copy from the last run is kept in the Actions cache and only new / changed files are
+      # downloaded (was: the whole ~1 GB site every run, ~3 min) - new clips reach the site minutes sooner
+      - name: last run's copy of the site
+        id: sitecache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            _cfsite
+            _cfsite.oids
+          key: cfsite-${{ github.run_id }}
+          restore-keys: cfsite-
       - name: get the site
+        id: site
         run: |
-          git fetch -q --depth=1 origin +www:refs/remotes/origin/www 2>/dev/null || git fetch -q --depth=1 origin +gh-pages:refs/remotes/origin/www
-          mkdir -p dist && git archive origin/www | tar -x -C dist
+          ref=gh-pages; git ls-remote --exit-code -q origin refs/heads/www >/dev/null 2>&1 && ref=www
+          bash site_sync.sh "$ref" _cfsite
+          mkdir -p dist && cp -a _cfsite/. dist/
           rm -rf dist/.git dist/.nojekyll
           echo "site: $(find dist -type f | wc -l) files, $(du -sm dist | cut -f1) MB"
       - name: files over 25 MB go to GitHub releases (Cloudflare's per-file limit)
@@ -95,3 +108,12 @@ jobs:
           [ -n "$v" ] && curl -s -D - -o /dev/null -r 1000-1999 --max-time 30 "$B/$v" | grep -iE "^HTTP|content-range|accept-ranges|etag|cf-cache|content-length"
           big=$(head -1 /tmp/want.txt 2>/dev/null | sed 's#__#/#g')
           [ -n "$big" ] && chk "-r 0-1023" "$big" && chk "-r 5000000-5001023" "$big"
+      - name: keep this copy of the site for the next run
+        # only when a lot changed (saving ~1 GB takes a while; small changes are quick to download again)
+        if: success() && (steps.sitecache.outputs.cache-matched-key == '' || fromJSON(steps.site.outputs.mb || '0') >= 150)
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            _cfsite
+            _cfsite.oids
+          key: cfsite-${{ github.run_id }}

@@ -49,23 +49,28 @@ jobs:
         with:
           path: |
             _raw
+            _ghsite
+            _ghsite.oids
             ~/.cache/huggingface
           key: mine-${{ github.run_id }}
           restore-keys: mine-
       - name: load your clips, posted reports and your site folder
         shell: bash
         run: |
+          # Nov 30: only YOUR clips' files are downloaded (v/m, ~150 MB, a few seconds) - before, the whole ~1 GB site
+          # was downloaded first (1.5-2 min of every upload). posted + mine load at the same time.
           mkdir -p _mine _posted _minesite/v
-          for b in mine state posted gh-pages; do git fetch -q --depth=1 origin "$b:refs/remotes/origin/$b" || true; done
-          git archive origin/posted 2>/dev/null | tar -x -C _posted || true
-          rm -rf /tmp/gp && mkdir -p /tmp/gp
+          (git fetch -q --depth=1 origin "posted:refs/remotes/origin/posted" && git archive origin/posted | tar -x -C _posted) &
+          git fetch -q --depth=1 origin "mine:refs/remotes/origin/mine" || true
           if git show origin/mine:state.json > _mine/state.json 2>/dev/null; then
-            git archive origin/gh-pages v/m 2>/dev/null | tar -x -C /tmp/gp || true
-            [ -d /tmp/gp/v/m ] && cp -r /tmp/gp/v/m/. _minesite/v/ || true
+            bash site_sync.sh gh-pages _ghsite v/m
+            [ -d _ghsite/v/m ] && cp -r _ghsite/v/m/. _minesite/v/ || true
           else
             # first run: take over your clips from the auto finder's saved data (+ their videos)
+            git fetch -q --depth=1 origin "state:refs/remotes/origin/state" || true
             git show origin/state:state.json > /tmp/state.json 2>/dev/null || echo '{"clips":{}}' > /tmp/state.json
-            git archive origin/gh-pages v 2>/dev/null | tar -x -C /tmp/gp || true
+            bash site_sync.sh gh-pages _ghsite v
+            rm -rf /tmp/gp && mkdir -p /tmp/gp && cp -r _ghsite/v /tmp/gp/ 2>/dev/null || true
             python3 - <<'PY'
           import json, pathlib, shutil
           st = json.load(open("/tmp/state.json"))
@@ -78,6 +83,7 @@ jobs:
           print(f"took over {len(mine)} of your clips, {n} files")
           PY
           fi
+          wait
       - name: pipeline
         shell: bash
         run: python pipeline.py 2>&1 | tee /tmp/mine.log; exit ${PIPESTATUS[0]}
