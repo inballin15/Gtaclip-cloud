@@ -1,8 +1,8 @@
 {
- "paused": false,
+ "paused": true,
  "postnow": [],
  "last_slot": "2026-11-30T18:07:00Z",
- "switched_at": "2026-11-29T20:47:33Z",
+ "switched_at": "2026-11-30T18:26:05Z",
  "cooldown": {
   "tiktok": "2026-11-19T22:49:33Z",
   "youtube": "2026-11-23T20:05:18Z"
@@ -70,7 +70,7 @@
  "yt_channel": "UCtxm_iDQ0Y7baG2mwrGGcSg",
  "yt_check": "ok",
  "tt_check": "ok",
- "manual_check": "2026-11-30T18:14:11Z",
+ "manual_check": "2026-11-30T18:26:05Z",
  "stats_at": "2026-11-30T18:07:40Z",
  "buffer_wait": "",
  "buffer_off": false,
