@@ -215,7 +215,7 @@ def main() -> None:
               else "H*0.6" if lay.startswith("irl") else "H*0.12" if lay == "cam" else f"{T}-h*0.2")
         png = render_hook(hook, str(WORK / "hook.png"), style, scale)
         import engage   # hook + the follow pop-up (+ progress bar if this clip tests it), like every posted video
-        engage.hooked(FF, newclean, png, out, lay, hy, T, WORK, pbar=sty.get("pbar") == "on", voice=(c.get("user_layout") or {}).get("follow_voice"))
+        engage.hooked(FF, newclean, png, out, lay, hy, T, WORK, pbar=sty.get("pbar") == "on", voice=(c.get("user_layout") or {}).get("follow_voice"), o=engage.opts_of(c.get("user_layout"), bool(c.get("plain"))))
     else:
         import shutil
         shutil.copy(newclean, out)

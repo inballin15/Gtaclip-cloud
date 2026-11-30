@@ -27,26 +27,53 @@ MARGIN, SLIDE = 36, 40   # from the right edge; slides in from 40 px further rig
 _cache: dict[str, tuple[str, int, int]] = {}
 
 
-def _button(alpha: float = 1.0, ss: int = 3) -> Image.Image:
-    """The chip: dark see-through glass, a thin light edge, a small pink + circle, 'Follow' + 'for daily clips'."""
+# Nov 30: Nicholas customizes the button per clip in the editor (same names / colours as the site's render.mjs)
+COLORS = {"pink": (255, 46, 136), "red": (254, 44, 85), "blue": (43, 123, 255), "green": (34, 197, 94),
+          "yellow": (255, 196, 0), "white": (255, 255, 255)}
+
+
+def opts_of(ul: dict | None, plain: bool = False) -> dict:
+    """The follow button for one clip: on/off, its two lines, the + colour, where (y 0-1 or None = auto), when
+    ('start' / 'mid' / 'end'), and the click sound. Default = the classic button (off on your own plain videos)."""
+    c = (ul or {}).get("cta") if isinstance((ul or {}).get("cta"), dict) else None
+    if not c:
+        return {"on": not plain, "t1": TEXT, "t2": TEXT2, "color": "pink", "y": None, "when": "start", "sound": True}
+    return {"on": c.get("on", True) is not False, "t1": str(c.get("t1", TEXT))[:24], "t2": str(c.get("t2", TEXT2))[:30],
+            "color": c.get("color") if c.get("color") in COLORS else "pink", "y": c.get("y"),
+            "when": c.get("when") if c.get("when") in ("start", "mid", "end") else "start", "sound": c.get("sound", True) is not False}
+
+
+def start_of(o: dict | None, dur: float) -> float:
+    w = (o or {}).get("when", "start")
+    return max(0.3, dur / 2 - 1.8) if w == "mid" else max(0.3, dur - (IN_S + HOLD_S + OUT_S) - 0.3) if w == "end" else START
+
+
+def _button(alpha: float = 1.0, ss: int = 3, t1: str = TEXT, t2: str = TEXT2, color: str = "pink") -> Image.Image:
+    """The chip: dark see-through glass, a thin light edge, a small + circle, 'Follow' + 'for daily clips'."""
+    TEXT, TEXT2 = t1, t2   # noqa: N806 (your own words)
     font = ImageFont.truetype(str(FONT), 30 * ss)
     font2 = ImageFont.truetype(str(ROOT / "fonts" / "Inter-SemiBold.otf"), 25 * ss)
-    tw, tw2 = font.getbbox(TEXT)[2], font2.getbbox(TEXT2)[2]
+    tw = font.getbbox(TEXT)[2] if TEXT else 0
+    tw2 = font2.getbbox(TEXT2)[2] if TEXT2 else 0
     h, circ, pad = 64 * ss, 42 * ss, 11 * ss
-    w = pad + circ + 14 * ss + tw + 10 * ss + tw2 + 24 * ss
+    w = pad + circ + 14 * ss + tw + (10 * ss + tw2 if TEXT2 else 0) + 24 * ss
+    col = COLORS.get(color, PINK)
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle([0, 0, w - 1, h - 1], radius=h // 2, fill=(12, 12, 16, 150), outline=(255, 255, 255, 52), width=2 * ss)
     cy, cx = h // 2, pad + circ // 2
-    d.ellipse([cx - circ // 2, cy - circ // 2, cx + circ // 2, cy + circ // 2], fill=PINK + (255,))
+    d.ellipse([cx - circ // 2, cy - circ // 2, cx + circ // 2, cy + circ // 2], fill=col + (255,))
     arm, th = 10 * ss, 4 * ss
-    d.rounded_rectangle([cx - arm, cy - th // 2, cx + arm, cy + th // 2], radius=th // 2, fill=(255, 255, 255, 255))
-    d.rounded_rectangle([cx - th // 2, cy - arm, cx + th // 2, cy + arm], radius=th // 2, fill=(255, 255, 255, 255))
+    pl = (17, 17, 17, 255) if color == "white" else (255, 255, 255, 255)
+    d.rounded_rectangle([cx - arm, cy - th // 2, cx + arm, cy + th // 2], radius=th // 2, fill=pl)
+    d.rounded_rectangle([cx - th // 2, cy - arm, cx + th // 2, cy + arm], radius=th // 2, fill=pl)
     x0 = pad + circ + 14 * ss
-    tb = font.getbbox(TEXT)
-    d.text((x0, cy - (tb[1] + tb[3]) / 2), TEXT, font=font, fill=(255, 255, 255, 255))
-    tb2 = font2.getbbox(TEXT2)
-    d.text((x0 + tw + 10 * ss, cy - (tb2[1] + tb2[3]) / 2 + ss), TEXT2, font=font2, fill=(255, 255, 255, 190))
+    if TEXT:
+        tb = font.getbbox(TEXT)
+        d.text((x0, cy - (tb[1] + tb[3]) / 2), TEXT, font=font, fill=(255, 255, 255, 255))
+    if TEXT2:
+        tb2 = font2.getbbox(TEXT2)
+        d.text((x0 + tw + 10 * ss, cy - (tb2[1] + tb2[3]) / 2 + ss), TEXT2, font=font2, fill=(255, 255, 255, 190))
     im = im.resize((max(1, w // ss), max(1, h // ss)), Image.LANCZOS)
     if alpha < 1:
         im.putalpha(im.getchannel("A").point(lambda v: int(v * alpha)))
@@ -57,13 +84,17 @@ def _ease_out(x: float) -> float:
     return 1 - (1 - x) ** 3
 
 
-def cta_frames(out_dir: Path) -> tuple[str, int, int]:
+def cta_frames(out_dir: Path, o: dict | None = None) -> tuple[str, int, int]:
     """PNG frames of the chip (slide + fade in, rest, fade out) on a fixed see-through canvas, right-aligned."""
+    o = o or {}
+    t1, t2, color = o.get("t1", TEXT), o.get("t2", TEXT2), o.get("color", "pink")
+    import hashlib
+    out_dir = out_dir / hashlib.sha1(f"{t1}|{t2}|{color}".encode()).hexdigest()[:10]
     key = str(out_dir)
     if key in _cache:
         return _cache[key]
     out_dir.mkdir(parents=True, exist_ok=True)
-    full = _button()
+    full = _button(1.0, 3, t1, t2, color)
     W, H = full.width + SLIDE + 2, full.height + 2
     n = int(round((IN_S + HOLD_S + OUT_S) * FPS))
     for i in range(n):
@@ -75,7 +106,7 @@ def cta_frames(out_dir: Path) -> tuple[str, int, int]:
             dx, a = 0, 1.0
         else:
             dx, a = 0, max(0.0, 1 - (t - IN_S - HOLD_S) / OUT_S)
-        b = _button(a)
+        b = _button(a, 3, t1, t2, color)
         can = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         can.alpha_composite(b, (W - b.width - SLIDE + int(round(dx)), 1))
         can.save(out_dir / f"cta_{i:03d}.png")
@@ -101,16 +132,21 @@ def cta_y(hook_top: float | None, hook_h: float | None, layout: str, ch: int) ->
 
 
 def add(inputs: list, flt: str, last: str, dur: float, work: Path, hook_top: float | None = None,
-        hook_h: float | None = None, layout: str = "split", cta: bool = True, pbar: bool = False) -> tuple[list, str, str]:
-    """Adds the follow pop-up / progress bar to an ffmpeg filter graph. Returns (inputs, filter, last label)."""
+        hook_h: float | None = None, layout: str = "split", cta: bool = True, pbar: bool = False,
+        o: dict | None = None) -> tuple[list, str, str]:
+    """Adds the follow pop-up / progress bar to an ffmpeg filter graph. Returns (inputs, filter, last label).
+    o: your own button (opts_of) - text, colour, where and when."""
     if cta and dur > 4:
-        pat, cw, ch = cta_frames(work / "cta")
+        pat, cw, ch = cta_frames(work / "cta", o)
+        st = start_of(o, dur)
         k = inputs.count("-i")
         inputs = inputs + ["-framerate", str(FPS), "-i", pat]
         # Nov 29: centred right under the hook - tall phones crop ~100 px off each side (the corner chip got cut off)
         # and TikTok's search box covers the top corner. The chip rests centred; it slides in from a little to the right.
         y = cta_y(hook_top, hook_h, layout, ch)
-        flt += (f";[{k}:v]format=rgba,setpts=PTS-STARTPTS+{START}/TB[ctav]"
+        if o and o.get("y") is not None:   # you put it somewhere yourself
+            y = int(max(TOP_UI, min(1920 - SAFE_BOTTOM - ch, 1920 * float(o["y"]) - ch / 2)))
+        flt += (f";[{k}:v]format=rgba,setpts=PTS-STARTPTS+{st:.3f}/TB[ctav]"
                 f";[{last}][ctav]overlay=x=(W-w+{SLIDE})/2:y={y}:eof_action=pass:format=auto[ctao]")
         last = "ctao"
     if pbar and dur > 2:
@@ -196,12 +232,12 @@ def follow_voice(work: Path, voice: str | None = None) -> tuple[Path, float] | N
 
 
 def add_audio(inputs: list, flt: str, work: Path, src_a: str = "0:a", say: bool = True,
-              voice: str | None = None) -> tuple[list, str, str]:
+              voice: str | None = None, pop_at: float | None = None) -> tuple[list, str, str]:
     """Nov 27: just a soft click as the chip slides in - no spoken line, the clip's sound isn't touched.
     (say / voice are kept so older callers still work; they do nothing now.) Returns (inputs, filter, audio label)."""
     k = inputs.count("-i")
     inputs = inputs + ["-i", str(pop_wav(work / "pop.wav"))]
-    ms = int(POP_AT * 1000)
+    ms = int((pop_at if pop_at is not None else POP_AT) * 1000)
     flt += (f";[{src_a}]aresample=48000[adk]"
             f";[{k}:a]aresample=48000,adelay={ms}|{ms},volume=0.55[apop]"
             ";[adk][apop]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95:level=false[amix]")
@@ -217,7 +253,7 @@ def hook_top(lay: str, hy: float | None, top_h: int, hh: int) -> int:
 
 
 def hooked(ff_exe: str, clean: Path, png: str, out: Path, lay: str, hy: float | None, top_h: int, work: Path,
-           pbar: bool = False, audio_copy: bool = True, voice: str | None = None) -> None:
+           pbar: bool = False, audio_copy: bool = True, voice: str | None = None, o: dict | None = None) -> None:
     """clean copy + hook + follow pop-up (+ progress bar) -> the posted video (quick edits / new voice)."""
     import re
     import subprocess
@@ -228,11 +264,12 @@ def hooked(ff_exe: str, clean: Path, png: str, out: Path, lay: str, hy: float | 
     dur = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)) if m else 0.0
     inputs = ["-i", str(clean), "-i", png]
     flt = f"[0:v][1:v]overlay=(W-w)/2:{y}[vh]"
-    inputs, flt, last = add(inputs, flt, "vh", dur, work, y, hh, lay, cta=True, pbar=pbar)
+    o = o or opts_of(None)
+    inputs, flt, last = add(inputs, flt, "vh", dur, work, y, hh, lay, cta=o["on"], pbar=pbar, o=o)
     flt += f";[{last}]format=yuv420p[out]"
     has_a = "Audio:" in subprocess.run([ff_exe, "-hide_banner", "-i", str(clean)], capture_output=True, text=True).stderr
-    if has_a and dur > 4:   # the pop + a small dip of the clip's sound
-        inputs, flt, al = add_audio(inputs, flt, work, voice=voice)
+    if has_a and dur > 4 and o["on"] and o["sound"]:   # the click (only when the button shows and you want it)
+        inputs, flt, al = add_audio(inputs, flt, work, voice=voice, pop_at=start_of(o, dur) + 0.04)
         amap = ["-map", f"[{al}]", "-c:a", "aac", "-b:a", "192k"]
     else:
         amap = ["-map", "0:a?", "-c:a", "copy"]

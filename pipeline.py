@@ -234,6 +234,19 @@ def apply_layout(c: dict, body: str) -> str:
         for k in ("punch",):   # studio switch: punch-in zoom (subtitles are gone for good)
             if ul.get(k) in ("on", "off"):
                 keep[k] = ul[k]
+        cta = ul.get("cta")   # Nov 30: your own follow button (on/off, text, colour, place, time, click sound)
+        if isinstance(cta, dict):
+            kc = {"on": cta.get("on") is not False, "sound": cta.get("sound") is not False}
+            for k, n in (("t1", 24), ("t2", 30)):
+                if isinstance(cta.get(k), str):
+                    kc[k] = strip_emoji(cta[k]).strip()[:n]
+            if cta.get("color") in ("pink", "red", "blue", "green", "yellow", "white"):
+                kc["color"] = cta["color"]
+            if cta.get("when") in ("start", "mid", "end"):
+                kc["when"] = cta["when"]
+            if isinstance(cta.get("y"), (int, float)):
+                kc["y"] = max(0.1, min(0.85, float(cta["y"])))
+            keep["cta"] = kc
         if ul.get("peak") in ("bw", "off"):   # your switch: black & white + face zoom on the big moment (off by default)
             keep["peak"] = ul["peak"]
         tr = ul.get("trim")
@@ -1677,7 +1690,7 @@ def render_final(raw: Path, cid: str, cam: str, hook: str | None, tmp: Path, out
                  hook_style: str = "white", hook_scale: float = 1.0, top_h: int | None = None,
                  subs: list | None = None, punch_at: float | None = None, view: str | None = None,
                  cta: bool = False, pbar: bool = False, follow_voice: str | None = None,
-                 peak_at: float | None = None) -> None:
+                 peak_at: float | None = None, cta_opts: dict | None = None) -> None:
     """peak_at: the big moment (s) - from there to the end the video goes black & white and the webcam zooms in on
     the face (the top clippers' payoff edit, Nov 27).
     Split screen (webcam top, gameplay bottom). hook=None makes the clean copy with no caption box.
@@ -1800,18 +1813,21 @@ def render_final(raw: Path, cid: str, cam: str, hook: str | None, tmp: Path, out
     if hook:
         flt += f";[{last}][1:v]overlay=(W-w)/2:{oy}[vh]"
         last = "vh"
-        if cta or pbar:   # follow pop-up at the start + progress bar (engage.py) - posted videos only
-            try:
-                import engage
-                inputs, flt, last = engage.add(inputs, flt, last, duration_of(raw), tmp, float(oy), float(hh),
-                                               layout, cta=cta, pbar=pbar)
-                info["cta"], info["pbar"] = cta, pbar
-                if cta and has_audio(raw) and duration_of(raw) > 4:   # the pop sound + a small dip of the clip's sound
-                    inputs, flt, alab = engage.add_audio(inputs, flt, tmp, voice=follow_voice)
-                    flt += f";[{alab}]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]"
-                    info["pop"] = True
-            except Exception as e:  # noqa: BLE001
-                log(f"follow pop-up skipped for {cid}: {e}")
+    if cta or pbar:   # follow pop-up + progress bar (engage.py) - posted videos only (Nov 30: also without a hook,
+        try:          # with your own text / colour / place / time / click sound)
+            import engage
+            co = cta_opts or engage.opts_of(None)
+            show = bool(cta and co["on"])
+            dur0 = duration_of(raw)
+            inputs, flt, last = engage.add(inputs, flt, last, dur0, tmp, float(oy) if hook else None, float(hh) if hook else None,
+                                           layout, cta=show, pbar=pbar, o=co)
+            info["cta"], info["pbar"] = show, pbar
+            if show and co["sound"] and has_audio(raw) and dur0 > 4:   # the click as the button slides in
+                inputs, flt, alab = engage.add_audio(inputs, flt, tmp, voice=follow_voice, pop_at=engage.start_of(co, dur0) + 0.04)
+                flt += f";[{alab}]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]"
+                info["pop"] = True
+        except Exception as e:  # noqa: BLE001
+            log(f"follow pop-up skipped for {cid}: {e}")
     flt += f";[{last}]format=yuv420p[out]"
     # clean, even sound (FFmpeg loudnorm to TikTok/YouTube's -14 LUFS): no more too-quiet or blaring clips
     out_fps = 60 if src_fps(raw) >= 50 else 30   # keep 60 fps gameplay smooth (TikTok + Shorts play 60 fps)
@@ -4107,7 +4123,8 @@ def main() -> None:
             log(f"peak edit skipped for {cid}: {e}")
         if need_f:
             rinfo = render_final(raw, cid, cam, None if c.get("no_hook") else c["hook"], tmp, **opts,
-                                 cta=not c.get("plain"), pbar=sty.get("pbar") == "on",   # your plain videos: no follow pop-up
+                                 cta=True, cta_opts=__import__("engage").opts_of(c.get("user_layout"), bool(c.get("plain"))),   # your button (off on plain videos unless you add it)
+                                 pbar=sty.get("pbar") == "on",
                                  follow_voice=(c.get("user_layout") or {}).get("follow_voice"))
             try:   # would it look right on TikTok / Shorts? (checked before it can be posted)
                 vok, vwhy = view_check(VID / f"{cid}_final.mp4", lay, rinfo)

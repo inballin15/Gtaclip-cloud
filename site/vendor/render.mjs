@@ -28,29 +28,32 @@ function findTag(d, tag) {   // the AAC "AudioSpecificConfig" inside the esds bo
 // ---- the follow chip, drawn exactly like engage.py (Nov 27 redesign): small dark glass chip, top-right corner,
 // slides + fades in at 0.7 s, rests 3 s, fades out. No pulse, no voice - just a soft click.
 const START = 0.7, IN_S = 0.25, HOLD_S = 3.0, OUT_S = 0.3, MARGIN = 36, SLIDE = 40, CHIP_Y = 150 + 24;
-function ctaState(t) {   // [x offset, alpha]
-  const u = t - START; if (u < 0 || u > IN_S + HOLD_S + OUT_S) return null;
+function ctaState(t, st0 = START) {   // [x offset, alpha]
+  const u = t - st0; if (u < 0 || u > IN_S + HOLD_S + OUT_S) return null;
   if (u < IN_S) { const x = 1 - (1 - u / IN_S) ** 3; return [SLIDE * (1 - x), x]; }
   if (u < IN_S + HOLD_S) return [0, 1];
   return [0, Math.max(0, 1 - (u - IN_S - HOLD_S) / OUT_S)];
 }
 export const CTA_H = 64;
-export function drawCta(g, t, cy0 = 900) {   // cy: centre line (right under the hook - same as engage.py)
-  const st = ctaState(t); if (!st) return;
-  const [dx, a] = st; const T1 = 'Follow', T2 = 'for daily clips';
+// Nov 30: your own button - o = { t1, t2, color, start } (text, the + circle's colour, when it appears)
+export const CTA_COLORS = { pink: '#ff2e88', red: '#fe2c55', blue: '#2b7bff', green: '#22c55e', yellow: '#ffc400', white: '#ffffff' };
+export function drawCta(g, t, cy0 = 900, o = {}) {   // cy: centre line (right under the hook - same as engage.py)
+  const st = ctaState(t, o.start ?? START); if (!st) return;
+  const [dx, a] = st; const T1 = o.t1 ?? 'Follow', T2 = o.t2 ?? 'for daily clips';
+  const col = CTA_COLORS[o.color] || o.color || '#ff2e88';
   const F1 = '700 30px Inter, -apple-system, "Helvetica Neue", Arial, sans-serif', F2 = '600 25px Inter, -apple-system, "Helvetica Neue", Arial, sans-serif';
   g.save(); g.globalAlpha = a;
   g.font = F1; const tw = g.measureText(T1).width; g.font = F2; const tw2 = g.measureText(T2).width;
-  const h = 64, circ = 42, pad = 11; const w = pad + circ + 14 + tw + 10 + tw2 + 24;
+  const h = 64, circ = 42, pad = 11; const w = pad + circ + 14 + tw + (T2 ? 10 + tw2 : 0) + 24;
   const x = (W - w) / 2 + dx, y = Math.round(cy0 - h / 2);   // centred: tall phones crop the sides
   g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, h / 2); else g.rect(x, y, w, h);
   g.fillStyle = 'rgba(12,12,16,0.59)'; g.fill(); g.lineWidth = 2; g.strokeStyle = 'rgba(255,255,255,0.2)'; g.stroke();
   const cx = x + pad + circ / 2, cy = y + h / 2;
-  g.fillStyle = '#ff2e88'; g.beginPath(); g.arc(cx, cy, circ / 2, 0, Math.PI * 2); g.fill();
-  g.fillStyle = '#fff'; g.fillRect(cx - 10, cy - 2, 20, 4); g.fillRect(cx - 2, cy - 10, 4, 20);
+  g.fillStyle = col; g.beginPath(); g.arc(cx, cy, circ / 2, 0, Math.PI * 2); g.fill();
+  g.fillStyle = col === '#ffffff' ? '#111' : '#fff'; g.fillRect(cx - 10, cy - 2, 20, 4); g.fillRect(cx - 2, cy - 10, 4, 20);
   g.textBaseline = 'middle';
   g.font = F1; g.fillStyle = '#fff'; g.fillText(T1, x + pad + circ + 14, cy + 1);
-  g.font = F2; g.fillStyle = 'rgba(255,255,255,0.75)'; g.fillText(T2, x + pad + circ + 14 + tw + 10, cy + 2);
+  if (T2) { g.font = F2; g.fillStyle = 'rgba(255,255,255,0.75)'; g.fillText(T2, x + pad + circ + 14 + tw + 10, cy + 2); }
   g.restore();
 }
 
@@ -88,9 +91,14 @@ export async function mixSound(fileBuf, a, b, voiceBuf, opts = {}) {   // opts: 
   lim.threshold.value = -2; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.12;
   g.connect(lim); lim.connect(off.destination);
   // Nov 27: no spoken line and no dip any more - the clip's sound stays as it is, plus a soft click
-  const ps = off.createBufferSource(); ps.buffer = popBuffer(off); const pg = off.createGain(); pg.gain.value = 0.55; ps.connect(pg); pg.connect(lim); ps.start(POP_AT);
+  if (opts.pop !== false) { const ps = off.createBufferSource(); ps.buffer = popBuffer(off); const pg = off.createGain(); pg.gain.value = 0.55; ps.connect(pg); pg.connect(lim); ps.start(opts.popAt ?? POP_AT); }
   s.start(0, Math.max(0, a), dur);
   const out = await off.startRendering();
+  { // Nov 30 safety: a mix that came out silent (some phones) is never used - the clip's own sound is copied instead
+    const L0 = out.getChannelData(0); let e = 0; for (let i = 0; i < L0.length; i += 97) e += L0[i] * L0[i];
+    let es = 0; const S0 = src.getChannelData(0); const i0 = Math.floor(Math.max(0, a) * src.sampleRate), i1 = Math.min(S0.length, Math.floor((Math.max(0, a) + dur) * src.sampleRate));
+    for (let i = i0; i < i1; i += 97) es += S0[i] * S0[i];
+    if (es > 1e-6 && e < es * 0.05 * (L0.length / Math.max(1, i1 - i0))) return null; }
   const chunks = []; let err = null;
   const enc = new window.AudioEncoder({ output: (c, m) => chunks.push([c, m]), error: (e) => { err = e; } });
   enc.configure(cfg);
@@ -150,7 +158,7 @@ const waitQ = (codec) => new Promise((r) => {   // wake as soon as the chip take
   setTimeout(go, 3);
 });
 
-export async function phoneRender({ src, a = 0, b = Infinity, hook = null, hookY = 0, ctaY = 800, pbar = false, onPct = () => {}, compose = null, fps = 30, voice = undefined, cta = true }) {
+export async function phoneRender({ src, a = 0, b = Infinity, hook = null, hookY = 0, ctaY = 800, pbar = false, onPct = () => {}, compose = null, fps = 30, voice = undefined, cta = true, ctaOpts = {}, click = false }) {
   if (!supported()) throw new Error('this phone can\'t make videos in the browser');
   const [, cached] = await Promise.all([warm(), prefetch(src)]);
   const buf = cached.slice(0);   // a copy: the cached footage stays clean for the next save
@@ -196,7 +204,7 @@ export async function phoneRender({ src, a = 0, b = Infinity, hook = null, hookY
   const target = new ArrayBufferTarget();
   // sound with the pop + spoken follow line (voice: the line's audio file; undefined = copy the sound as is)
   let mixed = null;   // made on the side WHILE the picture is made (was: before it)
-  const mixP = voice !== undefined && at ? mixSound(buf, a, b, voice).catch(() => null) : Promise.resolve(null);
+  const mixP = at && cta && click ? mixSound(buf, a, b, null, { popAt: (ctaOpts.start ?? START) + 0.04 }).catch(() => null) : Promise.resolve(null);   // the click, only when you want it
 
   let aCfg = null;
   if (at) {
@@ -229,7 +237,7 @@ export async function phoneRender({ src, a = 0, b = Infinity, hook = null, hookY
       } catch (e) { failed = e; }
       frame.close();
       if (hook) g.drawImage(hook, (W - hook.width) / 2, hookY);
-      if (cta) drawCta(g, rt, ctaY);   // (Nov 30: off for your plain videos)
+      if (cta) drawCta(g, rt, ctaY, ctaOpts);   // (Nov 30: off for your plain videos; your own text / colour / time)
       if (pbar) { g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(0, 0, W, 10); g.fillStyle = '#ff2e88'; g.fillRect(0, 0, W * Math.min(1, rt / total), 10); }
       const vf = new window.VideoFrame(cv, { timestamp: Math.round(rt * 1e6), duration: Math.round(1e6 / FPS) });
       enc.encode(vf, { keyFrame: n % (FPS * 2) === 0 });
