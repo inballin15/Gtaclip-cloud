@@ -1,13 +1,13 @@
 {
  "insights": {
-  "updated": "2026-11-30T17:46:38Z",
-  "videos": 80,
+  "updated": "2026-11-30T19:49:36Z",
+  "videos": 81,
   "v": 5,
   "findings": [
    {
     "feature": "streamer",
     "value": "xQc",
-    "x": 12.14,
+    "x": 12.08,
     "n": 3
    },
    {
@@ -23,16 +23,16 @@
     "n": 5
    },
    {
-    "feature": "streamer",
-    "value": "Lacy",
-    "x": 0.24,
-    "n": 11
-   },
-   {
     "feature": "hook length",
     "value": "long (90+)",
     "x": 0.28,
     "n": 4
+   },
+   {
+    "feature": "streamer",
+    "value": "Lacy",
+    "x": 0.28,
+    "n": 12
    },
    {
     "feature": "hook style",
@@ -43,7 +43,7 @@
    {
     "feature": "emotion word",
     "value": "STUNNED",
-    "x": 0.33,
+    "x": 0.32,
     "n": 6
    },
    {
@@ -55,25 +55,25 @@
    {
     "feature": "CAPS words",
     "value": "4-6",
-    "x": 0.41,
+    "x": 0.4,
     "n": 6
-   },
-   {
-    "feature": "question",
-    "value": "yes",
-    "x": 2.13,
-    "n": 5
    },
    {
     "feature": "style:hooklen",
     "value": "tiny",
-    "x": 0.48,
+    "x": 0.47,
     "n": 12
+   },
+   {
+    "feature": "question",
+    "value": "yes",
+    "x": 2.12,
+    "n": 5
    },
    {
     "feature": "streamer",
     "value": "Kai",
-    "x": 1.98,
+    "x": 1.97,
     "n": 3
    },
    {
@@ -83,34 +83,34 @@
     "n": 9
    },
    {
-    "feature": "streamer",
-    "value": "caseoh_",
-    "x": 1.93,
-    "n": 3
-   },
-   {
     "feature": "hook style",
     "value": "formula",
     "x": 0.52,
     "n": 18
    },
    {
-    "feature": "style:cam",
-    "value": "medium",
-    "x": 0.53,
-    "n": 26
+    "feature": "streamer",
+    "value": "caseoh_",
+    "x": 1.91,
+    "n": 3
    },
    {
     "feature": "streamer",
     "value": "IShowSpeed",
-    "x": 1.87,
+    "x": 1.85,
     "n": 12
+   },
+   {
+    "feature": "style:cam",
+    "value": "medium",
+    "x": 0.55,
+    "n": 27
    },
    {
     "feature": "CAPS words",
     "value": "0-1",
-    "x": 1.78,
-    "n": 40
+    "x": 1.76,
+    "n": 41
    },
    {
     "feature": "style:cam",
@@ -119,72 +119,72 @@
     "n": 12
    },
    {
-    "feature": "style:pbar",
-    "value": "on",
-    "x": 1.72,
-    "n": 3
-   },
-   {
     "feature": "CAPS words",
     "value": "2-3",
     "x": 0.59,
     "n": 34
    },
    {
+    "feature": "style:pbar",
+    "value": "on",
+    "x": 1.66,
+    "n": 4
+   },
+   {
     "feature": "hook style",
     "value": "unknown",
-    "x": 1.62,
+    "x": 1.61,
     "n": 44
+   },
+   {
+    "feature": "streamer",
+    "value": "?",
+    "x": 1.56,
+    "n": 19
    },
    {
     "feature": "posted",
     "value": "night (19+)",
-    "x": 0.62,
-    "n": 15
-   },
-   {
-    "feature": "style:punch",
-    "value": "off",
-    "x": 0.64,
-    "n": 9
+    "x": 0.65,
+    "n": 16
    }
   ],
   "guidance": [
-   "AVOID: emotion word = STUNNED (0.33x views, 6 videos)"
+   "AVOID: emotion word = STUNNED (0.32x views, 6 videos)"
   ],
   "weights": {
    "formula": 0.069,
    "news": 0.069,
    "quote": 0.069,
    "question": 0.069,
-   "vibe": 0.64,
-   "lowcaps": 0.083
+   "vibe": 0.643,
+   "lowcaps": 0.081
   },
   "style_weights": {
    "box": {
-    "white": 0.763,
-    "black": 0.237
+    "white": 0.766,
+    "black": 0.234
    },
    "cam": {
-    "small": 0.333,
-    "medium": 0.667
+    "small": 0.328,
+    "medium": 0.672
    },
    "hooklen": {
-    "tiny": 0.184,
-    "story": 0.816
+    "tiny": 0.182,
+    "story": 0.818
    },
    "punch": {
-    "off": 0.444,
-    "on": 0.556
+    "off": 0.452,
+    "on": 0.548
    },
    "pbar": {
-    "off": 0.422,
-    "on": 0.578
+    "off": 0.416,
+    "on": 0.584
    },
    "cap": {
-    "question": 0.33,
-    "short": 0.35,
-    "story": 0.32
+    "question": 0.326,
+    "short": 0.357,
+    "story": 0.317
    }
   },
   "top": [
@@ -214,37 +214,42 @@
    "news": 2,
    "quote": 5,
    "question": 3,
-   "vibe": 1,
+   "vibe": 2,
    "lowcaps": 7
   },
   "style_tested": {
    "box": {
-    "white": 27,
+    "white": 28,
     "black": 9
    },
    "cam": {
     "small": 12,
-    "medium": 26
+    "medium": 27
    },
    "hooklen": {
     "tiny": 12,
-    "story": 18
+    "story": 19
    },
    "punch": {
-    "off": 9,
+    "off": 10,
     "on": 13
    },
    "pbar": {
     "off": 6,
-    "on": 3
+    "on": 4
    },
    "cap": {
     "question": 0,
-    "short": 1,
+    "short": 2,
     "story": 0
    }
   },
   "feed": [
+   {
+    "at": "2026-11-30T19:49:36Z",
+    "kind": "data",
+    "text": "judged 81 videos (was 80)"
+   },
    {
     "at": "2026-11-30T15:43:48Z",
     "kind": "data",
@@ -389,15 +394,10 @@
     "at": "2026-11-25T08:10:26Z",
     "kind": "data",
     "text": "judged 52 videos (was 49)"
-   },
-   {
-    "at": "2026-11-25T08:10:26Z",
-    "kind": "shift",
-    "text": "punch: on -> off"
    }
   ]
  },
- "updated": "2026-11-30T19:41:48Z",
+ "updated": "2026-11-30T19:49:36Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -4794,6 +4794,8 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-11-30T19:41:48Z",
- "log": []
+ "stats_updated": "2026-11-30T19:49:36Z",
+ "log": [
+  "[19:49:37Z] hook learner: 81 videos, 1 lessons"
+ ]
 }
