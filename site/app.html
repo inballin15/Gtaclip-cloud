@@ -695,10 +695,13 @@ async function refreshQueue() {
       sessionStorage.setItem('rl-' + q.site_build, '1'); location.reload(); return;
     }
     // your clips come from their own maker (mine.json); stream clips from queue.json - shown together
-    let mine = []; try { mine = ((await getJSON(PAGES + 'mine.json?t=' + Date.now())).ready || []).map((r) => ({ ...r, source: 'upload' })); } catch (e) { /* none yet */ }
+    // Nov 30: your clips never vanish because mine.json didn't load for a moment (site update / weak signal) -
+    // the last list you saw stays until a new one arrives; and the saved copy keeps ALL of them (was cut at 40)
+    let mine = null; try { mine = ((await getJSON(PAGES + 'mine.json?t=' + Date.now())).ready || []).map((r) => ({ ...r, source: 'upload' })); } catch (e) { mine = null; }
+    if (!mine) mine = ((Q && Q.ready) || (ls.get('gc-cache-q', {}).ready) || []).filter((r) => r.source === 'upload');
     const ids = new Set(mine.map((r) => r.id));
     q.ready = [...(q.ready || []).filter((r) => !ids.has(r.id)), ...mine];
-    Q = q; applyEdits(Q); ls.set('gc-cache-q', { ...q, ready: (q.ready || []).slice(0, 40) });
+    Q = q; applyEdits(Q); ls.set('gc-cache-q', { ...q, ready: [...mine, ...(q.ready || []).filter((r) => !ids.has(r.id)).slice(0, 60)] });
   } catch (e) { /* keep last */ }
 }
 async function refreshLive() {
@@ -1930,7 +1933,7 @@ function drawLayout(g, src, W, H, S, cw, ch, view, t) {   // your layout from on
       }
       if (pk) { const z = 1.32; const nw = sw / z, nh = sh / z; sx += (sw - nw) / 2; sy += (sh - nh) / 2.6; sw = nw; sh = nh; }
       dImg(g, src, W, H, sx, sy, sw, sh, (cw - fw) / 2, (tp - fh) / 2, fw, fh); }
-    const z = S.zoom || 1, pan = S.pan || 0; const sw = W / z, sh = H / z, sx = (W - sw) / 2 * (1 + pan), sy = (H - sh) / 2;
+    const z = S.zoom || 1, pan = S.pan || 0; const sw = W / z, sh = H / z, sx = (W - sw) / 2 * (1 + pan), sy = (H - sh) / 2 * (1 + (S.pan_y || 0));   // pan_y (Nov 30): move the game up / down
     const scale = (ch - tp) / sh; const vis = Math.min(sw, cw / scale); const vx = sx + (sw - vis) / 2 * (1 + pan);
     dImg(g, src, W, H, Math.max(0, vx), sy, vis, sh, 0, tp, cw, ch - tp);
   } else if (S.mode === 'react') {
@@ -2024,7 +2027,7 @@ async function localMake1(r, S, ED) {
 function curLayout(r) {   // the clip's layout as it is now, as editor settings (for phone renders of quick edits)
   const ul = r.user_layout || {}; const lay = r.layout_used || r.layout || 'split'; const mode = lay.startsWith('irl') ? 'irl' : lay;
   if (!['split', 'react', 'full', 'irl'].includes(mode) || (r.style || {}).punch === 'on' || (ul.speed || 1) > 1.01) return null;
-  return { mode, cam: (r.cam_used || r.cam || '0,0,0.3,0.3').split(',').map(Number), pan: ul.pan || 0, zoom: ul.zoom || 1,
+  return { mode, cam: (r.cam_used || r.cam || '0,0,0.3,0.3').split(',').map(Number), pan: ul.pan || 0, pan_y: ul.pan_y || 0, zoom: ul.zoom || 1,
     irl_x: mode === 'irl' ? parseFloat(lay.split(':')[1] || '0.5') : 0.5, top_h: +(ul.top_h || CAM_PX[(r.style || {}).cam] || TOP),
     peak: ul.peak === 'bw' ? 'bw' : 'off',
     hook: r.hook || '', hook_style: ul.hook_style || (r.hook_variant === 'vibe' ? 'outline' : (r.style || {}).box || 'white'), hook_scale: ul.hook_scale || (r.hook_variant === 'vibe' ? 1.35 : 1), hook_y: ul.hook_y ?? null,
@@ -2039,7 +2042,7 @@ function openEditor(r) {
   warmPhone(r);
   if (!r.src) { sheet('Edit', [el('div', 'note warn', 'This clip was made before the editor existed. Its still frame appears after its next re-make (a few minutes) — try again soon.')]); return; }
   const ul = r.user_layout || {}; const used = r.layout_used || 'split';
-  const base = { mode: (ul.mode === 'split' && !ul.v && used === 'react') ? 'react' : ul.mode || (used === 'react' ? 'react' : used.startsWith('irl') || used === 'fill' ? 'irl' : used === 'full' ? 'full' : 'split'), zoom: ul.zoom || 1, pan: ul.pan || 0,
+  const base = { mode: (ul.mode === 'split' && !ul.v && used === 'react') ? 'react' : ul.mode || (used === 'react' ? 'react' : used.startsWith('irl') || used === 'fill' ? 'irl' : used === 'full' ? 'full' : 'split'), zoom: ul.zoom || 1, pan: ul.pan || 0, pan_y: ul.pan_y || 0,
     irl_x: ul.irl_x ?? (used.startsWith('irl') ? parseFloat(used.split(':')[1]) : 0.5), hook_y: ul.hook_y ?? null, cam: null,
     hook: r.hook || '', caption: r.caption || '', hook_style: ul.hook_style || 'white', hook_scale: ul.hook_scale || 1,
     top_h: ul.top_h || TOP, speed: ul.speed || 1, trim: ul.trim || null, span: ul.span || null, follow_voice: ul.follow_voice || null };
@@ -2211,7 +2214,7 @@ function openEditor(r) {
       g = (g && g.kind === 'cap') ? { kind: 'capsize', d0, s0: S.hook_scale } : { kind: 'zoom', d0, z0: S.zoom }; return; }
     if (onCap(fx, fy)) g = { kind: 'cap', dy: fy - (capBox[1] + capBox[3]) / 2 };
     else if (S.mode === 'split' && Math.abs(fy - topFrac()) < 0.035) g = { kind: 'seam' };
-    else g = { kind: 'pan', x0: e.clientX, pan0: S.pan, irl0: S.irl_x };
+    else g = { kind: 'pan', x0: e.clientX, y0: e.clientY, pan0: S.pan, py0: S.pan_y || 0, irl0: S.irl_x };
     haptic();
   });
   cv.addEventListener('pointermove', (e) => {
@@ -2222,7 +2225,13 @@ function openEditor(r) {
     } else if (g.kind === 'cap') S.hook_y = Math.min(0.95, Math.max(0.05, fy - g.dy));
     else if (g.kind === 'seam') S.top_h = Math.round(Math.min(1100, Math.max(420, fy * 1920)));
     else if (g.kind === 'pan') { const dx = (e.clientX - g.x0) / rc.width;
-      if (S.mode === 'split') S.pan = Math.min(1, Math.max(-1, g.pan0 - dx * 2.2));
+      const dy = (e.clientY - g.y0) / rc.height;
+      if (S.mode === 'split') {
+        S.pan = Math.min(1, Math.max(-1, g.pan0 - dx * 2.2));
+        // up / down (Nov 30): the game needs room to move, so a clear up/down drag zooms in a little first
+        if (Math.abs(dy) > 0.03 && Math.abs(dy) > Math.abs(dx) && S.zoom < 1.25) { S.zoom = 1.25; g.py0 = S.pan_y || 0; g.y0 = e.clientY; }
+        else if (S.zoom > 1.001) S.pan_y = Math.min(1, Math.max(-1, g.py0 - dy * 2.2 * S.zoom));
+      }
       if (S.mode === 'irl') S.irl_x = Math.min(1, Math.max(0, g.irl0 - dx * 0.35 / S.zoom)); }
     draw();
   });
@@ -2253,9 +2262,12 @@ function openEditor(r) {
         if (v === 'react' && S.mode === 'split' && S.cam) { const c0 = (r.cam_used || r.cam || '').split(',').map(Number); if (c0.length === 4) S.cam = c0; }
         S.mode = v; }));
       if (S.mode === 'split') panel.append(chips([[540, 'Small cam'], [672, 'Medium'], [860, 'Large cam']], [540, 672, 860].includes(S.top_h) ? S.top_h : 0, (v) => { S.top_h = v; }),
-        el('div', 'mut', 'Or drag the blue line on the video · drag the game to reframe · pinch to zoom'));
+        (() => { const z = el('input'); z.type = 'range'; z.min = 1; z.max = 2.5; z.step = 0.01; z.value = S.zoom; z.className = 'panr';
+          z.oninput = () => { S.zoom = +z.value; if (S.zoom <= 1.001) S.pan_y = 0; draw(); }; z.onchange = commit;
+          const w = el('div'); w.append(el('label', null, 'Game zoom'), z); return w; })(),
+        el('div', 'mut', 'Drag the game left/right/up/down to move it (zoom in to move it up/down) · drag the blue line to resize the webcam'));
       else panel.append(el('div', 'mut', S.mode === 'irl' ? 'Drag the picture left/right · pinch to zoom' : S.mode === 'react'
-        ? 'What they\u2019re watching on top, their webcam big underneath \u00b7 move the webcam box with the Webcam tool' : 'The whole stream frame on a blurred background'));
+        ? 'What they\u2019re watching on top, their webcam big underneath \u00b7 move the webcam box with the Webcam tool' : 'The whole stream frame, black above and below (like the big clip pages)'));
     } else if (tool === 'cam') {
       if (S.mode !== 'split' && S.mode !== 'react') { panel.append(el('div', 'mut', 'Switch Layout to "Webcam + game" or "Reaction" to place the webcam.')); return; }
       panel.append(srcBox, el('div', 'mut', 'Drag the blue box onto the face · drag the round handle to resize')); requestAnimationFrame(drawBox);
@@ -2335,7 +2347,7 @@ function openEditor(r) {
     sv.disabled = true; sv.textContent = 'Saving…';
     const out = { mode: S.mode, hook_style: S.hook_style }; if (S.peak === 'bw') out.peak = 'bw';
     out.v = 2;   // knows the Reaction layout (older saves said "split" for reaction clips)
-    if (S.mode === 'split') { out.cam = S.cam.map((n) => (+n).toFixed(4)).join(','); out.pan = +S.pan.toFixed(3); if (S.top_h !== TOP) out.top_h = S.top_h; }
+    if (S.mode === 'split') { out.cam = S.cam.map((n) => (+n).toFixed(4)).join(','); out.pan = +S.pan.toFixed(3); if (Math.abs(S.pan_y || 0) > 0.001) out.pan_y = +S.pan_y.toFixed(3); if (S.top_h !== TOP) out.top_h = S.top_h; }
     if (S.mode === 'react' && S.cam) out.cam = S.cam.map((n) => (+n).toFixed(4)).join(',');
     if (S.mode === 'irl') out.irl_x = +S.irl_x.toFixed(3);
     if (S.mode !== 'full' && S.zoom > 1.001) out.zoom = +S.zoom.toFixed(3);
@@ -2350,7 +2362,7 @@ function openEditor(r) {
     // only words / text box changed? → quick edit (about a minute) instead of a full re-make
     const b0 = JSON.parse(hist[0]); const near = (a, b) => JSON.stringify(a) === JSON.stringify(b) ||
       (Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < 0.002));
-    const textOnly = ['mode', 'cam', 'pan', 'zoom', 'irl_x', 'top_h', 'speed', 'trim', 'follow_voice'].every((k) => near(S[k], b0[k]))
+    const textOnly = ['mode', 'cam', 'pan', 'pan_y', 'zoom', 'irl_x', 'top_h', 'speed', 'trim', 'follow_voice'].every((k) => near(S[k], b0[k]))
       && (!S.span || near(S.span, b0.span));
     if (textOnly) {
       const t = {};

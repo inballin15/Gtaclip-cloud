@@ -223,7 +223,7 @@ def apply_layout(c: dict, body: str) -> str:
             keep["v"] = ul["v"]   # v2+: the Studio knows the Reaction layout, so "split" really means split
         if isinstance(ul.get("cam"), str) and re.match(r"^[\d.]+,[\d.]+,[\d.]+,[\d.]+$", ul["cam"]):
             keep["cam"] = ul["cam"]
-        for k, lo, hi in (("hook_y", 0.05, 0.95), ("zoom", 1.0, 2.5), ("pan", -1.0, 1.0), ("irl_x", 0.0, 1.0),
+        for k, lo, hi in (("hook_y", 0.05, 0.95), ("zoom", 1.0, 2.5), ("pan", -1.0, 1.0), ("pan_y", -1.0, 1.0), ("irl_x", 0.0, 1.0),
                           ("hook_scale", 0.6, 1.6), ("speed", 1.0, 2.0), ("top_h", 420, 1100)):
             if isinstance(ul.get(k), (int, float)):
                 keep[k] = max(lo, min(hi, float(ul[k])))
@@ -1673,7 +1673,7 @@ def react_geometry(raw: Path, w: float, h: float, view: str | None = None) -> di
 
 def render_final(raw: Path, cid: str, cam: str, hook: str | None, tmp: Path, out: str = "_final",
                  layout: str = "split", cut: float = 0.0, cam_video: Path | None = None,
-                 hook_y: float | None = None, zoom: float = 1.0, pan: float = 0.0,
+                 hook_y: float | None = None, zoom: float = 1.0, pan: float = 0.0, pan_y: float = 0.0,
                  hook_style: str = "white", hook_scale: float = 1.0, top_h: int | None = None,
                  subs: list | None = None, punch_at: float | None = None, view: str | None = None,
                  cta: bool = False, pbar: bool = False, follow_voice: str | None = None,
@@ -1750,7 +1750,7 @@ def render_final(raw: Path, cid: str, cam: str, hook: str | None, tmp: Path, out
             + (f"[b]split=2[b1][b2];[b2]crop=iw:ih*0.15:0:ih*{-cut},boxblur=luma_radius=40:luma_power=3:chroma_radius=18:chroma_power=3[bl];"
                f"[b1][bl]overlay=0:main_h*{-cut}[bb];" if cut < 0 else "") +
             f"[{'bb' if cut < 0 else 'b'}]crop=iw*{1 - max(CAPTION_CUT, cut, 0)}:ih*{1 - max(CAPTION_CUT, cut, 0)}:(iw-ow)/2:0,"
-            + (f"crop=iw/{zoom:.3f}:ih/{zoom:.3f}:(iw-ow)/2*(1+{pan:.3f}):(ih-oh)/2," if zoom > 1.001 else "") +
+            + (f"crop=iw/{zoom:.3f}:ih/{zoom:.3f}:(iw-ow)/2*(1+{pan:.3f}):(ih-oh)/2*(1+{pan_y:.3f})," if zoom > 1.001 else "") +
             f"scale=-2:{1920 - T}:flags=lanczos,crop=1080:{1920 - T}:x='(iw-ow)/2*(1+{pan:.3f})':y=0,"
             f"unsharp=3:3:0.4:3:3:0.0,setsar=1[bot];"
             f"[top][bot]vstack=inputs=2"
@@ -4049,7 +4049,7 @@ def main() -> None:
         if ul.get("trim") or (ul.get("speed") or 1) > 1.01:
             cam_video = None    # the sharp webcam was made for the untrimmed clip
         opts = dict(layout=lay, cut=cut, cam_video=cam_video, hook_y=ul.get("hook_y"), zoom=ul.get("zoom", 1.0),
-                    pan=ul.get("pan", 0.0), hook_style=ul.get("hook_style") or ("outline" if c.get("hook_variant") == "vibe" else sty.get("box") or "white"),
+                    pan=ul.get("pan", 0.0), pan_y=ul.get("pan_y", 0.0), hook_style=ul.get("hook_style") or ("outline" if c.get("hook_variant") == "vibe" else sty.get("box") or "white"),
                     hook_scale=ul.get("hook_scale", 1.35 if c.get("hook_variant") == "vibe" else 1.0),   # the clipper line: bigger
                     top_h=int(ul["top_h"]) if ul.get("top_h") else learn.CAM_PX.get(sty.get("cam", ""), None),
                     view=(c.get("react_view") or None) if lay == "react" else None)
