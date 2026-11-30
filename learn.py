@@ -49,12 +49,16 @@ STYLE_DIMS = {
     # Nov 27: which caption gets views - the question first (comments), one short line, or a short story + question
     # (Nov 30: question captions retired - Nicholas: 3 comments in a month; plain "what happened" vs one short line)
     "cap": {"plain": "what happened + follow line + search words", "short": "one short line + 3 tags"},
+    # Nov 30 (Nicholas): the edit pages' look (a Nick Eh 30 edit got 490K likes / 113K shares) vs our split screen:
+    # the whole stream frame, a darker cinematic grade and the streamer's own setup line in glowing serif capitals
+    "look": {"classic": "webcam + game split screen with the hook box", "cinematic": "cinematic edit: whole frame, dark grade, glowing quote"},
 }
 STYLE_PRIOR = {"box": {"white": 0.75, "black": 0.25}, "cam": {"small": 0.3, "medium": 0.7},   # top pages:
                "hooklen": {"tiny": 0.25, "story": 0.75},
                "punch": {"off": 0.5, "on": 0.5},
                "pbar": {"off": 0.5, "on": 0.5},
-               "cap": {"plain": 0.5, "short": 0.5}}   # new tests: no data yet, 50/50   # Nov 22 study: winners peak ~middle of ~25 s clips, ~13-word hooks
+               "cap": {"plain": 0.5, "short": 0.5},
+               "look": {"classic": 0.5, "cinematic": 0.5}}   # new tests: no data yet, 50/50   # Nov 22 study: winners peak ~middle of ~25 s clips, ~13-word hooks
 CAM_PX = {"small": 560, "medium": 672}
 
 EMOTIONS = ["LOSES IT", "SHOCKED", "DEVASTATED", "DISAPPOINTED", "FURIOUS", "CRYING", "SCARED", "CONFUSED", "SPEECHLESS",

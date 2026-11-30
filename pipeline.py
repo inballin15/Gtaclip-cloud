@@ -1684,13 +1684,40 @@ def react_geometry(raw: Path, w: float, h: float, view: str | None = None) -> di
     return {"vx": vx, "vy": vy, "vw": vw, "vh": vh, "cw": cw, "ch": ch, "ct": ct, "cb": cb, "fw": fw, "fh": fh}
 
 
+def cine_line(raw: Path) -> dict | None:
+    """Cinematic edit (Nov 30): the streamer's own SETUP line - what they say right before the big moment ('well we all
+    know what happens next') - and when to show it. Returns {text, a, b} in seconds of this clip, or None."""
+    import viral
+    audio = viral._audio(raw)
+    secs = len(audio) // 16000
+    if secs < 5:
+        return None
+    rms = [float(np.sqrt(np.mean(audio[i * 16000:(i + 1) * 16000] ** 2))) for i in range(secs)]
+    lo, hi = max(1, int(secs * 0.2)), max(2, int(secs * 0.9))
+    peak = float(lo + int(np.argmax(rms[lo:hi])))
+    segs = [s_ for s_ in viral.transcribe(audio) if s_.get("text", "").strip()]
+    def ok(s_):
+        n = len(re.findall(r"[A-Za-z']+", s_["text"]))
+        return 2 <= n <= 12
+    before = [s_ for s_ in segs if ok(s_) and s_["end"] <= peak + 0.6 and s_["start"] >= peak - 9]
+    pick = before[-1] if before else next((s_ for s_ in segs if ok(s_) and s_["start"] <= peak <= s_["end"] + 0.5), None)
+    if not pick:
+        pick = next((s_ for s_ in segs if ok(s_)), None)
+    if not pick:
+        return None
+    text = re.sub(r"\s+", " ", pick["text"]).strip(" .,!?-")
+    a = max(0.0, float(pick["start"]) - 0.15)
+    b = min(float(secs), max(float(pick["end"]) + 1.6, a + 2.2))
+    return {"text": text[:80], "a": round(a, 2), "b": round(b, 2)}
+
+
 def render_final(raw: Path, cid: str, cam: str, hook: str | None, tmp: Path, out: str = "_final",
                  layout: str = "split", cut: float = 0.0, cam_video: Path | None = None,
                  hook_y: float | None = None, zoom: float = 1.0, pan: float = 0.0, pan_y: float = 0.0,
                  hook_style: str = "white", hook_scale: float = 1.0, top_h: int | None = None,
                  subs: list | None = None, punch_at: float | None = None, view: str | None = None,
                  cta: bool = False, pbar: bool = False, follow_voice: str | None = None,
-                 peak_at: float | None = None, cta_opts: dict | None = None) -> None:
+                 peak_at: float | None = None, cta_opts: dict | None = None, cine: dict | None = None) -> None:
     """peak_at: the big moment (s) - from there to the end the video goes black & white and the webcam zooms in on
     the face (the top clippers' payoff edit, Nov 27).
     Split screen (webcam top, gameplay bottom). hook=None makes the clean copy with no caption box.
@@ -1768,6 +1795,9 @@ def render_final(raw: Path, cid: str, cam: str, hook: str | None, tmp: Path, out
             f"unsharp=3:3:0.4:3:3:0.0,setsar=1[bot];"
             f"[top][bot]vstack=inputs=2"
         )
+    if cine is not None:   # Nov 30 cinematic edit: darker, moodier grade + a soft vignette (the edit pages' look)
+        base += ",eq=contrast=1.12:saturation=0.88:brightness=-0.035:gamma=0.96,vignette=angle=PI/4.5"
+        info["look"] = "cinematic"
     if peak_at is not None and layout in ("split", "react", "cam", "full"):   # black & white from the big moment on
         a = peak_at - 0.08
         base += f",hue=s='if(gte(t,{a:.2f}),0,1)',eq=contrast=1.12:enable='gte(t,{a:.2f})'"
@@ -1798,6 +1828,19 @@ def render_final(raw: Path, cid: str, cam: str, hook: str | None, tmp: Path, out
         inputs = ["-i", str(raw)] + extra
     flt = base + "[v0]"
     last = "v0"
+    if cine and cine.get("text"):   # the streamer's own setup line, glowing, over the middle of the picture
+        try:
+            from render_hook import render_cine
+            cp = render_cine(cine["text"], str(tmp / f"{cid}_cine.png"))
+            k = inputs.count("-i")
+            inputs = inputs + ["-i", cp]
+            a, b = float(cine.get("a", 0)), float(cine.get("b", 3))
+            flt += (f";[{k}:v]format=rgba[cinp]"
+                    f";[{last}][cinp]overlay=(W-w)/2:'min(H-h-320,1010-h/2)':enable='between(t,{a:.2f},{b:.2f})'[cine]")
+            last = "cine"
+            info["cine_line"] = cine["text"]
+        except Exception as e:  # noqa: BLE001
+            log(f"cinematic line skipped for {cid}: {e}")
     # word-by-word subtitles (WhisperX-style): 1-3 words at a time, big white outlined letters
     if subs:
         from render_hook import render_sub, sub_chunks
@@ -3292,6 +3335,20 @@ def main() -> None:
                 for k in ("final_hash", "clean_v", "final_v", "react_view", "react_by", "cam_used", "layout_used"):
                     c0.pop(k, None)
                 log(f"{cid0}: Kai is playing (a duo's webcam isn't a reaction) - re-made game-big")
+    if not MINE:   # Nov 30: the look test reaches clips already waiting - up to 6 re-made as cinematic per run
+        n = 0
+        for cid0, c0 in sorted(clips.items(), key=lambda kv: kv[1].get("found", ""), reverse=True):
+            if n >= 6:
+                break
+            s0 = c0.get("style")
+            if c0["status"] != "new" or c0.get("source") == "upload" or c0.get("user_layout") or s0 is None or "look" in s0:
+                continue
+            s0["look"] = learn.pick_style(LEARNED_INS, cid0).get("look", "classic")
+            if s0["look"] == "cinematic":
+                c0.pop("final_hash", None)
+                n += 1
+        if n:
+            log(f"look test: {n} waiting clips re-made as cinematic edits")
     if MINE and st.get("plain_mine_v", 0) < 2:   # one time (Nov 30, Nicholas): no AI captions / follow pop-up on
         st["plain_mine_v"] = 2                    # your clips (v2: "get rid of them" - every caption comes off; you add your own)
         n = 0
@@ -3855,6 +3912,8 @@ def main() -> None:
             c["style"] = {**learn.pick_style(LEARNED_INS, cid), **(c.get("style") or {})}
         if c.get("style") is not None and "cap" not in c["style"]:   # caption test (Nov 27) for clips made before it
             c["style"]["cap"] = learn.pick_style(LEARNED_INS, cid).get("cap", "plain")
+        if c.get("style") is not None and "look" not in c["style"] and c.get("source") != "upload":   # look test (Nov 30)
+            c["style"]["look"] = learn.pick_style(LEARNED_INS, cid).get("look", "classic")
         sty = {**(c.get("style") or {}), **{k: v for k, v in (c.get("user_layout") or {}).items() if k in ("subs", "punch")}}
         span_u = (c.get("user_layout") or {}).get("span")   # your own start / end from the Studio's Trim
         up = c.get("source") == "upload"
@@ -4063,6 +4122,21 @@ def main() -> None:
                     c["hd_sfx"] = c.get("hd_sfx", "") + "_c"
                 log(f"no gameplay in {cid} but a strong moment: webcam-only TikTok video")
             # (the whole webcam box is shown now - no more zooming in on the face)
+        # Nov 30: the "look" test - half the automatic stream clips get the cinematic edit (whole frame, dark grade,
+        # the streamer's own setup line glowing over the picture); the learner shifts the mix by views
+        cine = None
+        if auto and sty.get("look") == "cinematic" and c.get("source") != "upload" and lay in ("split", "react", "fill") \
+                and not lay.startswith("irl"):
+            try:
+                cine = c.get("cine") if c.get("cine_v") == 1 else None
+                if cine is None:
+                    cine = cine_line(raw) or {}
+                    c["cine"], c["cine_v"] = cine, 1
+                lay = "full"
+                log(f"cinematic edit for {cid}: '{cine.get('text', '')}'")
+            except Exception as e:  # noqa: BLE001
+                cine = None
+                log(f"cinematic edit skipped for {cid}: {e}")
         hd = CAMHD / f"{hd_key(cid, c)}.mp4"
         cam_video = hd if (lay in ("split", "cam") and hd.exists() and c.get("hd_cam") == cam) else None
         if lay in ("split", "cam") and cam and not cam_video:
@@ -4122,8 +4196,11 @@ def main() -> None:
         except Exception as e:  # noqa: BLE001
             log(f"peak edit skipped for {cid}: {e}")
         if need_f:
-            rinfo = render_final(raw, cid, cam, None if c.get("no_hook") else c["hook"], tmp, **opts,
-                                 cta=True, cta_opts=__import__("engage").opts_of(c.get("user_layout"), bool(c.get("plain"))),   # your button (off on plain videos unless you add it)
+            _co = __import__("engage").opts_of(c.get("user_layout"), bool(c.get("plain")))   # your button (off on plain videos unless you add it)
+            if cine is not None and _co.get("y") is None:
+                _co["y"] = 0.73   # cinematic: the button sits in the black bar under the picture, not over the quote
+            rinfo = render_final(raw, cid, cam, None if (c.get("no_hook") or cine is not None) else c["hook"], tmp, **opts,
+                                 cta=True, cta_opts=_co, cine=cine,
                                  pbar=sty.get("pbar") == "on",
                                  follow_voice=(c.get("user_layout") or {}).get("follow_voice"))
             try:   # would it look right on TikTok / Shorts? (checked before it can be posted)
@@ -4139,7 +4216,7 @@ def main() -> None:
             except Exception:  # noqa: BLE001
                 pass
         if need_c:
-            render_final(raw, cid, cam, None, tmp, out="_clean", **opts)
+            render_final(raw, cid, cam, None, tmp, out="_clean", **opts, cine=cine)
         return job
 
     from concurrent.futures import ThreadPoolExecutor, as_completed
