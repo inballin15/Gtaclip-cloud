@@ -2296,6 +2296,32 @@ def raw_put(c: dict, raw: Path, cid: str) -> None:
         log(f"couldn't save {cid}'s footage for fast edits: {e}")
 
 
+DRIVE_RE = re.compile(r"(?:drive|docs)\.google\.com/(?:file/d/|open\?id=|uc\?(?:[^ ]*&)?id=)([\w-]{20,})")
+
+
+def drive_download(link: str, dest: Path) -> Path:
+    """A video you put in Google Drive (Nov 30): the Drive app uploads fast and in the background, then you paste
+    its share link. Needs sharing set to 'Anyone with the link'. No Google key needed."""
+    import requests
+    m = DRIVE_RE.search(link)
+    if not m:
+        raise RuntimeError("that Google Drive link doesn't point to a file")
+    url = f"https://drive.usercontent.google.com/download?id={m.group(1)}&export=download&confirm=t"
+    with requests.get(url, stream=True, timeout=60, headers={"User-Agent": "Mozilla/5.0"}) as r:
+        r.raise_for_status()
+        if "text/html" in (r.headers.get("content-type") or ""):
+            raise RuntimeError("Google Drive didn't hand over the video - in Drive tap Share > General access > "
+                               "'Anyone with the link', then paste the link again")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with open(dest, "wb") as fh:
+            for chunk in r.iter_content(4 << 20):
+                fh.write(chunk)
+    if dest.stat().st_size < 10000:
+        raise RuntimeError("Google Drive sent an empty file - check the link is shared with 'Anyone with the link'")
+    log(f"got your video from Google Drive ({dest.stat().st_size // 1_000_000} MB)")
+    return dest
+
+
 def refetch_upload(c: dict, raw: Path, tmp: Path, cid: str = "") -> None:
     """Get one of your clips again (to re-make it after an edit): same link / uploaded file, same start and end,
     same bars cut off (so the webcam box still fits). From the saved copy when there is one (fast)."""
@@ -2316,7 +2342,10 @@ def _refetch_slow(c: dict, raw: Path, tmp: Path, cid: str = "") -> None:
         viral.cut(src, a, b, raw, vf=bars_vf(src, c.get("bars")))   # same bars off as when it was made
         log(f"got your clip again: {raw.stem}")
         return
-    if re.search(r"tiktok\.com/", link):
+    if DRIVE_RE.search(link):
+        import viral
+        viral.cut(drive_download(link, Path(tempfile.mkdtemp(dir=tmp)) / "drive.mp4"), a, b, raw)
+    elif re.search(r"tiktok\.com/", link):
         import yt_dlp
         d = Path(tempfile.mkdtemp(dir=tmp))
         with yt_dlp.YoutubeDL({"format": "bv*+ba/b", "outtmpl": str(d / "tt.%(ext)s"), "quiet": True, "noplaylist": True,
@@ -2360,7 +2389,12 @@ def process_uploads(st: dict, tmp: Path) -> None:
         try:
             import viral
             tiktok = bool(re.search(r"tiktok\.com/", link))
-            if tiktok:   # TikTok links: grab the whole (short) video once, then cut it here like an upload
+            if link and DRIVE_RE.search(link):   # your video from Google Drive: download it, then same as an upload
+                src = drive_download(link, tmp / "drive.mp4")
+                if not job.get("name") or job["name"] == "Link":
+                    job["name"] = "Google Drive video"
+                link = ""
+            elif tiktok:   # TikTok links: grab the whole (short) video once, then cut it here like an upload
                 import yt_dlp
                 with yt_dlp.YoutubeDL({"format": "bv*+ba/b", "outtmpl": str(tmp / "tiktok.%(ext)s"), "quiet": True,
                                        "noplaylist": True, "merge_output_format": "mp4", "ffmpeg_location": FF_YTDLP}) as y:
