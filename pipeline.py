@@ -2711,6 +2711,7 @@ set -e
 git fetch -q origin main || true
 git show origin/main:site/index.html > /tmp/_idx.html && cp /tmp/_idx.html "$SITE/index.html" || true
 git show origin/main:site/app.html > /tmp/_app.html && cp /tmp/_app.html "$SITE/app.html" || true
+git archive origin/main site/vendor site/sw.js site/manifest.webmanifest site/icons 2>/dev/null | tar -x --strip-components=1 -C "$SITE" || true   # the app's helper files must match the new app (Nov 30: shrink.mjs was missing)
 b=$(git hash-object "$SITE/app.html" | cut -c1-10); sed -i "s/__BUILD__/$b/" "$SITE/app.html"
 python3 -c "import json,sys;p=sys.argv[2]+'/queue.json';d=json.load(open(p));d['site_build']=sys.argv[1];json.dump(d,open(p,'w'),indent=1,ensure_ascii=False)" "$b" "$SITE"
 touch "$SITE/.nojekyll"
