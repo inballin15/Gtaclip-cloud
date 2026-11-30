@@ -1692,7 +1692,9 @@ function clipCard(r, st) {
   else if (r.pic_ok == null && !(L && L.ai_off)) b.append(el('div', 'note', 'Waiting for the AI picture check — it won\'t auto-post until it passes.'));
   const btns = el('div', 'btns');
   if (!r.nowing) { const pn = el('button', 'btn pink', 'Post now'); pn.onclick = () => openPostNow(r); btns.append(pn); }
-  const dl = saveBtn(r, 'btn cyan', variant === 'clean' ? '⬇ Save (no caption)' : '⬇ Save');
+  // Nov 30: your own clips always save YOUR edited video (the "No caption" setting gave the old server copy)
+  const mineClip = r.source === 'upload';
+  const dl = saveBtn(r, 'btn cyan', variant === 'clean' && !mineClip ? '⬇ Save (no caption)' : '⬇ Save', mineClip ? 'final' : undefined);
   const ed = el('button', 'btn', '✎ Edit'); ed.onclick = () => openEditor(r);
   const subd = linksFor(r).some(([l]) => isSub(l));
   const gp = el('button', 'btn' + (CR[campOf(r)] && !subd ? ' paid' : ''), subd ? '✓ Submitted' : '$ Get paid'); gp.onclick = () => openGetPaid(r);
@@ -1723,7 +1725,9 @@ function captionFor(r, sv) {   // the AI-tested caption (cap_tt); for YouTube ON
   if (r.cap_tt) return r.cap_tt;
   const game = (Q.topic && Q.topic.name) || 'GTA 6'; const kw = r.streamer ? `${r.streamer} ${game} stream highlight` : `${game} highlight`; return (r.caption || `${naturalCase(r.hook)}\n\n${kw}${r.login ? ' 🎥 @' + r.login : ''}\n\n${[r.tag, (Q.topic && Q.topic.tags) || '#GTA6 #GTAVI #gaming'].filter(Boolean).join(' ')} #fyp`).trim(); }
 const SAVE_READY = {};
-function saveBtn(r, cls, text, which) { const b = el('button', cls, text);
+const SAVING = {};   // clip id -> what its Save is doing right now (shown on any rebuilt button)
+function saveBtn(r, cls, text, which) { const b = el('button', cls, text); b.dataset.save = r.id;
+  if (SAVING[r.id]) { b.textContent = SAVING[r.id]; b.disabled = true; return b; }
   if (SAVE_READY[r.id]) { b.textContent = 'Tap to save ✓'; b.classList.add('ready'); b.onclick = async () => { const f = SAVE_READY[r.id]; delete SAVE_READY[r.id]; b.classList.remove('ready'); b.textContent = text; b.onclick = () => saveVideo(r, b, which); if (!(await f())) toast('Couldn\'t open Save — press and hold the video instead'); }; }
   else b.onclick = () => saveVideo(r, b, which); return b; }
 // INSTANT edited video (Nov 25): your phone makes it with its own video chip in a few seconds (vendor/render.mjs),
@@ -1761,25 +1765,29 @@ async function saveVideo(r, btn, which, sv) {
   // the file took a while, the button turns into "Tap to save ✓" and your next tap opens it straight away
   const clean = which ? which === 'clean' && r.clean : (variant === 'clean' && r.clean);
   const label = btn.textContent; const handler = btn.onclick; btn.disabled = true;
+  // Nov 30: the card list is rebuilt while a save works - every Save button of this clip shows the progress, and the
+  // "Tap to save" step survives a rebuild (before, the progress went to a button that was no longer on screen)
+  const lbl = (t) => { SAVING[r.id] = t; btn.textContent = t; for (const x of document.querySelectorAll(`[data-save="${CSS.escape(r.id)}"]`)) { x.textContent = t; x.disabled = true; } };
+  lbl('Getting your video…');
   const t0 = Date.now(); let blob = null, name = `${(r.streamer || 'clip').replace(/\W/g, '') || 'clip'}-${r.id.slice(0, 10)}${clean ? '-nocaption' : ''}`;
   const e = EDITS[r.id]; const edited = !clean && e && e.at > (r.rendered || 0);
   try {
     if (!clean && localOf(r)) blob = localOf(r).blob;   // the video your phone just made from your edit: instant
     if (!blob && edited && e.video && ghKey()) {   // your edit is already made on GitHub: download it from there right away
-      btn.textContent = 'Getting your edited video…';
+      lbl('Getting your edited video…');
       const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${e.video}?ref=edits&t=${Date.now()}`, { headers: { Authorization: `Bearer ${ghKey()}`, Accept: 'application/vnd.github.raw+json' } });
       if (res.ok) blob = await res.blob();
     }
     if (!blob && !clean && (edited || trimOf(r)) && phoneCan(r)) {   // instant: your phone makes it right now
       try {
-        btn.textContent = 'Making your video… 0%';
-        blob = await phoneMake(r, (p) => { btn.textContent = `Making your video… ${Math.min(99, Math.round(p * 100))}%`; });
+        lbl('Making your video… 0%');
+        blob = await phoneMake(r, (p) => { lbl(`Making your video… ${Math.min(99, Math.round(p * 100))}%`); });
       } catch (err) { console.warn('phone make:', err); blob = null; }
     }
     if (!blob && edited && !e.unsent && ghKey()) {   // edit sent, its video is being made on GitHub (~1 min): wait for it
       const until = Date.now() + 4 * 60000;
       while (!blob && Date.now() < until) {
-        btn.textContent = `Making your edited video… ${Math.max(1, Math.round((until - Date.now()) / 60000))} min`;
+        lbl(`Making your edited video… ${Math.max(1, Math.round((until - Date.now()) / 60000))} min`);
         await new Promise((res) => setTimeout(res, 8000));
         await refreshEdits();
         const e2 = EDITS[r.id];
@@ -1793,11 +1801,24 @@ async function saveVideo(r, btn, which, sv) {
     if (!blob && edited && r._preview && r.clean && r.layout_used !== 'cam') {   // not sent to GitHub: your phone makes it
       const ac = new (window.AudioContext || window.webkitAudioContext)();
       const again = () => new Promise((res) => { btn.disabled = false; btn.textContent = 'Tap to make the video'; btn.onclick = () => { btn.disabled = true; res(); }; });
-      btn.textContent = 'Adding your words… 0%';
-      blob = await burnVideo(r, (p) => { btn.textContent = `Adding your words… ${Math.min(99, Math.round(p * 100))}%`; }, { ac, again });
+      lbl('Adding your words… 0%');
+      blob = await burnVideo(r, (p) => { lbl(`Adding your words… ${Math.min(99, Math.round(p * 100))}%`); }, { ac, again });
     }
-    if (!blob) { btn.textContent = 'Getting video…'; const res = await fetch(U(clean ? r.clean : r.final)); if (!res.ok) throw new Error('video not found'); blob = await res.blob(); }
+    if (!blob && !clean && LOCALBUSY[r.id]) {   // your phone is still making this edit: wait for it (never a second copy at once)
+      for (let i = 0; i < 480 && LOCALBUSY[r.id]; i++) { const j = JOBS[r.id]; lbl(`Making your video… ${j ? Math.min(99, Math.floor(j.pct || 0)) : 0}%`); await new Promise((res) => setTimeout(res, 500)); }
+      if (localOf(r)) blob = localOf(r).blob;
+    }
+    const lvS = !clean && liveOf(r);
+    if (!blob && lvS && window.VideoEncoder && window.VideoDecoder) {   // Nov 30: your saved edit, made right now on the phone
+      try {   // (never the old video while your edit is newer than the site's copy)
+        lbl('Making your video… 0%');
+        blob = await phoneEdit(r, lvS.S, lvS.ED, (p) => { lbl(`Making your video… ${Math.min(99, Math.round(p * 100))}%`); });
+        if (blob) { LOCALV[r.id] = { url: URL.createObjectURL(blob), blob, at: Date.now() }; keepLocal(r.id, blob, LOCALV[r.id].at); }
+      } catch (err) { console.warn('phone make (save):', err); blob = null; }
+    }
+    if (!blob) { lbl('Getting video…'); const res = await fetch(U(clean ? r.clean : r.final)); if (!res.ok) throw new Error('video not found'); blob = await res.blob(); }
   } catch (err) {
+    delete SAVING[r.id]; lastSig = ''; render();
     toast('Couldn\'t get the video (' + ((err && err.message) || 'error') + ') — try again in a minute');
     btn.disabled = false; btn.textContent = label; btn.onclick = handler; return;
   }
@@ -1811,10 +1832,12 @@ async function saveVideo(r, btn, which, sv) {
       return true;
     } catch (err) { if (err && err.name === 'AbortError') return true; return false; }
   };
-  const done = () => { btn.disabled = false; btn.textContent = label; btn.onclick = handler; };
+  delete SAVING[r.id];
+  const done = () => { btn.disabled = false; btn.textContent = label; btn.onclick = handler; lastSig = ''; render(); };
   if (Date.now() - t0 < 2500 && await out()) { done(); return; }
   // took a while (or the phone said no): one more tap opens Save/Share (kept even if the page redraws)
   SAVE_READY[r.id] = out; setTimeout(() => { delete SAVE_READY[r.id]; }, 120000);
+  if (!btn.isConnected) { lastSig = ''; render(); toast('Your video is ready — tap “Tap to save ✓”'); return; }   // rebuilt meanwhile: the new button offers it
   btn.disabled = false; btn.textContent = 'Tap to save ✓'; btn.classList.add('ready');
   btn.onclick = async () => { delete SAVE_READY[r.id]; btn.classList.remove('ready'); if (!(await out())) toast('Couldn\'t open Save — press and hold the video instead'); done(); };
   setTimeout(() => { if (btn.textContent === 'Tap to save ✓') { btn.classList.remove('ready'); done(); } }, 120000);
