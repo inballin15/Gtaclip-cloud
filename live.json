@@ -397,12 +397,12 @@
    }
   ]
  },
- "updated": "2026-11-30T00:05:41Z",
+ "updated": "2026-11-30T00:10:43Z",
  "paused": false,
  "switched_at": "2026-11-29T20:47:33Z",
  "postnow": [],
- "next_slot": "2026-11-30T00:07:00Z",
- "up_next": "vod2944697080_3196",
+ "next_slot": "2026-11-30T01:37:00Z",
+ "up_next": "vod2944332558_27495",
  "videos": [
   {
    "link": "https://www.tiktok.com/@gtaclip96/video/7713702892984732941",
@@ -1403,12 +1403,12 @@
  "submitted": {},
  "budget": {
   "day": "2026-11-29",
-  "used": 6,
+  "used": 8,
   "cap": 31,
   "slots": 6,
-  "remain30": 647,
-  "reset30": "2026-12-18T22:03:15Z",
-  "remain24": 596,
+  "remain30": 645,
+  "reset30": "2026-12-18T22:03:26Z",
+  "remain24": 594,
   "active": [
    [
     8,
@@ -1501,6 +1501,43 @@
  ],
  "blocked": [],
  "posts": {
+  "vod2944697080_3196": {
+   "id": "vod2944697080_3196",
+   "hook": "nobody was ready for this",
+   "streamer": "Lacy",
+   "login": "lacy",
+   "campaign": "Lacy",
+   "tag": "#Lacy",
+   "caption": "",
+   "why": "7:07 PM slot",
+   "posted_at": "2026-11-30T00:10:43Z",
+   "video": "https://gtaclip-studio.pages.dev/v/vod2944697080_3196_final.mp4?v=05881f06cb&r=1795994055",
+   "poster": "https://gtaclip-studio.pages.dev/v/vod2944697080_3196.jpg",
+   "tiktok": "",
+   "youtube": "",
+   "status": {
+    "tiktok": {
+     "state": "uploading",
+     "buffer_id": "6b0cbf057409e3e862c55714",
+     "error": ""
+    }
+   },
+   "platforms": [
+    "tiktok"
+   ],
+   "hook_kind": "ai",
+   "hook_variant": "vibe",
+   "style": {
+    "box": "white",
+    "cam": "medium",
+    "hooklen": "story",
+    "punch": "off",
+    "pbar": "on",
+    "cap": "short"
+   },
+   "viral": 90,
+   "seconds": 30
+  },
   "ElatedFantasticFiddleheadsPoooound-2Ww-d_woCV0C2vcq": {
    "id": "ElatedFantasticFiddleheadsPoooound-2Ww-d_woCV0C2vcq",
    "hook": "Kai Cenat FREAKED OUT after his character randomly took a nap in GTA 6",
@@ -4555,6 +4592,9 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-11-30T00:05:41Z",
- "log": []
+ "stats_updated": "2026-11-30T00:10:43Z",
+ "log": [
+  "[00:10:45Z] posting vod2944697080_3196 (7:07 PM slot) to tiktok: nobody was ready for this",
+  "[00:10:56Z]   tiktok: uploading "
+ ]
 }
