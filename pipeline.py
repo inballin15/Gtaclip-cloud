@@ -16,6 +16,7 @@ Each run:
 """
 from __future__ import annotations
 
+import threading
 import hashlib
 import json
 import os
@@ -925,18 +926,22 @@ def best_part(raw: Path, cid: str, tmp: Path, c: dict) -> Path:
         return raw
 
 
-_YUNET = None
+_YUNET = threading.local()   # one detector per worker thread: a shared cv2 FaceDetectorYN used by two render
+                              # threads at once segfaulted the whole pipeline (Nov 29-30, exit 139 in _yunet_faces)
 
 
 def _yunet_faces(img, min_score=0.75):
     """Modern AI face detector (OpenCV YuNet). Returns [(x, y, w, h, score)] in pixels."""
-    global _YUNET
-    if _YUNET is None:
-        _YUNET = cv2.FaceDetectorYN.create(str(Path(__file__).parent / "models" / "face_yunet.onnx"), "", (320, 320),
-                                           min_score, 0.3, 5000)
+    dets = getattr(_YUNET, "d", None)
+    if dets is None:
+        dets = _YUNET.d = {}
+    det = dets.get(min_score)
+    if det is None:
+        det = dets[min_score] = cv2.FaceDetectorYN.create(str(Path(__file__).parent / "models" / "face_yunet.onnx"),
+                                                          "", (320, 320), min_score, 0.3, 5000)
     h, w = img.shape[:2]
-    _YUNET.setInputSize((w, h))
-    _, f = _YUNET.detect(img)
+    det.setInputSize((w, h))
+    _, f = det.detect(img)
     return [] if f is None else [(float(r[0]), float(r[1]), float(r[2]), float(r[3]), float(r[-1])) for r in f]
 
 
