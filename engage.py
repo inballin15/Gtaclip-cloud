@@ -83,17 +83,20 @@ def cta_frames(out_dir: Path) -> tuple[str, int, int]:
     return _cache[key]
 
 
+TOP_UI = 230   # Nov 29: TikTok's top bar + search box reach ~210 px down on tall phones - the chip stays below it
+
+
 def cta_y(hook_top: float | None, hook_h: float | None, layout: str, ch: int) -> int:
-    """Next to the hook: below it, or above it when the face is below the hook (webcam-only clips) or there's no room."""
+    """Right under the hook (above it on webcam-only clips, or when there's no room) - never under TikTok's top bar."""
     if hook_top is None:
         return int(1920 * 0.62 - ch / 2)
-    below = hook_top + (hook_h or 0) + 18
-    above = hook_top - ch - 18
+    below = hook_top + (hook_h or 0) + 14
+    above = hook_top - ch - 14
     y = above if layout == "cam" else below
     if y + ch > 1920 - SAFE_BOTTOM:
         y = above
-    if y < SAFE_TOP:
-        y = below if below + ch <= 1920 - SAFE_BOTTOM else SAFE_TOP
+    if y < TOP_UI:
+        y = below if below + ch <= 1920 - SAFE_BOTTOM else TOP_UI
     return int(y)
 
 
@@ -104,9 +107,11 @@ def add(inputs: list, flt: str, last: str, dur: float, work: Path, hook_top: flo
         pat, cw, ch = cta_frames(work / "cta")
         k = inputs.count("-i")
         inputs = inputs + ["-framerate", str(FPS), "-i", pat]
-        y = SAFE_TOP + 24   # top-right corner, just below TikTok / Shorts' top bar: away from the action
+        # Nov 29: centred right under the hook - tall phones crop ~100 px off each side (the corner chip got cut off)
+        # and TikTok's search box covers the top corner. The chip rests centred; it slides in from a little to the right.
+        y = cta_y(hook_top, hook_h, layout, ch)
         flt += (f";[{k}:v]format=rgba,setpts=PTS-STARTPTS+{START}/TB[ctav]"
-                f";[{last}][ctav]overlay=x=W-w-{MARGIN - SLIDE}:y={y}:eof_action=pass:format=auto[ctao]")
+                f";[{last}][ctav]overlay=x=(W-w+{SLIDE})/2:y={y}:eof_action=pass:format=auto[ctao]")
         last = "ctao"
     if pbar and dur > 2:
         k = inputs.count("-i")

@@ -25,7 +25,7 @@ vod_streamers: [nickeh30, clix, lacy, kaicenat, yourragegaming]   # Nov 27: Nick
 
 streamers:
   clix:        {name: "Clix",          tag: "#Clix",     campaign: "Clix", facecam: [0, 0, 0.248, 0.248], boost: 0.6}
-  lacy:        {name: "Lacy",          tag: "#Lacy",     campaign: "Lacy", facecam: [0, 0, 0.256, 0.255], boost: 1.2}   # Nov 24: ~0.3x views on our channel; stays >= 1 so campaign clips still come first
+  lacy:        {name: "Lacy",          tag: "#Lacy",     campaign: "Lacy", facecam: [0.739, 0.004, 0.261, 0.254], boost: 1.2}   # Nov 24: ~0.3x views on our channel; stays >= 1 so campaign clips still come first
   kaicenat:    {name: "Kai Cenat",     tag: "#KaiCenat", campaign: "Kai", facecam: null, chat_on_cam: true, boost: 2.2,
                chat_cut: {box: "0.0023,0.3361,0.2141,0.3383", at: 0.59}}   # where chat starts in his usual webcam box
   yourragegaming: {name: "YourRAGE",   tag: "#YourRAGE", campaign: "YourRAGE", facecam: [0.7375, 0.5852, 0.2625, 0.4148]}   # borderless cut-out webcam, bottom right

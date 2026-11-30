@@ -84,7 +84,7 @@ QUEUE_MAX = 40           # finished videos kept ready (Nov 26: up to 40 at a tim
 CAPTION_CUT = 0.0    # no cutting: full gameplay (user choice, Nov 19)
 LAYOUT_V = "v4-hq"   # Nov 25: highest quality re-make of every unposted clip (final + no-caption copy)
 LAYOUT_V_OLD = "v3-textonly-capcut"
-FINAL_V = LAYOUT_V + "-follow7"   # follow7 (Nov 27 eve): new small follow chip top-right + a click, no voice. (peak2: B&W only when switched on) posted videos only (not the clean copies): + follow pop-up / progress bar, follow4: + the spoken follow line (Nov 25)
+FINAL_V = LAYOUT_V + "-follow8"   # follow8 (Nov 29): the follow chip centred right under the hook (corner got cut off / under TikTok search). follow7: small chip + a click, no voice. (peak2: B&W only when switched on) posted videos only (not the clean copies): + follow pop-up / progress bar, follow4: + the spoken follow line (Nov 25)
 TOP_H = 672   # webcam strip height (1/3-ish of 1920), gameplay gets the rest
 KEEP_POSTED_HOURS = 72
 NOW = datetime.now(timezone.utc)
@@ -519,6 +519,32 @@ def _frames(path: Path, secs):
 CAM_V = 6   # bump to re-check every queued clip with a newer webcam detector
 
 
+def _steady_faces(frames) -> list:
+    """Every face that stays in the same place across frames (webcam candidates), most steady + biggest first.
+    Nov 29: a react has TWO (Lacy watching Nick: her cam AND Nick's cam inside his stream)."""
+    H, W = frames[0].shape[:2]
+    per = [_faces(f) for f in frames]
+    out = []
+    for i, faces in enumerate(per):
+        for (x, y, w, h) in faces:
+            cx, cy = x + w / 2, y + h / 2
+            hits = sum(1 for j, o in enumerate(per) if j != i and any(
+                abs(ox + ow / 2 - cx) < 0.5 * w and abs(oy + oh / 2 - cy) < 0.5 * h and 0.6 < ow / w < 1.6
+                for (ox, oy, ow, oh) in o))
+            if hits < 3 or (0.28 < cx / W < 0.72 and 0.25 < cy / H < 0.75):
+                continue
+            dup = next((k for k, (f2, _) in enumerate(out) if abs(f2[0] + f2[2] / 2 - cx) < 0.6 * w and abs(f2[1] + f2[3] / 2 - cy) < 0.6 * h), None)
+            if dup is None:
+                out.append(((x, y, w, h), hits))
+            elif (hits, w * h) > (out[dup][1], out[dup][0][2] * out[dup][0][3]):
+                out[dup] = ((x, y, w, h), hits)
+    out.sort(key=lambda t: (-t[1], -t[0][2] * t[0][3]))
+    return [f for f, _ in out]
+
+
+MULTI_FACE = False   # the last webcam search saw more than one steady face (a react) -> don't learn a spot from it
+
+
 def _best_face(frames):
     """A face that stays in the same place across frames (= the streamer's webcam), or None."""
     H, W = frames[0].shape[:2]
@@ -688,10 +714,26 @@ def _find_cam_info(path: Path, duration: float, learned: list | None = None) -> 
     frames = _frames(path, secs)
     if not frames:
         return "", "", None
+    global MULTI_FACE
     H, W = frames[0].shape[:2]
     face = _best_face(frames)
     if not face:
         return "", "", None
+    faces = _steady_faces(frames)
+    MULTI_FACE = len(faces) > 1
+    if MULTI_FACE:
+        # Nov 29: more than one face (a react) -> the streamer's OWN usual webcam spot wins (their most-used spot first),
+        # then a face in a real bordered webcam box. Never just "the biggest face" (that took Nick's face on Lacy's react).
+        for lr in learned or []:
+            for f in faces:
+                fx, fy = (f[0] + f[2] / 2) / W, (f[1] + f[3] / 2) / H
+                if lr[0] < fx < lr[0] + lr[2] and lr[1] < fy < lr[1] + lr[3]:
+                    px = (lr[0] * W, lr[1] * H, lr[2] * W, lr[3] * H)
+                    return _fit(px, f, W, H), "learned", lr
+        for f in faces:
+            r2 = _overlay_rect(frames, f)
+            if r2:
+                return _fit(r2, f, W, H), "edge", [r2[0] / W, r2[1] / H, r2[2] / W, r2[3] / H]
     rect = _overlay_rect(frames, face)
     if rect:
         frac = [rect[0] / W, rect[1] / H, rect[2] / W, rect[3] / H]
@@ -711,7 +753,10 @@ def find_cam(path: Path, duration: float) -> str:
 
 
 def learn_cam(st: dict, login: str, frac: list) -> None:
-    """Remember where this streamer's webcam sits (up to 4 layouts)."""
+    """Remember where this streamer's webcam sits (up to 4 layouts). Never from a clip with two faces (a react:
+    the other face belongs to the stream being watched)."""
+    if MULTI_FACE:
+        return
     L = st.setdefault("learned_cams", {}).setdefault(login, [])
     for i, o in enumerate(L):
         if all(abs(a - b) < 0.03 for a, b in zip(o, frac)):
@@ -2828,7 +2873,7 @@ def main() -> None:
             _olds = {hashlib.sha1((r.get("hook", "") + r.get("cam", "") + v_ + r.get("layout", "")).encode()).hexdigest()[:10]
                      for v_ in (LAYOUT_V_OLD, LAYOUT_V_OLD + "-follow1", LAYOUT_V_OLD + "-follow2", LAYOUT_V_OLD + "-follow3",
                                 LAYOUT_V + "-follow2", LAYOUT_V + "-follow3", LAYOUT_V + "-follow4", LAYOUT_V + "-follow5",
-                                LAYOUT_V + "-follow6", LAYOUT_V + "-follow6-peak1", LAYOUT_V + "-follow6-peak2")}   # still shown while being re-made
+                                LAYOUT_V + "-follow6", LAYOUT_V + "-follow6-peak1", LAYOUT_V + "-follow6-peak2", LAYOUT_V + "-follow7")}   # still shown while being re-made
             r["final"] = (f"v/{r['id']}_final.mp4?v={r['final_v']}"   # (an older video still counts until it's re-made)
                           if r.get("final_v") and (r.get("hook") or r.get("no_hook")) and (r.get("final_v") == _hh or r.get("final_v") in _olds)
                           and (VID / f"{r['id']}_final.mp4").exists() else "")
@@ -3228,6 +3273,28 @@ def main() -> None:
             for k in ("final_hash", "clean_v", "final_v", "cam_used", "layout_used"):
                 c0.pop(k, None)
             log(f"{cid0}: {c0.get('streamer')}'s own webcam spot (was {c0.get('cam')})")
+    if st.get("react_cam_v", 0) < 1:   # one time (Nov 29): Lacy's react framed NICK's face (the stream she watched).
+        st["react_cam_v"] = 1           # Drop that wrongly learned spot, then re-check queued clips that show two faces.
+        lc = st.get("learned_cams", {})
+        if lc.get("lacy"):
+            lc["lacy"] = [o for o in lc["lacy"] if not (o[0] < 0.05 and 0.3 < o[1] < 0.37)]
+        for cid0, c0 in clips.items():
+            if (c0.get("status") != "new" or c0.get("source") == "upload" or (c0.get("user_layout") or {}).get("cam")
+                    or not (c0.get("react") or c0.get("layout") == "react")):
+                continue
+            raw0 = RAW / f"{cid0}.mp4"
+            if not raw0.exists() and not (GH_TOKEN and ed_get(c0, raw0, cid0)):
+                continue
+            try:
+                cam1, q1, _f = find_cam_info(raw0, duration_of(raw0), lc.get(c0.get("login", "")))
+            except Exception as e:  # noqa: BLE001
+                log(f"{cid0}: react webcam re-check failed: {e}")
+                continue
+            if cam1 and cam1 != c0.get("cam"):
+                log(f"{cid0}: {c0.get('streamer')}'s own webcam on the react (was {c0.get('cam')}, now {cam1})")
+                c0.update(cam=cam1, cam_q=q1, cam_v=CAM_V)
+                for k in ("final_hash", "clean_v", "final_v", "cam_used", "layout_used"):
+                    c0.pop(k, None)
     if st.get("ronaldo_cam_v", 0) < 1:   # one time (Nov 25): Stable Ronaldo's webcam is bottom-left (the "webcam"
         st["ronaldo_cam_v"] = 1           # found was his GTA character's face -> his own webcam never showed)
         usual = ",".join(str(v) for v in (CFG["streamers"].get("stableronaldo", {}).get("facecam") or []))

@@ -1648,16 +1648,16 @@ function saveBtn(r, cls, text, which) { const b = el('button', cls, text);
 // INSTANT edited video (Nov 25): your phone makes it with its own video chip in a few seconds (vendor/render.mjs),
 // same hook, follow pop-up and progress bar as the server's. Text edits, and trims inside the current clip.
 function ctaCenter(r, top, hh) {   // same spot as engage.py: next to the hook, never over the webcam
-  const lay = r.layout_used || r.layout || 'split'; const ch = 120;
-  const below = top + hh + 18, above = top - ch - 18;
+  const lay = r.layout_used || r.layout || 'split'; const ch = 66;   // (Nov 29: the small chip, right under the hook)
+  const below = top + hh + 14, above = top - ch - 14;
   let y = lay === 'cam' ? above : below;
   if (y + ch > 1920 - 300) y = above;
-  if (y < 150) y = below + ch <= 1620 ? below : 150;
+  if (y < 230) y = below + ch <= 1620 ? below : 230;
   return y + ch / 2;
 }
 function phoneCan(r) { return !!(r.clean && window.VideoEncoder && window.VideoDecoder && (r.layout_used || r.layout) !== 'cam'); }
 async function phoneMake(r, onPct) {
-  const mod = await import(PAGES + 'vendor/render.mjs?v=13');
+  const mod = await import(PAGES + 'vendor/render.mjs?v=14');
   const pv = r._preview || {}; const tr = trimOf(r); const ul = r.user_layout || {};
   const text = pv.hook || (tr && tr.hook) || r.hook || '';
   const style = pv.style || (tr && tr.hook_style) || ul.hook_style || (r.style || {}).box || 'white';
@@ -1796,7 +1796,7 @@ function openVoice(r) {
   // the voice pack (made ahead of time on GitHub) makes the swap instant: start loading everything now
   if (base && window.VideoEncoder) {
     Promise.all([fetch(base + 'lines.json').then((x) => (x.ok ? x.json() : null)).catch(() => null),
-      import(PAGES + 'vendor/render.mjs?v=13').catch(() => null)]).then(([p, m]) => {
+      import(PAGES + 'vendor/render.mjs?v=14').catch(() => null)]).then(([p, m]) => {
       RM2 = m; pack = p && (p.voices || []).length ? p : null;
       if (pack && m) { m.warm(); if (!(vid instanceof Blob)) m.prefetch(vid); m.prefetch(base + 'game.m4a'); m.prefetch(base + pick + '.m4a');
         followAudio((r.user_layout || {}).follow_voice || favFollow());
@@ -1874,7 +1874,7 @@ let RMOD = null;
 function warmPhone(r) {   // an editor opened: start downloading the footage + loading the video maker NOW, so Save is instant
   try {
     const ED = edSrc(r); if (!ED || !ED.full || !window.VideoEncoder) return;
-    (RMOD ? Promise.resolve(RMOD) : import(PAGES + 'vendor/render.mjs?v=13')).then((m) => { RMOD = m; m.warm(ED.src); }).catch(() => {});
+    (RMOD ? Promise.resolve(RMOD) : import(PAGES + 'vendor/render.mjs?v=14')).then((m) => { RMOD = m; m.warm(ED.src); }).catch(() => {});
     followAudio((r.user_layout || {}).follow_voice || favFollow());
   } catch (e) { /* */ }
 }
@@ -1956,7 +1956,7 @@ async function followAudio(v) {   // the spoken follow line's audio for your pho
   catch (e) { return null; }
 }
 async function phoneEdit(r, S, ED, onPct) {   // the finished video from your edit, made by your phone
-  const mod = await import(PAGES + 'vendor/render.mjs?v=13');
+  const mod = await import(PAGES + 'vendor/render.mjs?v=14');
   if (!S.cam && S.mode !== 'irl' && S.mode !== 'full') {   // never a layout without its webcam
     const c = String((r.user_layout || {}).cam || r.cam_used || r.cam || '').split(',').map(Number);
     if (c.length === 4 && c.every((v) => isFinite(v))) S = { ...S, cam: c }; else S = { ...S, mode: 'full' };
@@ -2096,7 +2096,7 @@ function openEditor(r) {
   } else pbar.hidden = true;
   // ---- LIVE sound, on your phone: the pop + the spoken follow line play right in the preview, with the clip dipping
   // under the voice (same timing as the finished video). Pick a voice and you hear it on the clip instantly.
-  let RM = null; import(PAGES + 'vendor/render.mjs?v=13').then((m) => { RM = m; draw(); }).catch(() => {});
+  let RM = null; import(PAGES + 'vendor/render.mjs?v=14').then((m) => { RM = m; draw(); }).catch(() => {});
   let ac = null, duck = null, pass = 0, sched = []; const fvDec = {};
   function audioOn() {   // has to start inside a tap on iPhone
     if (!mv) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
@@ -2111,7 +2111,7 @@ function openEditor(r) {
     if (duck && ac) { duck.gain.cancelScheduledValues(0); duck.gain.setValueAtTime(1, ac.currentTime); } }
   async function scheduleExtras() {   // from wherever the playhead is now
     if (!ac || !mv || mv.paused) return;
-    if (!RM) { try { RM = await import(PAGES + 'vendor/render.mjs?v=13'); } catch (e) { return; } }
+    if (!RM) { try { RM = await import(PAGES + 'vendor/render.mjs?v=14'); } catch (e) { return; } }
     unschedule(); const my = pass;
     const vb = await voiceDec(S.follow_voice || favFollow()); if (my !== pass || mv.paused) return;
     const c = cutNow(); const rate = mv.playbackRate || 1; const ct = mv.currentTime + ED.t0 - c[0]; const now = ac.currentTime;

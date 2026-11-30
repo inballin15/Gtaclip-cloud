@@ -35,14 +35,14 @@ function ctaState(t) {   // [x offset, alpha]
   return [0, Math.max(0, 1 - (u - IN_S - HOLD_S) / OUT_S)];
 }
 export const CTA_H = 64;
-export function drawCta(g, t /* , cy: not used any more - the chip has its own corner */) {
+export function drawCta(g, t, cy0 = 900) {   // cy: centre line (right under the hook - same as engage.py)
   const st = ctaState(t); if (!st) return;
   const [dx, a] = st; const T1 = 'Follow', T2 = 'for daily clips';
   const F1 = '700 30px Inter, -apple-system, "Helvetica Neue", Arial, sans-serif', F2 = '600 25px Inter, -apple-system, "Helvetica Neue", Arial, sans-serif';
   g.save(); g.globalAlpha = a;
   g.font = F1; const tw = g.measureText(T1).width; g.font = F2; const tw2 = g.measureText(T2).width;
   const h = 64, circ = 42, pad = 11; const w = pad + circ + 14 + tw + 10 + tw2 + 24;
-  const x = W - MARGIN - w + dx, y = CHIP_Y + 1;
+  const x = (W - w) / 2 + dx, y = Math.round(cy0 - h / 2);   // centred: tall phones crop the sides
   g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, h / 2); else g.rect(x, y, w, h);
   g.fillStyle = 'rgba(12,12,16,0.59)'; g.fill(); g.lineWidth = 2; g.strokeStyle = 'rgba(255,255,255,0.2)'; g.stroke();
   const cx = x + pad + circ / 2, cy = y + h / 2;
