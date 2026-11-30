@@ -58,14 +58,18 @@ jobs:
         shell: bash
         run: |
           # Nov 30: only YOUR clips' files are downloaded (v/m, ~150 MB, a few seconds) - before, the whole ~1 GB site
-          # was downloaded first (1.5-2 min of every upload). posted + mine load at the same time.
+          # was downloaded first (1.5-2 min of every upload).
           mkdir -p _mine _posted _minesite/v
-          (git fetch -q --depth=1 origin "posted:refs/remotes/origin/posted" && git archive origin/posted | tar -x -C _posted) &
-          git fetch -q --depth=1 origin "mine:refs/remotes/origin/mine" || true
-          if git show origin/mine:state.json > _mine/state.json 2>/dev/null; then
+          # (Nov 30 bug: fetching posted and mine at the same time made one fail -> your clips were rebuilt from
+          # old data and disappeared. One at a time, retried, and the run STOPS if your clips can't be loaded.)
+          fetch() { for i in 1 2 3 4; do git fetch -q --depth=1 origin "$1:refs/remotes/origin/$1" && return 0; sleep $((i*3)); done; return 1; }
+          fetch posted && git archive origin/posted | tar -x -C _posted || true
+          if git ls-remote --exit-code -q origin refs/heads/mine >/dev/null; then
+            fetch mine || { echo "::error::couldn't load your clips (mine branch) - stopping so nothing is lost"; exit 1; }
+            git show origin/mine:state.json > _mine/state.json || { echo "::error::your clips' state.json is missing - stopping"; exit 1; }
             bash site_sync.sh gh-pages _ghsite v/m
             [ -d _ghsite/v/m ] && cp -r _ghsite/v/m/. _minesite/v/ || true
-          else
+          else   # only when the mine branch has never existed
             # first run: take over your clips from the auto finder's saved data (+ their videos)
             git fetch -q --depth=1 origin "state:refs/remotes/origin/state" || true
             git show origin/state:state.json > /tmp/state.json 2>/dev/null || echo '{"clips":{}}' > /tmp/state.json
@@ -83,7 +87,6 @@ jobs:
           print(f"took over {len(mine)} of your clips, {n} files")
           PY
           fi
-          wait
       - name: pipeline
         shell: bash
         run: python pipeline.py 2>&1 | tee /tmp/mine.log; exit ${PIPESTATUS[0]}
@@ -92,7 +95,7 @@ jobs:
           FETCH: "0"
           STATE_DIR: _mine
           SITE_OUT: _minesite
-          SITE_MAX_MB: "700"
+          SITE_MAX_MB: "3000"   # Nov 30: room for 20-30 of your clips (was 700 MB = ~8)
           GH_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
