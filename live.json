@@ -1,6 +1,6 @@
 {
  "insights": {
-  "updated": "2026-11-30T15:43:48Z",
+  "updated": "2026-11-30T17:46:38Z",
   "videos": 80,
   "v": 5,
   "findings": [
@@ -73,7 +73,7 @@
    {
     "feature": "streamer",
     "value": "Kai",
-    "x": 1.99,
+    "x": 1.98,
     "n": 3
    },
    {
@@ -121,7 +121,7 @@
    {
     "feature": "style:pbar",
     "value": "on",
-    "x": 1.71,
+    "x": 1.72,
     "n": 3
    },
    {
@@ -158,7 +158,7 @@
    "quote": 0.069,
    "question": 0.069,
    "vibe": 0.64,
-   "lowcaps": 0.084
+   "lowcaps": 0.083
   },
   "style_weights": {
    "box": {
@@ -183,7 +183,7 @@
    },
    "cap": {
     "question": 0.33,
-    "short": 0.349,
+    "short": 0.35,
     "story": 0.32
    }
   },
@@ -397,7 +397,7 @@
    }
   ]
  },
- "updated": "2026-11-30T17:41:13Z",
+ "updated": "2026-11-30T17:46:38Z",
  "paused": false,
  "switched_at": "2026-11-29T20:47:33Z",
  "postnow": [],
@@ -1498,9 +1498,7 @@
    "error": "InvalidInputError: Invalid post: Video could not be read from its URL."
   }
  ],
- "blocked": [
-  "upmx3hh0cp_2"
- ],
+ "blocked": [],
  "posts": {
   "CheerfulLachrymoseCormorantHeyGuys-F31ls6l5zzvt0RJI": {
    "id": "CheerfulLachrymoseCormorantHeyGuys-F31ls6l5zzvt0RJI",
@@ -4760,6 +4758,8 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-11-30T17:41:13Z",
- "log": []
+ "stats_updated": "2026-11-30T17:46:38Z",
+ "log": [
+  "[17:46:39Z] hook learner: 80 videos, 1 lessons"
+ ]
 }
