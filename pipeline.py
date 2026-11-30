@@ -1682,7 +1682,7 @@ def render_final(raw: Path, cid: str, cam: str, hook: str | None, tmp: Path, out
     the face (the top clippers' payoff edit, Nov 27).
     Split screen (webcam top, gameplay bottom). hook=None makes the clean copy with no caption box.
     No subtitles on any video (Nov 24): whatever is passed in, none are drawn.
-    layout="full": no webcam in the video -> the whole frame centred on a blurred background."""
+    layout="full": the whole frame centred, black above and below (Full screen)."""
     subs = None               # NO subtitles, ever
     T = int(top_h or TOP_H)   # webcam strip height (editor can make the webcam bigger or smaller)
     info: dict = {"layout": layout}
@@ -1702,8 +1702,10 @@ def render_final(raw: Path, cid: str, cam: str, hook: str | None, tmp: Path, out
         base = (f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,"
                 f"crop=1080:1920:x='(iw-ow)/2*(1+{pan:.3f})':y='(ih-oh)/2',unsharp=3:3:0.4:3:3:0.0,setsar=1")
     elif layout == "full":
-        base = ("[0:v]split=2[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
-                "boxblur=20:2,setsar=1[bg];[b]scale=1080:-2:flags=lanczos,setsar=1[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2")
+        # Nov 30 (Nicholas): "Full screen" like the big Nick Eh 30 pages - the whole stream frame as it is (webcam
+        # where the streamer has it), black above and below (was a blurred copy)
+        base = ("[0:v]scale=1080:1920:force_original_aspect_ratio=decrease:flags=lanczos,"
+                "pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1")
     elif layout == "react":
         # REACTION clips (Nov 24): the streamer watching someone else's stream / video. Nothing is cut off:
         # the WHOLE screen (what they're watching) full-width on top, the hook above it, and the reacting

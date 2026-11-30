@@ -1920,7 +1920,7 @@ function drawLayout(g, src, W, H, S, cw, ch, view, t) {   // your layout from on
   if (S.mode === 'split') {
     if (S.cam) {   // Nov 28: the WHOLE webcam box, as large as fits, on a blurred copy of itself - same as the clip maker
       const [x, y, w, h] = S.cam; let sx = Math.max(0, x * W), sy = Math.max(0, y * H), sw = Math.max(2, Math.min(W - sx, w * W)), sh = Math.max(2, Math.min(H - sy, h * H));
-      const bw0 = sw / W * 1920, bh0 = sh / H * 1080, kf = Math.min(1080 / bw0, top / bh0, 2.8); const fw = bw0 * kf * k, fh = bh0 * kf * k;
+      const u0 = 1920 / Math.max(W, H * 16 / 9), bw0 = sw * u0, bh0 = sh * u0, kf = Math.min(1080 / bw0, top / bh0, 2.8); const fw = bw0 * kf * k, fh = bh0 * kf * k;
       if (fw < cw - 2 || fh < tp - 2) {
         const a = cw / tp; let bx = sx + sw * 0.15, by = sy + sh * 0.15, bw = sw * 0.7, bh = sh * 0.7;
         if (bw / bh > a) { const nw = bh * a; bx += (bw - nw) / 2; bw = nw; } else { const nh = bw / a; by += (bh - nh) / 2; bh = nh; }
@@ -1943,8 +1943,8 @@ function drawLayout(g, src, W, H, S, cw, ch, view, t) {   // your layout from on
     const h = H / (S.zoom || 1), w = h * 9 / 16; const x = Math.min(Math.max(W * (S.irl_x ?? 0.5) - w / 2, 0), W - w);
     dImg(g, src, W, H, x, (H - h) / 2, w, h, 0, 0, cw, ch);
   } else {
-    softBg(g, src, 0, 0, W, H, cw, ch, 0.12, W, H);
-    const fh = H * cw / W; dImg(g, src, W, H, 0, 0, W, H, 0, (ch - fh) / 2, cw, fh);
+    // Full screen (Nov 30): the whole frame as it is, black above and below - same as the clip maker
+    const kk = Math.min(cw / W, ch / H); const fw = W * kk, fh = H * kk; dImg(g, src, W, H, 0, 0, W, H, (cw - fw) / 2, (ch - fh) / 2, fw, fh);
   }
   if (pk) { g.save(); g.globalCompositeOperation = 'saturation'; g.fillStyle = '#808080'; g.fillRect(0, 0, cw, ch); g.restore(); }   // black & white (cheap on every phone)
 }
@@ -1973,7 +1973,7 @@ async function phoneEdit(r, S, ED, onPct) {   // the finished video from your ed
   return mod.phoneRender({ src: ED.src, a: Math.max(0, cut[0] - ED.t0), b: cut[1] - ED.t0, hook: hk, hookY: top,
     ctaY: hk ? ctaCenter(r2, top, hk.height) : 900, pbar: (r.style || {}).pbar === 'on', onPct,
     compose: (g, frame, W, H, t) => drawLayout(g, frame, W, H, S, 1080, 1920, view, t), fps: S._simple ? 30 : 'auto',
-    voice: S._simple ? undefined : await followAudio(S.follow_voice || (r.user_layout || {}).follow_voice || favFollow()) });
+    voice: undefined });   // Nov 30: the clip's own sound, copied untouched (the mixed follow-line sound went silent / came back)
 }
 const LOCALBUSY = {};   // clip id -> the newest edit waiting while your phone is still making the previous one
 async function localMake(r, S, ED) {
@@ -2249,7 +2249,7 @@ function openEditor(r) {
       const d = el('details'); const sm = el('summary', null, 'Post description'); const ta = el('textarea'); ta.rows = 3; ta.value = S.caption; ta.placeholder = 'Leave empty for the automatic description';
       ta.oninput = () => { S.caption = ta.value; }; ta.onchange = commit; d.append(sm, ta); panel.append(d);
     } else if (tool === 'layout') {
-      panel.append(chips([['split', 'Webcam + game'], ['react', 'Reaction'], ['irl', 'Full screen'], ['full', 'Whole frame']], S.mode, (v) => {
+      panel.append(chips([['split', 'Webcam + game'], ['react', 'Reaction'], ['full', 'Full screen'], ['irl', 'Zoomed fill']], S.mode, (v) => {
         if (v === 'react' && S.mode === 'split' && S.cam) { const c0 = (r.cam_used || r.cam || '').split(',').map(Number); if (c0.length === 4) S.cam = c0; }
         S.mode = v; }));
       if (S.mode === 'split') panel.append(chips([[540, 'Small cam'], [672, 'Medium'], [860, 'Large cam']], [540, 672, 860].includes(S.top_h) ? S.top_h : 0, (v) => { S.top_h = v; }),
