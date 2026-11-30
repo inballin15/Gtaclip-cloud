@@ -397,12 +397,12 @@
    }
   ]
  },
- "updated": "2026-11-30T16:35:50Z",
+ "updated": "2026-11-30T16:39:36Z",
  "paused": false,
  "switched_at": "2026-11-29T20:47:33Z",
  "postnow": [],
- "next_slot": "2026-11-30T16:37:00Z",
- "up_next": "CheerfulLachrymoseCormorantHeyGuys-F31ls6l5zzvt0RJI",
+ "next_slot": "2026-11-30T18:07:00Z",
+ "up_next": "vod2944941080_16188",
  "videos": [
   {
    "link": "https://youtube.com/shorts/mZr4W69ygP4",
@@ -1400,12 +1400,12 @@
  "submitted": {},
  "budget": {
   "day": "2026-11-30",
-  "used": 4,
+  "used": 6,
   "cap": 32,
   "slots": 7,
-  "remain30": 637,
-  "reset30": "2026-12-18T22:03:15Z",
-  "remain24": 586,
+  "remain30": 635,
+  "reset30": "2026-12-18T22:03:27Z",
+  "remain24": 584,
   "active": [
    [
     8,
@@ -1502,6 +1502,43 @@
  ],
  "blocked": [],
  "posts": {
+  "CheerfulLachrymoseCormorantHeyGuys-F31ls6l5zzvt0RJI": {
+   "id": "CheerfulLachrymoseCormorantHeyGuys-F31ls6l5zzvt0RJI",
+   "hook": "Kai Cenat ROASTED an NPC after she called him a dirty introvert",
+   "streamer": "Kai Cenat",
+   "login": "kaicenat",
+   "campaign": "Kai",
+   "tag": "#KaiCenat",
+   "caption": "",
+   "why": "11:37 AM slot",
+   "posted_at": "2026-11-30T16:39:36Z",
+   "video": "https://gtaclip-studio.pages.dev/v/CheerfulLachrymoseCormorantHeyGuys-F31ls6l5zzvt0RJI_final.mp4?v=460cc55f18&r=1796049712",
+   "poster": "https://gtaclip-studio.pages.dev/v/CheerfulLachrymoseCormorantHeyGuys-F31ls6l5zzvt0RJI.jpg",
+   "tiktok": "",
+   "youtube": "",
+   "status": {
+    "tiktok": {
+     "state": "uploading",
+     "buffer_id": "6b0da6cb93e23bc197d4c6e2",
+     "error": ""
+    }
+   },
+   "platforms": [
+    "tiktok"
+   ],
+   "hook_kind": "ai",
+   "hook_variant": "lowcaps",
+   "style": {
+    "box": "white",
+    "cam": "medium",
+    "hooklen": "story",
+    "punch": "off",
+    "pbar": "on",
+    "cap": "question"
+   },
+   "viral": 88,
+   "seconds": 30
+  },
   "vod2944941080_25741": {
    "id": "vod2944941080_25741",
    "hook": "bro really lost it after his car exploded",
@@ -3323,14 +3360,28 @@
  },
  "stats": [
   {
+   "service": "youtube",
+   "link": "https://www.youtube.com/shorts/mZr4W69ygP4",
+   "sent": "2026-11-30T15:23:47.000Z",
+   "hook": "",
+   "clip": "",
+   "streamer": "",
+   "views": 1,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "reposts": 0,
+   "saves": 0
+  },
+  {
    "service": "tiktok",
    "link": "https://tiktok.com/@gtaclip96/video/7713958140684832013",
    "sent": "2026-11-30T13:38:05.252Z",
    "hook": "How did his car even explode that fast in GTA 6? 💀",
    "clip": "",
    "streamer": "yourragegaming",
-   "views": 0,
-   "likes": 0,
+   "views": 83,
+   "likes": 3,
    "comments": 0,
    "shares": 0,
    "reposts": 0,
@@ -3343,8 +3394,8 @@
    "hook": "Would you have stayed to film the alligator or run away immediately? 😳",
    "clip": "",
    "streamer": "nickeh30",
-   "views": 0,
-   "likes": 0,
+   "views": 195,
+   "likes": 9,
    "comments": 0,
    "shares": 0,
    "reposts": 0,
@@ -3357,8 +3408,8 @@
    "hook": "nobody was ready for this 😳",
    "clip": "",
    "streamer": "",
-   "views": 0,
-   "likes": 0,
+   "views": 96,
+   "likes": 1,
    "comments": 0,
    "shares": 0,
    "reposts": 0,
@@ -3371,8 +3422,8 @@
    "hook": "Kai Cenat freaked out after his character randomly took a nap in GTA 6 😳",
    "clip": "ElatedFantasticFiddleheadsPoooound-2Ww-d_woCV0C2vcq",
    "streamer": "Kai Cenat",
-   "views": 0,
-   "likes": 0,
+   "views": 146,
+   "likes": 2,
    "comments": 0,
    "shares": 0,
    "reposts": 0,
@@ -3413,8 +3464,8 @@
    "hook": "this gta 6 glitch is actually crazy. Have you ever seen items duplicate like this in GTA 6? 😂 Nick Eh 30 GTA 6 stream highlight 🎥 @nickeh30 #NickEh30 #GTA6 #GTAVI #fyp",
    "clip": "",
    "streamer": "nickeh30",
-   "views": 126,
-   "likes": 8,
+   "views": 131,
+   "likes": 9,
    "comments": 0,
    "shares": 0,
    "reposts": 0,
@@ -3441,7 +3492,7 @@
    "hook": "Nick Eh 30 doing a family friendly demonic ritual  @nickeh30 #NickEh30 #GTA6 #GTAVI #gaming #fyp",
    "clip": "",
    "streamer": "nickeh30",
-   "views": 169,
+   "views": 170,
    "likes": 3,
    "comments": 0,
    "shares": 0,
@@ -3651,7 +3702,7 @@
    "hook": "Kai Cenat stunned that NPCs remembered him 🎥 @kaicenat #KaiCenat #GTA6 #GTAVI #gaming #fyp",
    "clip": "vod2936683310_15560",
    "streamer": "Kai Cenat",
-   "views": 168,
+   "views": 169,
    "likes": 7,
    "comments": 0,
    "shares": 0,
@@ -3693,7 +3744,7 @@
    "hook": "Jynxzi reacts to Nick Eh 30's family friendly GTA 6 @Jynxzi  #Jynxzi #GTA6 #GTAVI #gaming #fyp",
    "clip": "upmwuw3jf8_4",
    "streamer": "Jynxzi",
-   "views": 155,
+   "views": 156,
    "likes": 4,
    "comments": 0,
    "shares": 0,
@@ -3735,7 +3786,7 @@
    "hook": "Caseoh raged after getting stuck in impossible GTA 6 traffic during a mission caseoh_ GTA 6 stream highlight 🎥 @caseoh_ #caseoh #GTA6 #GTAVI #gaming #fyp",
    "clip": "RelatedExpensiveEelBleedPurple-EER18eheN5qmhA_W",
    "streamer": "caseoh_",
-   "views": 125,
+   "views": 126,
    "likes": 7,
    "comments": 0,
    "shares": 0,
@@ -4029,7 +4080,7 @@
    "hook": "IShowSpeed accidentally deletes his GTA 6 save IShowSpeed GTA 6 stream highlight 🎥 @ishowspeed #IShowSpeed #GTA6 #GTAVI #gaming #fyp",
    "clip": "CharmingExquisiteTardigradeTooSpicy--vJfpu3JP6OieEXA",
    "streamer": "IShowSpeed",
-   "views": 48,
+   "views": 49,
    "likes": 1,
    "comments": 1,
    "shares": 0,
@@ -4253,7 +4304,7 @@
    "hook": "Kai takes out his guy in GTA 6 #GTA6 #GTAVI #gaming #fyp #KaiCenat  @Kai Cenat",
    "clip": "",
    "streamer": "Kai",
-   "views": 150,
+   "views": 151,
    "likes": 2,
    "comments": 0,
    "shares": 0,
@@ -4309,7 +4360,7 @@
    "hook": "Lacy stalking in gta 6  🎥 @lacy #Lacy #GTA6 #GTAVI #gaming #fyp",
    "clip": "",
    "streamer": "lacy",
-   "views": 397,
+   "views": 401,
    "likes": 15,
    "comments": 0,
    "shares": 0,
@@ -4709,6 +4760,9 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-11-30T16:35:50Z",
- "log": []
+ "stats_updated": "2026-11-30T16:39:36Z",
+ "log": [
+  "[16:39:38Z] posting CheerfulLachrymoseCormorantHeyGuys-F31ls6l5zzvt0RJI (11:37 AM slot) to tiktok: Kai Cenat ROASTED an NPC after she called him a dirty introvert",
+  "[16:39:50Z]   tiktok: uploading "
+ ]
 }
