@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-30T03:33:05Z",
- "videos": 78,
+ "updated": "2026-11-30T05:33:33Z",
+ "videos": 79,
  "v": 5,
  "findings": [
   {
    "feature": "streamer",
    "value": "xQc",
-   "x": 12.43,
+   "x": 12.26,
    "n": 3
   },
   {
@@ -24,13 +24,13 @@
   {
    "feature": "streamer",
    "value": "Lacy",
-   "x": 0.25,
+   "x": 0.24,
    "n": 11
   },
   {
    "feature": "hook length",
    "value": "long (90+)",
-   "x": 0.29,
+   "x": 0.28,
    "n": 4
   },
   {
@@ -48,7 +48,7 @@
   {
    "feature": "streamer",
    "value": "Clix",
-   "x": 0.4,
+   "x": 0.39,
    "n": 6
   },
   {
@@ -66,8 +66,14 @@
   {
    "feature": "question",
    "value": "yes",
-   "x": 2.17,
+   "x": 2.14,
    "n": 5
+  },
+  {
+   "feature": "style:hooklen",
+   "value": "tiny",
+   "x": 0.48,
+   "n": 12
   },
   {
    "feature": "hook style",
@@ -76,16 +82,16 @@
    "n": 17
   },
   {
-   "feature": "style:hooklen",
-   "value": "tiny",
-   "x": 0.49,
-   "n": 12
-  },
-  {
    "feature": "streamer",
    "value": "Kai",
    "x": 2.02,
    "n": 3
+  },
+  {
+   "feature": "style:cam",
+   "value": "small",
+   "x": 0.51,
+   "n": 11
   },
   {
    "feature": "streamer",
@@ -94,15 +100,9 @@
    "n": 3
   },
   {
-   "feature": "style:cam",
-   "value": "small",
-   "x": 0.52,
-   "n": 11
-  },
-  {
    "feature": "streamer",
    "value": "IShowSpeed",
-   "x": 1.9,
+   "x": 1.89,
    "n": 12
   },
   {
@@ -115,31 +115,31 @@
    "feature": "CAPS words",
    "value": "0-1",
    "x": 1.8,
-   "n": 39
+   "n": 40
   },
   {
    "feature": "CAPS words",
    "value": "2-3",
-   "x": 0.59,
+   "x": 0.58,
    "n": 33
   },
   {
    "feature": "hook style",
    "value": "unknown",
-   "x": 1.64,
-   "n": 43
-  },
-  {
-   "feature": "streamer",
-   "value": "?",
-   "x": 1.61,
-   "n": 19
+   "x": 1.63,
+   "n": 44
   },
   {
    "feature": "posted",
    "value": "night (19+)",
-   "x": 0.64,
+   "x": 0.63,
    "n": 15
+  },
+  {
+   "feature": "streamer",
+   "value": "?",
+   "x": 1.57,
+   "n": 19
   },
   {
    "feature": "style:punch",
@@ -161,8 +161,8 @@
  },
  "style_weights": {
   "box": {
-   "white": 0.777,
-   "black": 0.223
+   "white": 0.776,
+   "black": 0.224
   },
   "cam": {
    "small": 0.319,
@@ -177,8 +177,8 @@
    "on": 0.546
   },
   "pbar": {
-   "off": 0.439,
-   "on": 0.561
+   "off": 0.438,
+   "on": 0.562
   },
   "cap": {
    "question": 0.34,
@@ -193,7 +193,7 @@
   },
   {
    "hook": "xQc was SHOCKED saying GTA 6 is a 7.8 without Verya on PC",
-   "views": 1473
+   "views": 1476
   },
   {
    "hook": "Speed found him",
@@ -244,6 +244,11 @@
   }
  },
  "feed": [
+  {
+   "at": "2026-11-30T05:33:33Z",
+   "kind": "data",
+   "text": "judged 79 videos (was 78)"
+  },
   {
    "at": "2026-11-30T01:31:37Z",
    "kind": "data",
@@ -388,11 +393,6 @@
    "at": "2026-11-25T08:10:26Z",
    "kind": "new",
    "text": "DO: has a number = yes (1.27x views, 38 videos)"
-  },
-  {
-   "at": "2026-11-24T22:05:45Z",
-   "kind": "data",
-   "text": "judged 49 videos (was 48)"
   }
  ]
 }
