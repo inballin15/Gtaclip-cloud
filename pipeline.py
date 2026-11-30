@@ -3276,14 +3276,14 @@ def main() -> None:
                 for k in ("final_hash", "clean_v", "final_v", "react_view", "react_by", "cam_used", "layout_used"):
                     c0.pop(k, None)
                 log(f"{cid0}: Kai is playing (a duo's webcam isn't a reaction) - re-made game-big")
-    if MINE and st.get("plain_mine_v", 0) < 1:   # one time (Nov 30, Nicholas): no AI captions / follow pop-up on
-        st["plain_mine_v"] = 1                    # your clips - the text you typed yourself stays
+    if MINE and st.get("plain_mine_v", 0) < 2:   # one time (Nov 30, Nicholas): no AI captions / follow pop-up on
+        st["plain_mine_v"] = 2                    # your clips (v2: "get rid of them" - every caption comes off; you add your own)
         n = 0
         for cid0, c0 in clips.items():
-            if c0.get("source") == "upload" and c0["status"] == "new" and not c0.get("plain"):
+            if c0.get("source") == "upload" and c0["status"] == "new" and (not c0.get("plain") or c0.get("hook")):
                 c0["plain"] = True
-                if not c0.get("hook_by_user"):
-                    c0.update(hook="", no_hook=True)
+                c0.update(hook="", no_hook=True)
+                c0.pop("hook_by_user", None)
                 c0.pop("final_hash", None)
                 n += 1
         if n:
