@@ -150,7 +150,7 @@ const waitQ = (codec) => new Promise((r) => {   // wake as soon as the chip take
   setTimeout(go, 3);
 });
 
-export async function phoneRender({ src, a = 0, b = Infinity, hook = null, hookY = 0, ctaY = 800, pbar = false, onPct = () => {}, compose = null, fps = 30, voice = undefined }) {
+export async function phoneRender({ src, a = 0, b = Infinity, hook = null, hookY = 0, ctaY = 800, pbar = false, onPct = () => {}, compose = null, fps = 30, voice = undefined, cta = true }) {
   if (!supported()) throw new Error('this phone can\'t make videos in the browser');
   const [, cached] = await Promise.all([warm(), prefetch(src)]);
   const buf = cached.slice(0);   // a copy: the cached footage stays clean for the next save
@@ -229,7 +229,7 @@ export async function phoneRender({ src, a = 0, b = Infinity, hook = null, hookY
       } catch (e) { failed = e; }
       frame.close();
       if (hook) g.drawImage(hook, (W - hook.width) / 2, hookY);
-      drawCta(g, rt, ctaY);
+      if (cta) drawCta(g, rt, ctaY);   // (Nov 30: off for your plain videos)
       if (pbar) { g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(0, 0, W, 10); g.fillStyle = '#ff2e88'; g.fillRect(0, 0, W * Math.min(1, rt / total), 10); }
       const vf = new window.VideoFrame(cv, { timestamp: Math.round(rt * 1e6), duration: Math.round(1e6 / FPS) });
       enc.encode(vf, { keyFrame: n % (FPS * 2) === 0 });

@@ -2427,6 +2427,11 @@ def process_uploads(st: dict, tmp: Path) -> None:
                             "text": transcript(src) if d0 < 180 else "", "hook": (job.get("hook") or "").strip()}]
                 if moments[0]["hook"]:
                     moments[0]["hook_ai"] = True
+            elif not job.get("find"):   # Nov 30 (Nicholas): YOUR videos stay exactly as you gave them - the whole video,
+                # no AI cutting, no caption, no follow pop-up; you cut it down and add text yourself in the editor
+                d0 = duration_of(src)
+                moments = [{"start": 0.0, "end": d0, "score": 1.0, "reasons": ["your whole video"], "text": "", "full": True}]
+                job["plain"] = True
             else:   # your pasted link / upload: made exactly like the Twitch clips (Nov 24) - find the funniest
                     # moments (laughs, yelling, big reactions), cut each to the best ~16-22 s with the peak mid-clip,
                     # AI hook from what's said and shown. Up to 4 clips per video so one video can't flood the queue.
@@ -2521,6 +2526,8 @@ def process_uploads(st: dict, tmp: Path) -> None:
                 if m.get("full"):   # one full video: no text box from us (add your own in the Studio), no AI hook
                     rec.update(full=True, title=job.get("name") or "Your video", hook="", no_hook=True,
                                hook_kind="user", hook_by_user=True)
+                    if job.get("plain"):
+                        rec["plain"] = True
                     m.pop("hook", None)
                 if m.get("part"):   # the hook is just "Part 1", "Part 2", ... (no AI hook - Nicholas's call)
                     rec.update(part=m["part"], parts=m["parts"], title=f"{job.get('name', 'Your video')} · Part {m['part']}",
@@ -2538,7 +2545,9 @@ def process_uploads(st: dict, tmp: Path) -> None:
                     sc = int(m["ai_score"] * 10)
                     rec.update(viral=sc, viral_verdict="post" if sc >= 70 else "maybe" if sc >= 45 else "skip",
                                viral_why=", ".join(m.get("reasons", []))[:90])
-                if job.get("asis"):
+                if job.get("plain"):   # as you gave it: the whole frame (Full screen); the webcam spot is kept for the editor
+                    rec.update(cam=cam if cam and q != "none" else "0,0,1,1", cam_q=q if cam else "none", layout="full")
+                elif job.get("asis"):
                     rec.update(cam="0,0,1,1", cam_q="none", layout="fill", asis=True, title=job.get("name") or "Your clip")
                     if job.get("hook"):
                         rec["hook_by_user"] = True
@@ -2556,7 +2565,9 @@ def process_uploads(st: dict, tmp: Path) -> None:
                             f"({', '.join(m['reasons']) or 'good moment'}) — {rec.get('hook') or ''}")
             except Exception as e:  # noqa: BLE001
                 log(f"cutting clip {cid} failed: {e}")
-        msg = (f"Made {len(made)} clip{'s' if len(made) != 1 else ''} from the funniest moments of **{job.get('name', 'your video')}** "
+        msg = (f"Added **{job.get('name', 'your video')}** to Your clips exactly as you gave it (no caption, nothing cut) - "
+               "open Edit to cut it down and add your text." if job.get("plain") and made else
+               f"Made {len(made)} clip{'s' if len(made) != 1 else ''} from the funniest moments of **{job.get('name', 'your video')}** "
                "— they're in Your clips (they don't auto-post):\n" + "\n".join(made)) if made \
             else "Couldn't make clips from this video — try uploading the file instead."
         _gh("POST", f"/repos/{REPO}/issues/{num}/comments", {"body": msg})
@@ -3265,6 +3276,18 @@ def main() -> None:
                 for k in ("final_hash", "clean_v", "final_v", "react_view", "react_by", "cam_used", "layout_used"):
                     c0.pop(k, None)
                 log(f"{cid0}: Kai is playing (a duo's webcam isn't a reaction) - re-made game-big")
+    if MINE and st.get("plain_mine_v", 0) < 1:   # one time (Nov 30, Nicholas): no AI captions / follow pop-up on
+        st["plain_mine_v"] = 1                    # your clips - the text you typed yourself stays
+        n = 0
+        for cid0, c0 in clips.items():
+            if c0.get("source") == "upload" and c0["status"] == "new" and not c0.get("plain"):
+                c0["plain"] = True
+                if not c0.get("hook_by_user"):
+                    c0.update(hook="", no_hook=True)
+                c0.pop("final_hash", None)
+                n += 1
+        if n:
+            log(f"your clips: {n} re-made plain (no AI caption, no follow pop-up)")
     if st.get("band_recheck_v", 0) < 2:   # one time (Nov 25): black-band check only looks where people can see
         st["band_recheck_v"] = 2         # (v2 Nov 30: Full screen clips are never held back for their black bars)
         n = 0
@@ -4084,7 +4107,7 @@ def main() -> None:
             log(f"peak edit skipped for {cid}: {e}")
         if need_f:
             rinfo = render_final(raw, cid, cam, None if c.get("no_hook") else c["hook"], tmp, **opts,
-                                 cta=True, pbar=sty.get("pbar") == "on",
+                                 cta=not c.get("plain"), pbar=sty.get("pbar") == "on",   # your plain videos: no follow pop-up
                                  follow_voice=(c.get("user_layout") or {}).get("follow_voice"))
             try:   # would it look right on TikTok / Shorts? (checked before it can be posted)
                 vok, vwhy = view_check(VID / f"{cid}_final.mp4", lay, rinfo)

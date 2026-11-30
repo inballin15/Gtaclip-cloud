@@ -1660,7 +1660,7 @@ function ctaCenter(r, top, hh) {   // same spot as engage.py: next to the hook, 
 }
 function phoneCan(r) { return !!(r.clean && window.VideoEncoder && window.VideoDecoder && (r.layout_used || r.layout) !== 'cam'); }
 async function phoneMake(r, onPct) {
-  const mod = await import(PAGES + 'vendor/render.mjs?v=14');
+  const mod = await import(PAGES + 'vendor/render.mjs?v=15');
   const pv = r._preview || {}; const tr = trimOf(r); const ul = r.user_layout || {};
   const text = pv.hook || (tr && tr.hook) || r.hook || '';
   const style = pv.style || (tr && tr.hook_style) || ul.hook_style || (r.style || {}).box || 'white';
@@ -1675,7 +1675,7 @@ async function phoneMake(r, onPct) {
     if (a < -0.05 || b > base[1] - base[0] + 0.05 || tr.speed) throw new Error('longer cut: the server makes this one');
   }
   return mod.phoneRender({ src: U(r.clean), a: Math.max(0, a), b, hook: hk, hookY: top, ctaY: hk ? ctaCenter(r, top, hk.height) : 900,
-    pbar: (r.style || {}).pbar === 'on', onPct });
+    pbar: (r.style || {}).pbar === 'on', onPct, cta: !r.plain });
 }
 async function saveVideo(r, btn, which, sv) {
   // 1) get the right video file   2) open Save/Share - phones only allow that right after a tap, so when getting
@@ -1799,7 +1799,7 @@ function openVoice(r) {
   // the voice pack (made ahead of time on GitHub) makes the swap instant: start loading everything now
   if (base && window.VideoEncoder) {
     Promise.all([fetch(base + 'lines.json').then((x) => (x.ok ? x.json() : null)).catch(() => null),
-      import(PAGES + 'vendor/render.mjs?v=14').catch(() => null)]).then(([p, m]) => {
+      import(PAGES + 'vendor/render.mjs?v=15').catch(() => null)]).then(([p, m]) => {
       RM2 = m; pack = p && (p.voices || []).length ? p : null;
       if (pack && m) { m.warm(); if (!(vid instanceof Blob)) m.prefetch(vid); m.prefetch(base + 'game.m4a'); m.prefetch(base + pick + '.m4a');
         followAudio((r.user_layout || {}).follow_voice || favFollow());
@@ -1877,7 +1877,7 @@ let RMOD = null;
 function warmPhone(r) {   // an editor opened: start downloading the footage + loading the video maker NOW, so Save is instant
   try {
     const ED = edSrc(r); if (!ED || !ED.full || !window.VideoEncoder) return;
-    (RMOD ? Promise.resolve(RMOD) : import(PAGES + 'vendor/render.mjs?v=14')).then((m) => { RMOD = m; m.warm(ED.src); }).catch(() => {});
+    (RMOD ? Promise.resolve(RMOD) : import(PAGES + 'vendor/render.mjs?v=15')).then((m) => { RMOD = m; m.warm(ED.src); }).catch(() => {});
     followAudio((r.user_layout || {}).follow_voice || favFollow());
   } catch (e) { /* */ }
 }
@@ -1959,7 +1959,7 @@ async function followAudio(v) {   // the spoken follow line's audio for your pho
   catch (e) { return null; }
 }
 async function phoneEdit(r, S, ED, onPct) {   // the finished video from your edit, made by your phone
-  const mod = await import(PAGES + 'vendor/render.mjs?v=14');
+  const mod = await import(PAGES + 'vendor/render.mjs?v=15');
   if (!S.cam && S.mode !== 'irl' && S.mode !== 'full') {   // never a layout without its webcam
     const c = String((r.user_layout || {}).cam || r.cam_used || r.cam || '').split(',').map(Number);
     if (c.length === 4 && c.every((v) => isFinite(v))) S = { ...S, cam: c }; else S = { ...S, mode: 'full' };
@@ -1976,7 +1976,7 @@ async function phoneEdit(r, S, ED, onPct) {   // the finished video from your ed
   return mod.phoneRender({ src: ED.src, a: Math.max(0, cut[0] - ED.t0), b: cut[1] - ED.t0, hook: hk, hookY: top,
     ctaY: hk ? ctaCenter(r2, top, hk.height) : 900, pbar: (r.style || {}).pbar === 'on', onPct,
     compose: (g, frame, W, H, t) => drawLayout(g, frame, W, H, S, 1080, 1920, view, t), fps: S._simple ? 30 : 'auto',
-    voice: undefined });   // Nov 30: the clip's own sound, copied untouched (the mixed follow-line sound went silent / came back)
+    voice: undefined, cta: !r.plain });   // Nov 30: the clip's own sound, copied untouched (the mixed follow-line sound went silent / came back)
 }
 const LOCALBUSY = {};   // clip id -> the newest edit waiting while your phone is still making the previous one
 async function localMake(r, S, ED) {
@@ -2099,7 +2099,7 @@ function openEditor(r) {
   } else pbar.hidden = true;
   // ---- LIVE sound, on your phone: the pop + the spoken follow line play right in the preview, with the clip dipping
   // under the voice (same timing as the finished video). Pick a voice and you hear it on the clip instantly.
-  let RM = null; import(PAGES + 'vendor/render.mjs?v=14').then((m) => { RM = m; draw(); }).catch(() => {});
+  let RM = null; import(PAGES + 'vendor/render.mjs?v=15').then((m) => { RM = m; draw(); }).catch(() => {});
   let ac = null, duck = null, pass = 0, sched = []; const fvDec = {};
   function audioOn() {   // has to start inside a tap on iPhone
     if (!mv) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
@@ -2114,7 +2114,7 @@ function openEditor(r) {
     if (duck && ac) { duck.gain.cancelScheduledValues(0); duck.gain.setValueAtTime(1, ac.currentTime); } }
   async function scheduleExtras() {   // from wherever the playhead is now
     if (!ac || !mv || mv.paused) return;
-    if (!RM) { try { RM = await import(PAGES + 'vendor/render.mjs?v=14'); } catch (e) { return; } }
+    if (!RM) { try { RM = await import(PAGES + 'vendor/render.mjs?v=15'); } catch (e) { return; } }
     unschedule(); const my = pass;
     const vb = await voiceDec(S.follow_voice || favFollow()); if (my !== pass || mv.paused) return;
     const c = cutNow(); const rate = mv.playbackRate || 1; const ct = mv.currentTime + ED.t0 - c[0]; const now = ac.currentTime;
@@ -2197,7 +2197,7 @@ function openEditor(r) {
       if (S.hook_style === 'outline') { ctx.lineWidth = fs * 0.2; ctx.strokeStyle = '#000'; ctx.lineJoin = 'round'; ctx.strokeText(l, cw / 2, yy); }
       ctx.fillStyle = S.hook_style === 'white' ? '#000' : '#fff'; ctx.fillText(l, cw / 2, yy); });
     capBox = [bx / cw, by / ch, (bx + bw) / cw, (by + bh) / ch];
-    if (RM && mv && mv.readyState >= 2) {   // the Follow & Subscribe pop-up, exactly when it shows in the video
+    if (RM && mv && mv.readyState >= 2 && !r.plain) {   // the Follow & Subscribe pop-up, exactly when it shows in the video
       const tc = mv.currentTime + ED.t0 - cutNow()[0]; const cy1 = Math.min(1620 - 60, capBox[3] * 1920 + 18 + 60);
       ctx.save(); ctx.scale(cw / 1080, ch / 1920); try { RM.drawCta(ctx, tc, cy1); } catch (e) { /* */ } ctx.restore(); }
     // seam handle (drag to resize the webcam)
@@ -2452,18 +2452,21 @@ function openUpload(which) {
   const link = el('input'); link.type = 'url'; link.placeholder = 'Paste a Twitch, Kick, TikTok or Google Drive link';
   const sec = el('input'); sec.placeholder = 'Optional part, e.g. 1:20:00-2:00:00 (long videos)';
   const subs = 'off';   // no subtitles on any video
-  const go = el('button', 'big go', 'Find viral moments');
+  const go = el('button', 'big go', 'Add to my clips');
+  // Nov 30: your videos come in exactly as you give them (whole video, no caption) - the AI only cuts / captions if you ask
+  const aiw = el('label', 'mut'); const ai = el('input'); ai.type = 'checkbox'; ai.checked = false; ai.style.marginRight = '8px';
+  aiw.append(ai, document.createTextNode('Let the AI pick the funniest moments and write captions'));
   go.onclick = () => {
     if (link.value.trim()) {
       if (/youtu\.?be/i.test(link.value)) { toast('For YouTube use the YouTube (Higgsfield) tab'); return; }
       if (!/^https?:\/\/(www\.|m\.|vm\.|vt\.)?(twitch\.tv|kick\.com|tiktok\.com|drive\.google\.com|docs\.google\.com)\//i.test(link.value.trim())) { toast('Paste a Twitch, Kick, TikTok or Google Drive link'); return; }
-      closeSheet(); clipLink(link.value.trim(), sec.value.trim(), who.value, credit(), subs); return;
+      closeSheet(); clipLink(link.value.trim(), sec.value.trim(), who.value, credit(), subs, ai.checked); return;
     }
     const file = f.files && f.files[0]; if (!file) { toast('Pick a video or paste a link'); return; }
     if (file.size > 1.9e9) { toast('That video is too big (max ~1.9 GB)'); return; }
-    closeSheet(); uploadVideo(file, who.value, credit(), { subs });
+    closeSheet(); uploadVideo(file, who.value, credit(), ai.checked ? { subs, find: true } : { subs });
   };
-  sheet('Make clips', [seg, el('div', 'mut', 'FASTEST for your own videos: put the video in the Google Drive app, tap Share \u2192 \u201cAnyone with the link\u201d \u2192 Copy link, and paste it here. Or paste a Twitch, Kick or TikTok link (use streamers\' own TikToks, not other clippers\') OR upload a video. It finds the funniest moments (like the Twitch clips) and makes up to 4 short clips with hooks. Add a time range for long videos.'), link, sec, el('label', null, '— or upload a video —'), f, el('label', null, 'Whose stream is it?'), who, other, go]);
+  sheet('Make clips', [seg, el('div', 'mut', 'FASTEST for your own videos: put the video in the Google Drive app, tap Share \u2192 \u201cAnyone with the link\u201d \u2192 Copy link, and paste it here. Or paste a Twitch, Kick or TikTok link (use streamers\' own TikToks, not other clippers\') OR upload a video. It goes into Your clips exactly as it is (no caption, nothing cut) for you to edit. Add a time range for long videos.'), link, sec, el('label', null, '— or upload a video —'), f, el('label', null, 'Whose stream is it?'), who, other, aiw, go]);
 }
 function b64(blob) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); }); }
 // send one piece of the video to GitHub, with real progress, a time limit and the reason if it fails
@@ -2533,7 +2536,7 @@ async function uploadVideo(file, login, streamer, extra = {}) {
     await gh('POST', '/git/refs', { ref: `refs/heads/upload-${id}`, sha: c.sha });
     const iss = await gh('POST', '/issues', { title: `${extra.kind === 'long' ? 'longform' : 'upload'}: ${id}`, body: JSON.stringify({ id, ref: `upload-${id}`, parts, name: u.name, login, streamer, size: file.size, ...extra }) });
     Object.assign(u, { state: 'processing', pct: 100, issue: iss.number, msg: '' });
-    toast(extra.kind === 'long' ? 'Uploaded \u2014 the AI is watching it (long videos take a while)' : extra.asis ? 'Uploaded — adding it to the queue' : 'Uploaded — finding the funniest moments');
+    toast(extra.kind === 'long' ? 'Uploaded \u2014 the AI is watching it (long videos take a while)' : extra.asis ? 'Uploaded — adding it to the queue' : extra.find ? 'Uploaded — finding the funniest moments' : 'Uploaded — adding it to Your clips');
   } catch (e) {
     u.state = 'failed';
     u.msg = e.status === 401 ? 'Your GitHub key expired or is wrong — make a new one in Settings, then upload again.'
@@ -2544,10 +2547,10 @@ async function uploadVideo(file, login, streamer, extra = {}) {
   try { lock && lock.release(); } catch (e) { /* */ }
   saveUploads(); lastSig = ''; render();
 }
-async function clipLink(url, section, login, streamer, subs = 'off') {
+async function clipLink(url, section, login, streamer, subs = 'off', find = false) {
   const id = Date.now().toString(36); const u = { id, name: url.replace(/^https?:\/\/(www\.)?/, '').slice(0, 40), at: Date.now(), state: 'processing', pct: 100 };
   uploads.unshift(u); saveUploads(); switchTab('mine');
-  try { const iss = await gh('POST', '/issues', { title: `upload: ${id}`, body: JSON.stringify({ id, url, section, name: '', login, streamer, subs }) }); u.issue = iss.number; toast('Got it — finding the best moments'); }
+  try { const iss = await gh('POST', '/issues', { title: `upload: ${id}`, body: JSON.stringify({ id, url, section, name: '', login, streamer, subs, ...(find ? { find: true } : {}) }) }); u.issue = iss.number; toast(find ? 'Got it — finding the best moments' : 'Got it — adding it to Your clips'); }
   catch (e) { u.state = 'failed'; u.msg = `Couldn't send the link (GitHub ${e.status || e.message})`; }
   saveUploads(); lastSig = ''; render();
 }
