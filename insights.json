@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-30T13:42:39Z",
- "videos": 79,
+ "updated": "2026-11-30T15:43:48Z",
+ "videos": 80,
  "v": 5,
  "findings": [
   {
    "feature": "streamer",
    "value": "xQc",
-   "x": 12.25,
+   "x": 12.14,
    "n": 3
   },
   {
@@ -58,15 +58,9 @@
    "n": 6
   },
   {
-   "feature": "style:box",
-   "value": "black",
-   "x": 0.43,
-   "n": 8
-  },
-  {
    "feature": "question",
    "value": "yes",
-   "x": 2.14,
+   "x": 2.13,
    "n": 5
   },
   {
@@ -76,75 +70,81 @@
    "n": 12
   },
   {
-   "feature": "hook style",
-   "value": "formula",
-   "x": 0.49,
-   "n": 17
-  },
-  {
    "feature": "streamer",
    "value": "Kai",
-   "x": 2.02,
+   "x": 1.99,
    "n": 3
   },
   {
-   "feature": "style:cam",
-   "value": "small",
+   "feature": "style:box",
+   "value": "black",
    "x": 0.51,
-   "n": 11
+   "n": 9
   },
   {
    "feature": "streamer",
    "value": "caseoh_",
-   "x": 1.96,
+   "x": 1.93,
    "n": 3
   },
   {
-   "feature": "streamer",
-   "value": "IShowSpeed",
-   "x": 1.89,
-   "n": 12
+   "feature": "hook style",
+   "value": "formula",
+   "x": 0.52,
+   "n": 18
   },
   {
    "feature": "style:cam",
    "value": "medium",
-   "x": 0.54,
+   "x": 0.53,
    "n": 26
+  },
+  {
+   "feature": "streamer",
+   "value": "IShowSpeed",
+   "x": 1.87,
+   "n": 12
   },
   {
    "feature": "CAPS words",
    "value": "0-1",
-   "x": 1.8,
+   "x": 1.78,
    "n": 40
+  },
+  {
+   "feature": "style:cam",
+   "value": "small",
+   "x": 0.57,
+   "n": 12
+  },
+  {
+   "feature": "style:pbar",
+   "value": "on",
+   "x": 1.71,
+   "n": 3
   },
   {
    "feature": "CAPS words",
    "value": "2-3",
-   "x": 0.58,
-   "n": 33
+   "x": 0.59,
+   "n": 34
   },
   {
    "feature": "hook style",
    "value": "unknown",
-   "x": 1.63,
+   "x": 1.62,
    "n": 44
   },
   {
    "feature": "posted",
    "value": "night (19+)",
-   "x": 0.63,
+   "x": 0.62,
    "n": 15
-  },
-  {
-   "feature": "streamer",
-   "value": "?",
-   "x": 1.57,
-   "n": 19
   },
   {
    "feature": "style:punch",
    "value": "off",
-   "x": 0.65,
+   "x": 0.64,
    "n": 9
   }
  ],
@@ -161,29 +161,29 @@
  },
  "style_weights": {
   "box": {
-   "white": 0.776,
-   "black": 0.224
+   "white": 0.763,
+   "black": 0.237
   },
   "cam": {
-   "small": 0.319,
-   "medium": 0.681
+   "small": 0.333,
+   "medium": 0.667
   },
   "hooklen": {
-   "tiny": 0.189,
-   "story": 0.811
+   "tiny": 0.184,
+   "story": 0.816
   },
   "punch": {
-   "off": 0.454,
-   "on": 0.546
+   "off": 0.444,
+   "on": 0.556
   },
   "pbar": {
-   "off": 0.438,
-   "on": 0.562
+   "off": 0.422,
+   "on": 0.578
   },
   "cap": {
-   "question": 0.34,
-   "short": 0.33,
-   "story": 0.33
+   "question": 0.33,
+   "short": 0.349,
+   "story": 0.32
   }
  },
  "top": [
@@ -193,7 +193,7 @@
   },
   {
    "hook": "xQc was SHOCKED saying GTA 6 is a 7.8 without Verya on PC",
-   "views": 1476
+   "views": 1479
   },
   {
    "hook": "Speed found him",
@@ -209,7 +209,7 @@
   }
  ],
  "style_counts": {
-  "formula": 17,
+  "formula": 18,
   "news": 2,
   "quote": 5,
   "question": 3,
@@ -219,31 +219,41 @@
  "style_tested": {
   "box": {
    "white": 27,
-   "black": 8
+   "black": 9
   },
   "cam": {
-   "small": 11,
+   "small": 12,
    "medium": 26
   },
   "hooklen": {
    "tiny": 12,
-   "story": 17
+   "story": 18
   },
   "punch": {
    "off": 9,
-   "on": 12
+   "on": 13
   },
   "pbar": {
    "off": 6,
-   "on": 2
+   "on": 3
   },
   "cap": {
    "question": 0,
-   "short": 0,
+   "short": 1,
    "story": 0
   }
  },
  "feed": [
+  {
+   "at": "2026-11-30T15:43:48Z",
+   "kind": "data",
+   "text": "judged 80 videos (was 79)"
+  },
+  {
+   "at": "2026-11-30T15:43:48Z",
+   "kind": "shift",
+   "text": "cap: question -> short"
+  },
   {
    "at": "2026-11-30T05:33:33Z",
    "kind": "data",
@@ -383,16 +393,6 @@
    "at": "2026-11-25T08:10:26Z",
    "kind": "shift",
    "text": "punch: on -> off"
-  },
-  {
-   "at": "2026-11-25T08:10:26Z",
-   "kind": "new",
-   "text": "DO: hook length = medium (60-90) (1.25x views, 12 videos)"
-  },
-  {
-   "at": "2026-11-25T08:10:26Z",
-   "kind": "new",
-   "text": "DO: has a number = yes (1.27x views, 38 videos)"
   }
  ]
 }
