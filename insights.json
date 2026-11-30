@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T01:31:37Z",
+ "updated": "2026-11-30T03:33:05Z",
  "videos": 78,
  "v": 5,
  "findings": [
@@ -66,7 +66,7 @@
   {
    "feature": "question",
    "value": "yes",
-   "x": 2.16,
+   "x": 2.17,
    "n": 5
   },
   {
@@ -102,7 +102,7 @@
   {
    "feature": "streamer",
    "value": "IShowSpeed",
-   "x": 1.91,
+   "x": 1.9,
    "n": 12
   },
   {
