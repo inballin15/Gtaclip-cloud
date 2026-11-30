@@ -397,7 +397,7 @@
    }
   ]
  },
- "updated": "2026-11-30T17:22:11Z",
+ "updated": "2026-11-30T17:26:00Z",
  "paused": false,
  "switched_at": "2026-11-29T20:47:33Z",
  "postnow": [],
@@ -1499,9 +1499,7 @@
    "error": "InvalidInputError: Invalid post: Video could not be read from its URL."
   }
  ],
- "blocked": [
-  "upmx3gkymz_1"
- ],
+ "blocked": [],
  "posts": {
   "CheerfulLachrymoseCormorantHeyGuys-F31ls6l5zzvt0RJI": {
    "id": "CheerfulLachrymoseCormorantHeyGuys-F31ls6l5zzvt0RJI",
@@ -4761,6 +4759,6 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-11-30T17:22:11Z",
+ "stats_updated": "2026-11-30T17:26:00Z",
  "log": []
 }
