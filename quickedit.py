@@ -185,10 +185,19 @@ def main() -> None:
             print("instant link:", rec["url"])
         except Exception as e:  # noqa: BLE001
             print("instant link failed (the site copy still comes):", e)
-        try:
-            put_on_site(out_name, Path("/tmp/edits") / out_name)
-        except Exception as e:  # noqa: BLE001
-            print("site copy failed (instant link still works):", e)
+        big = (Path("/tmp/edits") / out_name).stat().st_size > 90_000_000
+        if big and rec.get("url"):   # Dec 1: GitHub refuses files over 100 MB in a branch (the whole save failed):
+            rec.pop("video", None)   # long videos go out by the instant link only
+            edits[cid] = rec
+            Path("/tmp/edits/edits.json").write_text(json.dumps(edits, indent=1, ensure_ascii=False))
+            Path("/tmp/qe_entry.json").write_text(json.dumps({"id": cid, "rec": rec}))
+            (Path("/tmp/edits") / out_name).unlink(missing_ok=True)
+            Path("/tmp/qe_video.mp4").unlink(missing_ok=True)
+        else:
+            try:
+                put_on_site(out_name, Path("/tmp/edits") / out_name)
+            except Exception as e:  # noqa: BLE001
+                print("site copy failed (instant link still works):", e)
 
 
 def upload_asset(f: Path) -> str:

@@ -480,7 +480,9 @@ async function ghTap(title, body = '') {
 }
 // ---------------------------------------------------------------- quick edits + real progress bars
 let EDITS = ls.get('gc-edits', {});
-let JOBS = ls.get('gc-jobs', {});   // clip id -> { kind: 'text' | 'remake', at, pct, label, done, failed }
+let JOBS = ls.get('gc-jobs', {});
+// Dec 1: a phone-made edit that was still going when the site closed (or froze at 99%) can't finish any more - watch GitHub's copy instead
+for (const j of Object.values(JOBS)) if (j && j.kind === 'phone' && !j.done && !j.failed) Object.assign(j, { kind: 'remake', pct: 5, label: 'Being made on GitHub (a few minutes)' });   // clip id -> { kind: 'text' | 'remake', at, pct, label, done, failed }
 const saveJobs = () => ls.set('gc-jobs', JOBS);
 // INSTANT trims: right after you save a new start / end, the clip plays your new cut here while the real video is
 // re-made in the background (posting waits for the real one). Gone once the re-made video is on the site.
@@ -2111,16 +2113,30 @@ function playsOk(blob) {   // true only if this phone can actually load and play
     v.src = u; try { v.load(); } catch (e) { end(false); }
   });
 }
+const PHONE_MAX_S = 75;   // Dec 1: longer edits are made on GitHub - a 3-min 60 fps video is ~500 MB in the phone's
+                         // memory and iPhones froze at 99% putting it together
+function phoneStall(p, last) {   // a phone render that stops moving for 25 s (site on screen) is given up -> GitHub makes it
+  let t; const guard = new Promise((_, rej) => { t = setInterval(() => { if (!document.hidden && Date.now() - last.t > 25000) rej(new Error('the phone stopped (stuck)')); }, 2000); });
+  const vis = () => { last.t = Date.now(); }; document.addEventListener('visibilitychange', vis);
+  return Promise.race([p, guard]).finally(() => { clearInterval(t); document.removeEventListener('visibilitychange', vis); });
+}
 async function localMake1(r, S, ED) {
-  const id = r.id; JOBS[id] = { kind: 'phone', at: Date.now(), pct: 1, label: 'Making it on your phone…' }; saveJobs(); lastSig = ''; render(); pollJobs();
+  const id = r.id;
+  const cut0 = (S.span || baseCutOf(r)).map(Number);
+  if (cut0[1] - cut0[0] > PHONE_MAX_S) {   // too long for the phone: straight to the GitHub copy (the layout tap is already sent)
+    JOBS[id] = { kind: 'remake', at: Date.now(), pct: 5, label: 'Being made on GitHub (long video, about 6 min)' }; saveJobs(); lastSig = ''; render(); pollJobs();
+    return false;
+  }
+  JOBS[id] = { kind: 'phone', at: Date.now(), pct: 1, label: 'Making it on your phone…' }; saveJobs(); lastSig = ''; render(); pollJobs();
   const t0 = Date.now();
   try {
-    const prog = (p) => { if (JOBS[id]) { JOBS[id].pct = Math.max(1, p * 100); JOBS[id].label = 'Making it on your phone…'; paintJobs(); } };
+    const last = { t: Date.now() };
+    const prog = (p) => { last.t = Date.now(); if (JOBS[id]) { JOBS[id].pct = Math.max(1, p * 100); JOBS[id].label = p >= 0.99 ? 'Finishing on your phone…' : 'Making it on your phone…'; paintJobs(); } };
     let blob = null;
-    try { blob = await phoneEdit(r, S, ED, prog); } catch (e) { console.warn('phone edit (full way):', e); blob = null; }   // an error = the simple way next, not GitHub
+    try { blob = await phoneStall(phoneEdit(r, S, ED, prog), last); } catch (e) { console.warn('phone edit (full way):', e); blob = null; if (/stuck/.test(String(e && e.message))) throw e; }   // an error = the simple way next, not GitHub
     if (!(await playsOk(blob))) {   // didn't play on this phone: once more the simplest way (30 fps, the clip's own sound)
       console.warn('phone video did not play - trying the simple way');
-      blob = await phoneEdit(r, { ...S, _simple: true }, ED, prog);
+      last.t = Date.now(); blob = await phoneStall(phoneEdit(r, { ...S, _simple: true }, ED, prog), last);
       if (!(await playsOk(blob))) throw new Error('the phone-made video would not play');
     }
     const old = LOCALV[id]; if (old && old.url) URL.revokeObjectURL(old.url);
