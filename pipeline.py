@@ -219,6 +219,8 @@ def apply_layout(c: dict, body: str) -> str:
         keep = {}
         if ul.get("mode") in ("split", "full", "irl", "react"):
             keep["mode"] = ul["mode"]
+        if ul.get("cam_fill") is True and keep.get("mode") == "split":
+            keep["cam_fill"] = True   # Dec 1 "Big cam": the webcam fills the top strip edge to edge (your choice, never default)
         if isinstance(ul.get("v"), int):
             keep["v"] = ul["v"]   # v2+: the Studio knows the Reaction layout, so "split" really means split
         if isinstance(ul.get("cam"), str) and re.match(r"^[\d.]+,[\d.]+,[\d.]+,[\d.]+$", ul["cam"]):
@@ -1278,6 +1280,53 @@ def _cam_fit(raw: Path, w: float, h: float, T: int, max_up: float) -> tuple[int,
     return int(bw * k) // 2 * 2, int(bh * k) // 2 * 2
 
 
+def _cam_cover(raw: Path, w: float, h: float, T: int, max_up: float) -> tuple[int, int] | None:
+    """"Big cam" option (Dec 1, Nicholas - like the big Nick Eh 30 pages): the webcam FILLS the whole 1080 x T strip
+    edge to edge, no blurred side bars - scaled up evenly (never stretched) until it covers, the overflow cut off.
+    Size of the scaled webcam before that cut, or None when filling would need more than max_up x its real pixels
+    (it would go soft) - then the whole webcam sits on its blurred copy as usual."""
+    cap = cv2.VideoCapture(str(raw))
+    W, H = cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 1920, cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 1080
+    cap.release()
+    bw, bh = max(2.0, w * W), max(2.0, h * H)
+    k = max(1080 / bw, T / bh)
+    if k > max_up + 1e-6:
+        return None
+    return max(1080, -(-int(bw * k) // 2) * 2), max(T, -(-int(bh * k) // 2) * 2)
+
+
+def cam_face_at(raw: Path, cam: str) -> tuple[float, float] | None:
+    """Where the streamer's face sits inside the webcam box (0-1 across, 0-1 down), from a few frames - so the
+    "Big cam" crop keeps the face in the middle instead of cutting it off (Kai sits at the left edge of his box)."""
+    try:
+        x, y, w, h = [float(v) for v in cam.split(",")]
+        d = duration_of(raw)
+        pts = []
+        for f in _frames(raw, [d * (i + 0.5) / 8 for i in range(8)]):
+            H, W = f.shape[:2]
+            x0, y0 = int(x * W), int(y * H)
+            box = f[y0:y0 + max(2, int(h * H)), x0:x0 + max(2, int(w * W))]
+            if box.size == 0:
+                continue
+            fs = _yunet_faces(cv2.resize(box, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC), 0.7)
+            if fs:
+                fx, fy, fw, fh, _ = max(fs, key=lambda r: r[2] * r[3])
+                pts.append(((fx + fw / 2) / (2 * box.shape[1]), (fy + fh / 2) / (2 * box.shape[0])))
+        if len(pts) < 3:
+            return None
+        return float(np.median([p[0] for p in pts])), float(np.median([p[1] for p in pts]))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _cover_crop(sw: int, sh: int, T: int, face: tuple[float, float] | None) -> str:
+    """crop of the scaled (sw x sh) webcam down to 1080 x T, centred on the face (or the middle, faces a bit high)."""
+    fx, fy = face if face else (0.5, 0.4)
+    cx = int(min(max(sw * fx - 540, 0), sw - 1080))
+    cy = int(min(max(sh * fy - T * 0.45, 0), sh - T))   # face a little above the strip's middle
+    return f"crop=1080:{T}:{cx}:{cy}"
+
+
 def _cam_fg_top(raw: Path, w: float, h: float) -> int:
     """Top edge of the full-width webcam in the cam-only layout (it sits centred on the 1080x1920 frame)."""
     cap = cv2.VideoCapture(str(raw))
@@ -1717,7 +1766,8 @@ def render_final(raw: Path, cid: str, cam: str, hook: str | None, tmp: Path, out
                  hook_style: str = "white", hook_scale: float = 1.0, top_h: int | None = None,
                  subs: list | None = None, punch_at: float | None = None, view: str | None = None,
                  cta: bool = False, pbar: bool = False, follow_voice: str | None = None,
-                 peak_at: float | None = None, cta_opts: dict | None = None, cine: dict | None = None) -> None:
+                 peak_at: float | None = None, cta_opts: dict | None = None, cine: dict | None = None,
+                 cam_fill: bool = False, cam_face: tuple | None = None) -> None:
     """peak_at: the big moment (s) - from there to the end the video goes black & white and the webcam zooms in on
     the face (the top clippers' payoff edit, Nov 27).
     Split screen (webcam top, gameplay bottom). hook=None makes the clean copy with no caption box.
@@ -1770,7 +1820,14 @@ def render_final(raw: Path, cid: str, cam: str, hook: str | None, tmp: Path, out
     else:
         # webcam: the WHOLE webcam box (nothing cropped off), only as big as its pixels allow so it stays sharp
         # (max ~3.6x with the AI-upscaled webcam, 2.8x without), centred on a blurred copy of itself
-        fw, fh = _cam_fit(raw, w, h, T, 3.6 if cam_video else 2.8)
+        cov = _cam_cover(raw, w, h, T, 3.6 if cam_video else 2.8) if cam_fill else None
+        if cov:   # "Big cam" (your choice in the editor): the webcam fills the strip edge to edge, face centred
+            fw, fh = 1080, T
+            fit = f"scale={cov[0]}:{cov[1]}:flags=lanczos,{_cover_crop(cov[0], cov[1], T, cam_face)}"
+            info["cam_fill"] = True
+        else:
+            fw, fh = _cam_fit(raw, w, h, T, 3.6 if cam_video else 2.8)
+            fit = f"scale={fw}:{fh}:flags=lanczos"
         info["cam_px"] = [int(fw), int(fh)]
         punch = ""
         if peak_at is not None:   # the payoff: snap in ~32% on the face and hold to the end
@@ -1785,7 +1842,7 @@ def render_final(raw: Path, cid: str, cam: str, hook: str | None, tmp: Path, out
             f"[0:v]split=2[a][b];"
             f"[a]crop=w=iw*{w}:h=ih*{h}:x=iw*{x}:y=ih*{y},hqdn3d=1.2:1.2:3:3,setsar=1,split=2[ca][cb];"
             f"[ca]scale=1080:{T}:force_original_aspect_ratio=increase,crop=1080:{T},boxblur=24:2,eq=brightness=-0.14,setsar=1[cbg];"
-            f"[cb]scale={fw}:{fh}:flags=lanczos,unsharp=5:5:0.7:5:5:0.0,setsar=1{punch}[cfg];"
+            f"[cb]{fit},unsharp=5:5:0.7:5:5:0.0,setsar=1{punch}[cfg];"
             f"[cbg][cfg]overlay=(W-w)/2:(H-h)/2[top];"
             + (f"[b]split=2[b1][b2];[b2]crop=iw:ih*0.15:0:ih*{-cut},boxblur=luma_radius=40:luma_power=3:chroma_radius=18:chroma_power=3[bl];"
                f"[b1][bl]overlay=0:main_h*{-cut}[bb];" if cut < 0 else "") +
@@ -1808,7 +1865,7 @@ def render_final(raw: Path, cid: str, cam: str, hook: str | None, tmp: Path, out
         a_end = base.index("[top];") + len("[top];")
         base = (f"[0:v]copy[b];[{ci}:v]setsar=1,split=2[ca][cb];"
                 f"[ca]scale=1080:{T}:force_original_aspect_ratio=increase,crop=1080:{T},boxblur=24:2,eq=brightness=-0.14,setsar=1[cbg];"
-                f"[cb]scale={fw}:{fh}:flags=lanczos,setsar=1{punch}[cfg];[cbg][cfg]overlay=(W-w)/2:(H-h)/2[top];" + base[a_end:])
+                f"[cb]{fit},setsar=1{punch}[cfg];[cbg][cfg]overlay=(W-w)/2:(H-h)/2[top];" + base[a_end:])
         extra = ["-i", str(cam_video)]
     if hook:
         png = render_hook(hook, str(tmp / f"{cid}_hook.png"), hook_style, hook_scale)
@@ -4167,6 +4224,10 @@ def main() -> None:
                     hook_scale=ul.get("hook_scale", 1.35 if c.get("hook_variant") == "vibe" else 1.0),   # the clipper line: bigger
                     top_h=int(ul["top_h"]) if ul.get("top_h") else learn.CAM_PX.get(sty.get("cam", ""), None),
                     view=(c.get("react_view") or None) if lay == "react" else None)
+        if lay == "split" and ul.get("cam_fill"):   # "Big cam": webcam fills the top strip, centred on the face
+            if c.get("cam_face_for") != cam:
+                c["cam_face"], c["cam_face_for"] = cam_face_at(raw, cam), cam
+            opts.update(cam_fill=True, cam_face=tuple(c["cam_face"]) if c.get("cam_face") else None)
         # learner tests from the Nov 23 tool review: word-by-word subtitles, punch-in zoom on the big reaction
         try:
             if sty.get("punch") == "on" and lay in ("split", "react"):

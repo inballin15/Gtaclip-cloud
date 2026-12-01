@@ -2025,7 +2025,12 @@ function drawLayout(g, src, W, H, S, cw, ch, view, t) {   // your layout from on
   if (S.mode === 'split') {
     if (S.cam) {   // Nov 28: the WHOLE webcam box, as large as fits, on a blurred copy of itself - same as the clip maker
       const [x, y, w, h] = S.cam; let sx = Math.max(0, x * W), sy = Math.max(0, y * H), sw = Math.max(2, Math.min(W - sx, w * W)), sh = Math.max(2, Math.min(H - sy, h * H));
-      const u0 = 1920 / Math.max(W, H * 16 / 9), bw0 = sw * u0, bh0 = sh * u0, kf = Math.min(1080 / bw0, top / bh0, 2.8); const fw = bw0 * kf * k, fh = bh0 * kf * k;
+      const u0 = 1920 / Math.max(W, H * 16 / 9), bw0 = sw * u0, bh0 = sh * u0, kf = Math.min(1080 / bw0, top / bh0, 2.8); let fw = bw0 * kf * k, fh = bh0 * kf * k;
+      if (S.cam_fill && Math.max(1080 / bw0, top / bh0) <= 3.6 + 1e-6) {   // Dec 1 "Big cam": the webcam fills the strip edge to edge, centred on the face (same as the clip maker)
+        const a = cw / tp, [fx, fy] = S.cam_face || [0.5, 0.4];
+        if (sw / sh > a) { const nw = sh * a; sx += Math.min(Math.max(sw * fx - nw / 2, 0), sw - nw); sw = nw; }
+        else { const nh = sw / a; sy += Math.min(Math.max(sh * fy - nh * 0.45, 0), sh - nh); sh = nh; }
+        fw = cw; fh = tp; }
       if (fw < cw - 2 || fh < tp - 2) {
         const a = cw / tp; let bx = sx + sw * 0.15, by = sy + sh * 0.15, bw = sw * 0.7, bh = sh * 0.7;
         if (bw / bh > a) { const nw = bh * a; bx += (bw - nw) / 2; bw = nw; } else { const nh = bw / a; by += (bh - nh) / 2; bh = nh; }
@@ -2135,7 +2140,7 @@ function curLayout(r) {   // the clip's layout as it is now, as editor settings 
     irl_x: mode === 'irl' ? parseFloat(lay.split(':')[1] || '0.5') : 0.5, top_h: +(ul.top_h || CAM_PX[(r.style || {}).cam] || TOP),
     peak: ul.peak === 'bw' ? 'bw' : 'off',
     hook: r.hook || '', hook_style: ul.hook_style || (r.hook_variant === 'vibe' ? 'outline' : (r.style || {}).box || 'white'), hook_scale: ul.hook_scale || (r.hook_variant === 'vibe' ? 1.35 : 1), hook_y: ul.hook_y ?? null,
-    span: r.span ? r.span.map(Number) : null, speed: 1, follow_voice: ul.follow_voice || null };
+    span: r.span ? r.span.map(Number) : null, speed: 1, follow_voice: ul.follow_voice || null, cam_fill: !!ul.cam_fill, cam_face: r.cam_face || null };
 }
 function phoneText(r) {
   const ED = edSrc(r); const S = ED && ED.full && window.VideoEncoder ? curLayout(r) : null; if (!S) return;
@@ -2150,7 +2155,7 @@ function openEditor(r) {
     irl_x: ul.irl_x ?? (used.startsWith('irl') ? parseFloat(used.split(':')[1]) : 0.5), hook_y: ul.hook_y ?? null, cam: null,
     hook: r.hook || '', caption: r.caption || '', hook_style: ul.hook_style || 'white', hook_scale: ul.hook_scale || 1,
     top_h: ul.top_h || TOP, speed: ul.speed || 1, trim: ul.trim || null, span: ul.span || null, follow_voice: ul.follow_voice || null,
-    cta: ul.cta ? { ...ul.cta } : null };
+    cta: ul.cta ? { ...ul.cta } : null, cam_fill: !!ul.cam_fill, cam_face: r.cam_face || null };
   const draftKey = 'gc-draft-' + r.id; const draft = ls.get(draftKey, null);
   let S = draft && draft.S ? { ...base, ...draft.S } : { ...base };
   const hist = [JSON.stringify(S)]; let hi = 0;
@@ -2369,7 +2374,9 @@ function openEditor(r) {
       panel.append(chips([['split', 'Webcam + game'], ['react', 'Reaction'], ['full', 'Full screen'], ['irl', 'Zoomed fill']], S.mode, (v) => {
         if (v === 'react' && S.mode === 'split' && S.cam) { const c0 = (r.cam_used || r.cam || '').split(',').map(Number); if (c0.length === 4) S.cam = c0; }
         S.mode = v; }));
-      if (S.mode === 'split') panel.append(chips([[540, 'Small cam'], [672, 'Medium'], [860, 'Large cam']], [540, 672, 860].includes(S.top_h) ? S.top_h : 0, (v) => { S.top_h = v; }),
+      if (S.mode === 'split') panel.append(chips([['whole', 'Whole webcam'], ['fill', 'Big cam (fills the top)']], S.cam_fill ? 'fill' : 'whole', (v) => {
+          S.cam_fill = v === 'fill'; if (S.cam_fill && S.top_h === TOP) S.top_h = 768; else if (!S.cam_fill && S.top_h === 768) S.top_h = TOP; }),
+        chips([[540, 'Small cam'], [672, 'Medium'], [768, 'Big'], [860, 'Large cam']], [540, 672, 768, 860].includes(S.top_h) ? S.top_h : 0, (v) => { S.top_h = v; }),
         (() => { const z = el('input'); z.type = 'range'; z.min = 1; z.max = 2.5; z.step = 0.01; z.value = S.zoom; z.className = 'panr';
           z.oninput = () => { S.zoom = +z.value; if (S.zoom <= 1.001) S.pan_y = 0; draw(); }; z.onchange = commit;
           const w = el('div'); w.append(el('label', null, 'Game zoom'), z); return w; })(),
@@ -2469,7 +2476,7 @@ function openEditor(r) {
     sv.disabled = true; sv.textContent = 'Saving…';
     const out = { mode: S.mode, hook_style: S.hook_style }; if (S.peak === 'bw') out.peak = 'bw';
     out.v = 2;   // knows the Reaction layout (older saves said "split" for reaction clips)
-    if (S.mode === 'split') { out.cam = S.cam.map((n) => (+n).toFixed(4)).join(','); out.pan = +S.pan.toFixed(3); if (Math.abs(S.pan_y || 0) > 0.001) out.pan_y = +S.pan_y.toFixed(3); if (S.top_h !== TOP) out.top_h = S.top_h; }
+    if (S.mode === 'split') { out.cam = S.cam.map((n) => (+n).toFixed(4)).join(','); out.pan = +S.pan.toFixed(3); if (Math.abs(S.pan_y || 0) > 0.001) out.pan_y = +S.pan_y.toFixed(3); if (S.top_h !== TOP) out.top_h = S.top_h; if (S.cam_fill) out.cam_fill = true; }
     if (S.mode === 'react' && S.cam) out.cam = S.cam.map((n) => (+n).toFixed(4)).join(',');
     if (S.mode === 'irl') out.irl_x = +S.irl_x.toFixed(3);
     if (S.mode !== 'full' && S.zoom > 1.001) out.zoom = +S.zoom.toFixed(3);
