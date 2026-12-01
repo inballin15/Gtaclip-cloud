@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T03:59:42Z",
+ "updated": "2026-12-01T06:00:49Z",
  "videos": 82,
  "v": 5,
  "findings": [
   {
    "feature": "streamer",
    "value": "xQc",
-   "x": 11.9,
+   "x": 11.89,
    "n": 3
   },
   {
@@ -54,7 +54,7 @@
   {
    "feature": "streamer",
    "value": "Nick Eh 30",
-   "x": 2.56,
+   "x": 2.57,
    "n": 3
   },
   {
@@ -90,7 +90,7 @@
   {
    "feature": "style:pbar",
    "value": "on",
-   "x": 1.91,
+   "x": 1.92,
    "n": 5
   },
   {
@@ -156,7 +156,7 @@
   "news": 0.069,
   "quote": 0.069,
   "question": 0.069,
-  "vibe": 0.643,
+  "vibe": 0.642,
   "lowcaps": 0.08
  },
  "style_weights": {
@@ -177,12 +177,12 @@
    "on": 0.562
   },
   "pbar": {
-   "off": 0.395,
-   "on": 0.605
+   "off": 0.394,
+   "on": 0.606
   },
   "cap": {
-   "plain": 0.466,
-   "short": 0.534
+   "plain": 0.465,
+   "short": 0.535
   },
   "look": {
    "classic": 0.5,
