@@ -2524,8 +2524,9 @@ def process_uploads(st: dict, tmp: Path) -> None:
                 if not job.get("name") or job["name"] == "Link":
                     job["name"] = (info.get("title") or "TikTok")[:60]
                 link = ""   # cut from the downloaded file, not the (short-lived) TikTok stream
-                if duration_of(src) <= 30:   # already a tiny clip - nothing to cut: use it whole, in our style
-                    job["asis"] = True
+                if duration_of(src) <= 30 and job.get("find"):   # tiny clip + AI asked for: use it whole, in our style
+                    job["asis"] = True   # (Dec 1: without the AI box ticked it goes in plain like every other video -
+                                         #  the short-TikTok shortcut gave it an AI caption, which then crashed)
             elif link:
                 src, offset, title = fetch_link_audio(link, job.get("section"), tmp)
                 job.setdefault("name", title)
@@ -3407,6 +3408,14 @@ def main() -> None:
                 n += 1
         if n:
             log(f"look test: {n} waiting clips re-made as cinematic edits")
+    if MINE and st.get("plain_mine_v", 0) < 3:   # v3 (Dec 1): short pasted TikToks that went the AI way by mistake
+        st["plain_mine_v"] = 3
+        for cid0, c0 in clips.items():
+            if (c0.get("source") == "upload" and c0["status"] == "new" and c0.get("asis") and not c0.get("hook")
+                    and not c0.get("final_hash")):
+                c0.update(plain=True, full=True, hook="", no_hook=True, hook_kind="user", hook_by_user=True)
+                c0.pop("asis", None)
+                log(f"{cid0}: your short TikTok goes in plain (no caption), as you gave it")
     if MINE and st.get("plain_mine_v", 0) < 2:   # one time (Nov 30, Nicholas): no AI captions / follow pop-up on
         st["plain_mine_v"] = 2                    # your clips (v2: "get rid of them" - every caption comes off; you add your own)
         n = 0
