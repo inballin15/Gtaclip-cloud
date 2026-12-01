@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T14:11:58Z",
+ "updated": "2026-12-01T16:12:09Z",
  "videos": 90,
  "v": 5,
  "findings": [
   {
    "feature": "streamer",
    "value": "xQc",
-   "x": 11.79,
+   "x": 11.78,
    "n": 3
   },
   {
@@ -54,7 +54,7 @@
   {
    "feature": "streamer",
    "value": "Nick Eh 30",
-   "x": 2.56,
+   "x": 2.58,
    "n": 3
   },
   {
@@ -66,7 +66,7 @@
   {
    "feature": "emotion word",
    "value": "LOSES IT",
-   "x": 2.32,
+   "x": 2.34,
    "n": 3
   },
   {
@@ -102,7 +102,7 @@
   {
    "feature": "posted",
    "value": "morning (7-11)",
-   "x": 1.84,
+   "x": 1.85,
    "n": 16
   },
   {
@@ -179,8 +179,8 @@
    "on": 0.605
   },
   "pbar": {
-   "off": 0.461,
-   "on": 0.539
+   "off": 0.46,
+   "on": 0.54
   },
   "cap": {
    "plain": 0.458,
@@ -198,7 +198,7 @@
   },
   {
    "hook": "Nick eh 30 records guy getting eaten by a bear in GTA 6",
-   "views": 1800
+   "views": 1898
   },
   {
    "hook": "xQc was SHOCKED saying GTA 6 is a 7.8 without Verya on PC",
