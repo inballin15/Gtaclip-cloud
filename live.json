@@ -403,7 +403,7 @@
    }
   ]
  },
- "updated": "2026-12-01T08:04:42Z",
+ "updated": "2026-12-01T08:07:26Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -4829,8 +4829,6 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-12-01T08:04:42Z",
- "log": [
-  "[08:04:44Z] hook learner: 83 videos, 1 lessons"
- ]
+ "stats_updated": "2026-12-01T08:07:26Z",
+ "log": []
 }
