@@ -1,6 +1,6 @@
 {
  "insights": {
-  "updated": "2026-12-01T20:19:59Z",
+  "updated": "2026-12-01T22:20:50Z",
   "videos": 92,
   "v": 5,
   "findings": [
@@ -61,7 +61,7 @@
    {
     "feature": "emotion word",
     "value": "LOSES IT",
-    "x": 2.32,
+    "x": 2.34,
     "n": 3
    },
    {
@@ -71,16 +71,16 @@
     "n": 14
    },
    {
+    "feature": "question",
+    "value": "yes",
+    "x": 2.08,
+    "n": 6
+   },
+   {
     "feature": "streamer",
     "value": "Kai",
     "x": 2.07,
     "n": 3
-   },
-   {
-    "feature": "question",
-    "value": "yes",
-    "x": 2.07,
-    "n": 6
    },
    {
     "feature": "streamer",
@@ -151,7 +151,7 @@
   ],
   "guidance": [
    "AVOID: emotion word = STUNNED (0.33x views, 6 videos)",
-   "DO: question = yes (2.07x views, 6 videos)"
+   "DO: question = yes (2.08x views, 6 videos)"
   ],
   "weights": {
    "formula": 0.08,
@@ -202,7 +202,7 @@
    },
    {
     "hook": "xQc was SHOCKED saying GTA 6 is a 7.8 without Verya on PC",
-    "views": 1483
+    "views": 1484
    },
    {
     "hook": "Speed found him",
@@ -404,7 +404,7 @@
    }
   ]
  },
- "updated": "2026-12-01T22:16:27Z",
+ "updated": "2026-12-01T22:20:50Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -4831,6 +4831,8 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-12-01T22:16:27Z",
- "log": []
+ "stats_updated": "2026-12-01T22:20:50Z",
+ "log": [
+  "[22:20:51Z] hook learner: 92 videos, 2 lessons"
+ ]
 }
