@@ -2540,7 +2540,7 @@ function openEditor(r) {
 const STREAMERS = [['', 'Me / someone else'], ['clix', 'Clix'], ['lacy', 'Lacy'], ['kaicenat', 'Kai Cenat'], ['yourragegaming', 'YourRAGE'], ['jynxzi', 'Jynxzi'], ['xqc', 'xQc'], ['ishowspeed', 'IShowSpeed'], ['jasontheween', 'JasonTheWeen'], ['stableronaldo', 'Stable Ronaldo'], ['marlon', 'Marlon'], ['adapt', 'Adapt']];
 function uploadItem(u) {
   const d = el('div', 'upitem'); const top = el('div', 'row'); top.append(el('b', null, u.name));
-  const lbl = { shrinking: `Shrinking on your phone ${u.pct}%`, uploading: `Uploading ${u.pct}%`, processing: 'Finding the funniest moments…', making: 'Making your clips…', done: 'Clips ready ✓', failed: 'Problem' }[u.state];
+  const lbl = { shrinking: `Shrinking on your phone ${u.pct}%`, uploading: `Uploading ${u.pct}%`, processing: u.find === false ? 'Adding it to Your clips…' : 'Finding the funniest moments…', making: 'Making your clips…', done: 'Clips ready ✓', failed: 'Problem' }[u.state];
   top.append(badge({ cls: u.state === 'done' ? 's-live' : u.state === 'failed' ? 's-err' : 's-busy', txt: lbl, spin: u.state === 'uploading' || u.state === 'shrinking' || u.state === 'processing' || u.state === 'making' })); d.append(top);
   if (u.state === 'uploading' || u.state === 'shrinking') { const b = el('div', 'bar'); const f = el('div'); f.style.width = u.pct + '%'; b.append(f); d.append(b, el('div', 'mut', u.msg || (u.state === 'shrinking' ? 'Making a smaller copy first (same quality for TikTok/YouTube) so it uploads much faster. Keep this page open.' : '') || `Keep this page open and the phone unlocked until it reaches 100%${u.size ? ` (${Math.round(u.size / 1e6)} MB)` : ''}.`)); }
   if (u.state === 'processing' || u.state === 'making') d.append(el('div', 'mut', u.state === 'making' ? 'Found the moments — turning them into videos now (usually 10–20 min). You can close the site.' : 'Usually 5–20 minutes in total. You can close the site.'));
@@ -2678,7 +2678,7 @@ async function uploadVideo(file, login, streamer, extra = {}) {
   saveUploads(); lastSig = ''; render();
 }
 async function clipLink(url, section, login, streamer, subs = 'off', find = false) {
-  const id = Date.now().toString(36); const u = { id, name: url.replace(/^https?:\/\/(www\.)?/, '').slice(0, 40), at: Date.now(), state: 'processing', pct: 100 };
+  const id = Date.now().toString(36); const u = { id, name: url.replace(/^https?:\/\/(www\.)?/, '').slice(0, 40), at: Date.now(), state: 'processing', pct: 100, find: !!find };
   uploads.unshift(u); saveUploads(); switchTab('mine');
   try { const iss = await gh('POST', '/issues', { title: `upload: ${id}`, body: JSON.stringify({ id, url, section, name: '', login, streamer, subs, ...(find ? { find: true } : {}) }) }); u.issue = iss.number; toast(find ? 'Got it — finding the best moments' : 'Got it — adding it to Your clips'); }
   catch (e) { u.state = 'failed'; u.msg = `Couldn't send the link (GitHub ${e.status || e.message})`; }
@@ -2690,10 +2690,12 @@ async function checkUploads() {
     try {
       const iss = await gh('GET', `/issues/${u.issue}`); const cm = await gh('GET', `/issues/${u.issue}/comments?per_page=10`);
       const last = cm.length ? cm[cm.length - 1].body : '';
-      if (iss.state === 'closed') { u.state = u.kind === 'long' ? (/^Your long video is ready/.test(last) ? 'done' : 'failed') : /^Made \d+ clips?/.test(last) ? 'making' : 'failed'; u.msg = last; changed = true; if (u.kind === 'long') longsAt = 0; }
+      if (iss.state === 'closed') { u.state = u.kind === 'long' ? (/^Your long video is ready/.test(last) ? 'done' : 'failed') : /^(Made \d+ clips?|Added \*\*)/.test(last) ? 'making' : 'failed'; u.msg = last; changed = true; if (u.kind === 'long') longsAt = 0; }
       else if (last && last !== u.msg) { u.msg = last; changed = true; }
     } catch (e) { /* later */ }
   }
+  // Dec 1: "Added ... exactly as you gave it" is a success, not a Problem (cards already marked wrong get fixed here too)
+  for (const u of uploads.filter((x) => x.state === 'failed' && /^Added \*\*/.test(x.msg || ''))) { u.state = 'making'; changed = true; }
   // cut into clips -> now being made into videos: only "done" once they're really in Your clips
   for (const u of uploads.filter((x) => x.state === 'making')) {
     const n = (Q.ready || []).filter((r) => r.id.startsWith('up' + u.id + '_') && r.final).length;

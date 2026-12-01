@@ -2444,7 +2444,8 @@ def process_uploads(st: dict, tmp: Path) -> None:
             _gh("PATCH", f"/repos/{REPO}/issues/{num}", {"state": "closed"})
             continue
         _gh("POST", f"/repos/{REPO}/issues/{num}/comments", {"body": "Got your clip — adding it to the queue (a few minutes)." if job.get("asis")
-                                                              else "Got your video — finding the funniest moments, same as the Twitch clips (usually 5–15 min)."})
+                                                              else "Got your video — finding the funniest moments, same as the Twitch clips (usually 5–15 min)." if job.get("find")
+                                                              else "Got your video — adding it to Your clips exactly as it is (a few minutes)."})
         src = tmp / f"upload_{job.get('id', num)}.mp4"
         link = job.get("url") or ""
         offset = 0.0
