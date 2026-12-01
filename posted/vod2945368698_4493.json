@@ -10,16 +10,16 @@
  "posted_at": "2026-12-01T01:52:55Z",
  "video": "https://gtaclip-studio.pages.dev/v/vod2945368698_4493_final.mp4?v=ed73d873ba&r=1796072248",
  "poster": "https://gtaclip-studio.pages.dev/v/vod2945368698_4493.jpg",
- "tiktok": "https://www.tiktok.com/@gtaclip96/video/7714147679655300366",
- "youtube": "https://youtube.com/shorts/_-Fmc11e8r8",
+ "tiktok": "https://tiktok.com/@gtaclip96/video/7714147679655300366",
+ "youtube": "https://www.youtube.com/shorts/_-Fmc11e8r8",
  "status": {
   "tiktok": {
-   "state": "uploading",
+   "state": "live",
    "buffer_id": "6b0e287d96b3c445a8ae9df0",
    "error": ""
   },
   "youtube": {
-   "state": "uploading",
+   "state": "live",
    "buffer_id": "6b0e288880dc8b4d7f39466f",
    "error": ""
   }
