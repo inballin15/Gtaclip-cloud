@@ -80,10 +80,12 @@ def main() -> None:
     dst = Path("/tmp/edits") / name
     dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(out, dst)
+    big = dst.stat().st_size > 90_000_000   # Dec 1: GitHub refuses files over 100 MB in a branch (a 3-min edit was 150 MB
+                                            # and the whole save failed) - those go out by the instant link only
     ep = Path("/tmp/edits/edits.json")
     edits = json.loads(ep.read_text()) if ep.exists() else {}
     old = (edits.get(cid) or {}).get("video")
-    rec = {"at": stamp, "video": name, "layout": True, "hook": c2.get("hook") or "",
+    rec = {"at": stamp, "video": "" if big else name, "layout": True, "hook": c2.get("hook") or "",
            "final_s": c2.get("final_s"), "span": c2.get("span")}
     if c2.get("caption"):
         rec["caption"] = c2["caption"]
@@ -95,9 +97,16 @@ def main() -> None:
         print("instant link:", rec["url"])
     except Exception as e:  # noqa: BLE001
         print("instant link failed (the site copy still comes):", e)
+        if big:
+            raise
+    if big:
+        rec.pop("video", None)
+        dst.unlink(missing_ok=True)
     ep.write_text(json.dumps(edits, indent=1, ensure_ascii=False))
     Path("/tmp/qe_done").write_text(cid)
     Path("/tmp/qe_entry.json").write_text(json.dumps({"id": cid, "rec": rec}))
+    if big:
+        return
     shutil.copy(dst, "/tmp/qe_video.mp4")
     try:
         qe.put_on_site(name, dst)
