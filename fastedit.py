@@ -62,6 +62,7 @@ def main() -> None:
         setattr(P, name, lambda *a, **k: None)
     P.process_uploads = lambda *a, **k: None
     P.publish_site = lambda *a, **k: None   # NEVER publish the site from here: it would hold only this one clip (Nov 26 bug)
+    P.make_wide = lambda *a, **k: False   # Dec 1: the trim preview (~1+ min on long videos) is made by the clip maker's run
     t0 = time.time()
     P.main()
     out = W / "site" / "v" / f"{cid}_final.mp4"

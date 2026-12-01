@@ -4139,6 +4139,9 @@ def main() -> None:
             lay = "react"
         elif ul.get("mode") == "split" and ul.get("v", 0) >= 2 and lay == "react":
             lay = "split"                        # you switched a reaction clip to webcam + game
+        elif (ul.get("mode") == "split" and ul.get("v", 0) >= 2 and lay != "split"
+              and (ul.get("cam") or (cam and cam != "0,0,1,1"))):
+            lay = "split"   # Dec 1: you picked Webcam + game on a Full screen / plain clip (your uploads) - it was ignored
         if ul.get("mode") == "full":
             lay = "full"
         elif ul.get("mode") == "irl":
