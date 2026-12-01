@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T23:54:12Z",
+ "updated": "2026-12-01T01:54:49Z",
  "videos": 82,
  "v": 5,
  "findings": [
@@ -18,7 +18,7 @@
   {
    "feature": "hook style",
    "value": "quote",
-   "x": 0.15,
+   "x": 0.14,
    "n": 5
   },
   {
@@ -48,7 +48,7 @@
   {
    "feature": "streamer",
    "value": "Clix",
-   "x": 0.39,
+   "x": 0.38,
    "n": 6
   },
   {
@@ -88,16 +88,16 @@
    "n": 3
   },
   {
+   "feature": "style:pbar",
+   "value": "on",
+   "x": 1.88,
+   "n": 5
+  },
+  {
    "feature": "streamer",
    "value": "caseoh_",
    "x": 1.87,
    "n": 3
-  },
-  {
-   "feature": "style:pbar",
-   "value": "on",
-   "x": 1.86,
-   "n": 5
   },
   {
    "feature": "streamer",
@@ -138,7 +138,7 @@
   {
    "feature": "hook style",
    "value": "unknown",
-   "x": 1.6,
+   "x": 1.59,
    "n": 44
   },
   {
@@ -157,32 +157,32 @@
   "quote": 0.069,
   "question": 0.069,
   "vibe": 0.643,
-  "lowcaps": 0.081
+  "lowcaps": 0.08
  },
  "style_weights": {
   "box": {
-   "white": 0.771,
-   "black": 0.229
+   "white": 0.77,
+   "black": 0.23
   },
   "cam": {
-   "small": 0.32,
-   "medium": 0.68
+   "small": 0.321,
+   "medium": 0.679
   },
   "hooklen": {
-   "tiny": 0.176,
-   "story": 0.824
+   "tiny": 0.175,
+   "story": 0.825
   },
   "punch": {
    "off": 0.439,
    "on": 0.561
   },
   "pbar": {
-   "off": 0.397,
-   "on": 0.603
+   "off": 0.396,
+   "on": 0.604
   },
   "cap": {
-   "plain": 0.469,
-   "short": 0.531
+   "plain": 0.468,
+   "short": 0.532
   },
   "look": {
    "classic": 0.5,
@@ -208,7 +208,7 @@
   },
   {
    "hook": "What do you think about Nick not being family freindly?",
-   "views": 951
+   "views": 952
   }
  ],
  "style_counts": {
