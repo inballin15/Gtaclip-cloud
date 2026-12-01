@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T01:54:49Z",
+ "updated": "2026-12-01T03:59:42Z",
  "videos": 82,
  "v": 5,
  "findings": [
   {
    "feature": "streamer",
    "value": "xQc",
-   "x": 11.91,
+   "x": 11.9,
    "n": 3
   },
   {
@@ -54,7 +54,7 @@
   {
    "feature": "streamer",
    "value": "Nick Eh 30",
-   "x": 2.54,
+   "x": 2.56,
    "n": 3
   },
   {
@@ -78,19 +78,19 @@
   {
    "feature": "style:box",
    "value": "black",
-   "x": 0.5,
+   "x": 0.51,
    "n": 9
   },
   {
    "feature": "streamer",
    "value": "Kai",
-   "x": 1.93,
+   "x": 1.92,
    "n": 3
   },
   {
    "feature": "style:pbar",
    "value": "on",
-   "x": 1.88,
+   "x": 1.91,
    "n": 5
   },
   {
@@ -106,16 +106,16 @@
    "n": 12
   },
   {
-   "feature": "hook style",
-   "value": "formula",
-   "x": 0.56,
-   "n": 19
-  },
-  {
    "feature": "CAPS words",
    "value": "0-1",
    "x": 1.76,
    "n": 42
+  },
+  {
+   "feature": "hook style",
+   "value": "formula",
+   "x": 0.57,
+   "n": 19
   },
   {
    "feature": "style:cam",
@@ -173,16 +173,16 @@
    "story": 0.825
   },
   "punch": {
-   "off": 0.439,
-   "on": 0.561
+   "off": 0.438,
+   "on": 0.562
   },
   "pbar": {
-   "off": 0.396,
-   "on": 0.604
+   "off": 0.395,
+   "on": 0.605
   },
   "cap": {
-   "plain": 0.468,
-   "short": 0.532
+   "plain": 0.466,
+   "short": 0.534
   },
   "look": {
    "classic": 0.5,
@@ -192,11 +192,11 @@
  "top": [
   {
    "hook": "IShowSpeed lost it after staying awake for 3 days playing GTA 6",
-   "views": 2564
+   "views": 2567
   },
   {
    "hook": "xQc was SHOCKED saying GTA 6 is a 7.8 without Verya on PC",
-   "views": 1481
+   "views": 1483
   },
   {
    "hook": "Speed found him",
