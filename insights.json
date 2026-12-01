@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-01T12:10:35Z",
- "videos": 86,
+ "updated": "2026-12-01T14:11:58Z",
+ "videos": 90,
  "v": 5,
  "findings": [
   {
    "feature": "streamer",
    "value": "xQc",
-   "x": 10.96,
+   "x": 11.79,
    "n": 3
   },
   {
    "feature": "clip length",
    "value": "16-22 s",
-   "x": 0.12,
-   "n": 5
+   "x": 0.11,
+   "n": 6
   },
   {
    "feature": "hook style",
    "value": "quote",
-   "x": 0.14,
+   "x": 0.15,
    "n": 5
   },
   {
@@ -30,160 +30,161 @@
   {
    "feature": "streamer",
    "value": "Lacy",
-   "x": 0.26,
+   "x": 0.28,
    "n": 12
-  },
-  {
-   "feature": "hook style",
-   "value": "question",
-   "x": 0.29,
-   "n": 3
   },
   {
    "feature": "emotion word",
    "value": "STUNNED",
-   "x": 0.3,
+   "x": 0.33,
    "n": 6
+  },
+  {
+   "feature": "hook style",
+   "value": "question",
+   "x": 0.33,
+   "n": 3
   },
   {
    "feature": "streamer",
    "value": "Clix",
-   "x": 0.34,
-   "n": 6
-  },
-  {
-   "feature": "CAPS words",
-   "value": "4-6",
-   "x": 0.37,
+   "x": 0.35,
    "n": 6
   },
   {
    "feature": "streamer",
    "value": "Nick Eh 30",
-   "x": 2.37,
+   "x": 2.56,
+   "n": 3
+  },
+  {
+   "feature": "CAPS words",
+   "value": "4-6",
+   "x": 0.41,
+   "n": 6
+  },
+  {
+   "feature": "emotion word",
+   "value": "LOSES IT",
+   "x": 2.32,
    "n": 3
   },
   {
    "feature": "style:hooklen",
    "value": "tiny",
-   "x": 0.43,
+   "x": 0.47,
    "n": 12
-  },
-  {
-   "feature": "emotion word",
-   "value": "LOSES IT",
-   "x": 2.07,
-   "n": 3
-  },
-  {
-   "feature": "style:box",
-   "value": "black",
-   "x": 0.5,
-   "n": 9
   },
   {
    "feature": "streamer",
    "value": "Kai",
-   "x": 1.87,
+   "x": 2.09,
+   "n": 3
+  },
+  {
+   "feature": "streamer",
+   "value": "caseoh_",
+   "x": 2.03,
    "n": 3
   },
   {
    "feature": "question",
    "value": "yes",
-   "x": 1.86,
+   "x": 2.01,
    "n": 6
   },
   {
-   "feature": "hook style",
-   "value": "formula",
-   "x": 0.54,
-   "n": 19
+   "feature": "streamer",
+   "value": "IShowSpeed",
+   "x": 1.89,
+   "n": 12
   },
   {
-   "feature": "style:pbar",
-   "value": "on",
+   "feature": "posted",
+   "value": "morning (7-11)",
    "x": 1.84,
-   "n": 6
+   "n": 16
   },
   {
    "feature": "CAPS words",
    "value": "2-3",
    "x": 0.55,
-   "n": 35
+   "n": 36
   },
   {
-   "feature": "streamer",
-   "value": "caseoh_",
-   "x": 1.81,
-   "n": 3
-  },
-  {
-   "feature": "CAPS words",
-   "value": "0-1",
-   "x": 1.8,
-   "n": 45
+   "feature": "style:box",
+   "value": "black",
+   "x": 0.56,
+   "n": 9
   },
   {
    "feature": "style:cam",
    "value": "medium",
    "x": 0.56,
-   "n": 29
+   "n": 30
   },
   {
-   "feature": "posted",
-   "value": "morning (7-11)",
-   "x": 1.74,
-   "n": 16
+   "feature": "CAPS words",
+   "value": "0-1",
+   "x": 1.76,
+   "n": 48
   },
   {
-   "feature": "streamer",
-   "value": "IShowSpeed",
-   "x": 1.72,
+   "feature": "hook style",
+   "value": "formula",
+   "x": 0.59,
+   "n": 19
+  },
+  {
+   "feature": "style:punch",
+   "value": "off",
+   "x": 0.59,
    "n": 12
   },
   {
-   "feature": "streamer",
-   "value": "?",
-   "x": 1.69,
-   "n": 21
+   "feature": "hook style",
+   "value": "vibe",
+   "x": 1.67,
+   "n": 3
   }
  ],
  "guidance": [
-  "AVOID: emotion word = STUNNED (0.3x views, 6 videos)",
-  "DO: question = yes (1.86x views, 6 videos)"
+  "AVOID: emotion word = STUNNED (0.33x views, 6 videos)",
+  "DO: question = yes (2.01x views, 6 videos)",
+  "AVOID: has a number = no (0.79x views, 26 videos)"
  ],
  "weights": {
   "formula": 0.069,
   "news": 0.069,
   "quote": 0.069,
   "question": 0.069,
-  "vibe": 0.649,
-  "lowcaps": 0.077
+  "vibe": 0.657,
+  "lowcaps": 0.069
  },
  "style_weights": {
   "box": {
-   "white": 0.77,
-   "black": 0.23
+   "white": 0.758,
+   "black": 0.242
   },
   "cam": {
-   "small": 0.33,
-   "medium": 0.67
+   "small": 0.344,
+   "medium": 0.656
   },
   "hooklen": {
-   "tiny": 0.168,
-   "story": 0.832
+   "tiny": 0.18,
+   "story": 0.82
   },
   "punch": {
-   "off": 0.438,
-   "on": 0.562
+   "off": 0.395,
+   "on": 0.605
   },
   "pbar": {
-   "off": 0.4,
-   "on": 0.6
+   "off": 0.461,
+   "on": 0.539
   },
   "cap": {
-   "plain": 0.464,
-   "short": 0.536
+   "plain": 0.458,
+   "short": 0.542
   },
   "look": {
    "classic": 0.5,
@@ -197,7 +198,7 @@
   },
   {
    "hook": "Nick eh 30 records guy getting eaten by a bear in GTA 6",
-   "views": 1671
+   "views": 1800
   },
   {
    "hook": "xQc was SHOCKED saying GTA 6 is a 7.8 without Verya on PC",
@@ -218,28 +219,28 @@
   "quote": 5,
   "question": 3,
   "vibe": 3,
-  "lowcaps": 8
+  "lowcaps": 9
  },
  "style_tested": {
   "box": {
-   "white": 31,
+   "white": 32,
    "black": 9
   },
   "cam": {
    "small": 13,
-   "medium": 29
+   "medium": 30
   },
   "hooklen": {
    "tiny": 12,
-   "story": 22
+   "story": 23
   },
   "punch": {
-   "off": 11,
+   "off": 12,
    "on": 15
   },
   "pbar": {
    "off": 7,
-   "on": 6
+   "on": 7
   },
   "cap": {
    "plain": 0,
@@ -251,6 +252,16 @@
   }
  },
  "feed": [
+  {
+   "at": "2026-12-01T14:11:58Z",
+   "kind": "data",
+   "text": "judged 90 videos (was 86)"
+  },
+  {
+   "at": "2026-12-01T14:11:58Z",
+   "kind": "new",
+   "text": "AVOID: has a number = no (0.79x views, 26 videos)"
+  },
   {
    "at": "2026-12-01T12:10:35Z",
    "kind": "data",
@@ -390,16 +401,6 @@
    "at": "2026-11-25T20:29:28Z",
    "kind": "dropped",
    "text": "DO: hook length = medium (60-90) (1.42x views, 15 videos)"
-  },
-  {
-   "at": "2026-11-25T18:28:12Z",
-   "kind": "data",
-   "text": "judged 58 videos (was 57)"
-  },
-  {
-   "at": "2026-11-25T16:26:31Z",
-   "kind": "data",
-   "text": "judged 57 videos (was 55)"
   }
  ]
 }
