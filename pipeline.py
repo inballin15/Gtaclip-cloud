@@ -4288,7 +4288,13 @@ def main() -> None:
             except Exception:  # noqa: BLE001
                 pass
         if need_c:
-            render_final(raw, cid, cam, None, tmp, out="_clean", **opts, cine=cine)
+            if (need_f and cine is None and (c.get("no_hook") or not c.get("hook")) and rinfo
+                    and not (rinfo.get("cta") or rinfo.get("pbar") or rinfo.get("pop") or rinfo.get("hook_box"))):
+                # Dec 1: nothing was added on top (your plain clips) - the no-caption copy IS the same video: copy it
+                # instead of making it a second time (halves the wait for your pasted / uploaded videos)
+                shutil.copyfile(VID / f"{cid}_final.mp4", VID / f"{cid}_clean.mp4")
+            else:
+                render_final(raw, cid, cam, None, tmp, out="_clean", **opts, cine=cine)
         return job
 
     from concurrent.futures import ThreadPoolExecutor, as_completed

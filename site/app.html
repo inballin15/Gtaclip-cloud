@@ -117,7 +117,7 @@ h2{font-size:15px;margin:0 0 10px;letter-spacing:-.1px}
 .why{font-size:12px;color:var(--mut)}
 .upitem{background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;display:flex;flex-direction:column;gap:4px}
 .upitem.upmini{padding:8px 12px}.uprow{display:flex;align-items:center;gap:8px;min-width:0}.upname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
-.uprow .status{flex:none;white-space:nowrap}.upx{flex:none;background:none;border:0;color:var(--mut);font-size:22px;line-height:1;padding:0 4px 2px;cursor:pointer}.upmsg{font-size:13px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.uprow .status{flex:none;white-space:nowrap}.upres{flex:none;background:var(--pink,#ff4f9a);color:#fff;border:0;border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px;cursor:pointer}.upx{flex:none;background:none;border:0;color:var(--mut);font-size:22px;line-height:1;padding:0 4px 2px;cursor:pointer}.upmsg{font-size:13px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .bar{height:8px;border-radius:6px;background:var(--p3);overflow:hidden}.bar>div{height:100%;background:linear-gradient(90deg,var(--pink),var(--cyan));transition:width .4s var(--ease)}
 .empty{text-align:center;color:var(--mut);padding:34px 12px}
 .scr{background:var(--card,rgba(255,255,255,.04));border:1px solid var(--line,rgba(255,255,255,.08));border-radius:16px;padding:14px;margin-bottom:10px}
@@ -450,7 +450,7 @@ let L = ls.get('gc-cache-l', null);
 let openIssues = [];
 let pend = ls.get('gc-pending', {});
 let submitted = ls.get('gc-submitted', {});
-let uploads = ls.get('gc-uploads', []).map((u) => u.state === 'uploading' || u.state === 'shrinking' ? { ...u, state: 'failed', msg: 'The upload stopped (the page was closed or the phone locked). Tap Make clips and pick the video again — keep the site open until it says Uploaded.' } : u);
+let uploads = ls.get('gc-uploads', []).map((u) => u.state === 'uploading' || u.state === 'shrinking' ? { ...u, state: 'failed', msg: 'The upload stopped because the site was closed. Tap Make clips and pick the same video again — small videos carry on where they stopped.' } : u);
 let feed = ls.get('gc-feed', 'stream');   // Clips tab: 'stream' (With caption / No caption) or 'mine' (Your clips)
 let variant = ls.get('gc-variant', 'final');
 let tab = 'today';
@@ -2556,7 +2556,7 @@ function upTitle(u) {   // Dec 1: a short readable name - the video's own title 
   return /tiktok\.com/i.test(n) ? 'TikTok link' : /twitch\.tv/i.test(n) ? 'Twitch link' : /kick\.com/i.test(n) ? 'Kick link' : /google\.com/i.test(n) ? 'Google Drive video' : n;
 }
 function upLine(u) {   // one short line under the name (the full message stays on the GitHub request)
-  if (u.state === 'uploading' || u.state === 'shrinking') return u.state === 'shrinking' ? 'Making a smaller copy first · keep this page open' : `Keep this page open${u.size ? ` · ${Math.round(u.size / 1e6)} MB` : ''}`;
+  if (u.state === 'uploading' || u.state === 'shrinking') return u.state === 'shrinking' ? 'Making a smaller copy first · keep this page open' : (u.msg || `Keep this page open${u.size ? ` · ${Math.round(u.size / 1e6)} MB` : ''}`);
   if (u.state === 'processing') return u.find === false ? 'A few minutes · you can close the site' : 'Usually 5–20 min · you can close the site';
   if (u.state === 'making') return /^Added \*\*/.test(u.msg || '') ? 'Going into Your clips as is' : 'Turning them into videos · 10–20 min';
   if (u.state === 'failed') return (u.msg || 'Something went wrong').split('\n')[0].replace(/\*\*/g, '');
@@ -2569,6 +2569,7 @@ function uploadItem(u) {
   const n = done ? +((/^(\d+)/.exec(u.msg || '') || [])[1] || 0) : 0;
   const lbl = { shrinking: `Shrinking ${u.pct}%`, uploading: `Uploading ${u.pct}%`, processing: u.find === false ? 'Adding…' : 'Finding moments…', making: 'Making…', done: n > 1 ? `${n} ready ✓` : 'Ready ✓', failed: 'Problem' }[u.state];
   top.append(badge({ cls: done ? 's-live' : bad ? 's-err' : 's-busy', txt: lbl, spin: !done && !bad }));
+  if (bad && UPRETRY[u.id]) { const rb = el('button', 'upres', 'Resume'); rb.onclick = () => { const r = UPRETRY[u.id]; delete UPRETRY[u.id]; uploadVideo(r.file, r.login, r.streamer, r.extra, r); }; top.append(rb); }
   if (done || bad) { const x = el('button', 'upx', '×'); x.title = 'Dismiss'; x.setAttribute('aria-label', 'Dismiss'); x.onclick = () => { uploads = uploads.filter((y) => y !== u); saveUploads(); lastSig = ''; render(); }; top.append(x); }
   d.append(top);
   if (u.state === 'uploading' || u.state === 'shrinking') { const b = el('div', 'bar'); const f = el('div'); f.style.width = u.pct + '%'; b.append(f); d.append(b); }
@@ -2641,65 +2642,83 @@ function ghBlob(data, onProg) {
     x.send(JSON.stringify({ content: data, encoding: 'base64' }));
   });
 }
-async function uploadVideo(file, login, streamer, extra = {}) {
-  const id = Date.now().toString(36);
-  const u = { id, name: file.name.replace(/\.[^.]+$/, '').slice(0, 60), at: Date.now(), state: 'uploading', pct: 0, size: file.size, kind: extra.kind || '' };
-  uploads.unshift(u); saveUploads(); switchTab('mine');
-  let lock = null; try { lock = await navigator.wakeLock.request('screen'); } catch (e) { /* not supported */ }   // keep the screen on
+const UPRETRY = {};   // Dec 1: uploads that stopped, kept in memory so "Resume" carries on from the last piece sent
+async function uploadVideo(file, login, streamer, extra = {}, resume = null) {
+  const id = resume ? resume.u.id : Date.now().toString(36);
+  const orig = resume ? resume.orig : file;
+  const u = resume ? resume.u : { id, name: file.name.replace(/\.[^.]+$/, '').slice(0, 60), at: Date.now(), state: 'uploading', pct: 0, size: file.size, kind: extra.kind || '' };
+  if (!resume) uploads.unshift(u);
+  u.state = 'uploading'; u.msg = ''; saveUploads(); switchTab('mine'); lastSig = ''; render();
+  let lock = null; const wake = async () => { try { if (!lock || lock.released) lock = await navigator.wakeLock.request('screen'); } catch (e) { /* not supported */ } };
+  await wake();   // keep the screen on (iPhones drop this when the app goes to the background - asked for again on return)
   // Nov 30: big videos are shrunk ON THE PHONE first, like TikTok does (vendor/shrink.mjs) - a 1.4 GB screen recording
   // goes up as a few hundred MB at the quality TikTok/YouTube keep anyway. Any problem: the original is sent as before.
-  if (file.size > 60e6) {
+  if (resume) file = resume.file;
+  else if (file.size > 60e6) {
     u.state = 'shrinking'; u.pct = 0; saveUploads(); lastSig = ''; render();
     try {
       const mod = await import(PAGES + 'vendor/shrink.mjs?v=2');
       let lastP = -1;
       const small = await mod.shrinkVideo(file, { onPct: (p) => { const q = Math.floor(p * 100); if (q !== lastP) { lastP = q; u.pct = q; lastSig = ''; render(); } } });
-      if (small) { u.note = `Shrunk on your phone: ${Math.round(file.size / 1e6)} MB \u2192 ${Math.round(small.size / 1e6)} MB`; file = small; u.size = file.size; }
-      else u.note = `Not shrunk (${mod.why || 'no reason'}) \u2014 uploading the original ${Math.round(file.size / 1e6)} MB.`;
-    } catch (e) { u.note = `Not shrunk (${String((e && e.message) || e).slice(0, 80)}) \u2014 uploading the original.`; }
-    u.state = 'uploading'; u.pct = 0; u.msg = u.note || ''; saveUploads(); lastSig = ''; render();
+      if (small) { u.note = `Shrunk on your phone: ${Math.round(file.size / 1e6)} MB → ${Math.round(small.size / 1e6)} MB`; file = small; u.size = file.size; }
+      else u.note = `Not shrunk (${mod.why || 'no reason'}) — uploading the original ${Math.round(file.size / 1e6)} MB.`;
+    } catch (e) { u.note = `Not shrunk (${String((e && e.message) || e).slice(0, 80)}) — uploading the original.`; }
+    u.state = 'uploading'; u.pct = 0; u.msg = ''; saveUploads(); lastSig = ''; render();
   }
-  // Nov 30: the real reason is shown on every retry, and if 8 MB pieces keep failing the whole upload starts
-  // again in 2 MB pieces (some phone networks / GitHub's front door drop big single requests)
-  let CH = 8 * 1024 * 1024; let n = 0; let shas = []; let prog = [];
-  let shown = 0; const show = () => { const p = Math.min(99, Math.floor(prog.reduce((a, b) => a + b, 0) / n * 100)); if (p !== shown) { shown = p; u.pct = p; saveUploads(); lastSig = ''; render(); } };
+  // Dec 1 (Nicholas: "paused at 75% and then just failed"): the upload is RESUMABLE now.
+  // - pieces already sent are kept (in memory, and on this phone for videos that weren't shrunk): nothing starts over
+  // - phone locked / app in the background / no signal: it waits and carries on by itself when you come back
+  // - pieces that keep failing get smaller for the REST of the video (it used to restart from 0% in small pieces)
+  const shrunk = file !== orig;
+  const rkey = `gc-upr-${orig.name}-${orig.size}-${orig.lastModified || 0}`;
+  const saved = !shrunk ? ls.get(rkey, null) : null;
+  const pieces = resume ? resume.pieces : (saved && Array.isArray(saved.p) ? saved.p.filter((x) => x && x.s && x.e <= file.size) : []);   // [{e: end byte, s: blob sha}]
+  const keep = () => { if (!shrunk) ls.set(rkey, { p: pieces, at: Date.now() }); };
   const why = (e) => e.status ? `GitHub ${e.status}${e.ghmsg ? ': ' + e.ghmsg.slice(0, 60) : ''}` : (e.message || 'no answer');
-  const sendOne = async (i, tries) => {
-    const data = await b64(file.slice(i * CH, (i + 1) * CH));
-    let last = null;
-    for (let t = 0; t < tries; t++) {
-      try { shas[i] = await ghBlob(data, (f) => { prog[i] = f * 0.97; show(); }); prog[i] = 1; u.msg = u.note || ''; show(); return; }
-      catch (e) {
-        prog[i] = 0; last = e;
+  const away = () => document.hidden || navigator.onLine === false;
+  const backHere = () => new Promise((res) => { if (!away()) return res(); const f = () => { if (!away()) { document.removeEventListener('visibilitychange', f); window.removeEventListener('online', f); res(); } }; document.addEventListener('visibilitychange', f); window.addEventListener('online', f); });
+  let shown = -1; const show = (sent) => { const p = Math.min(99, Math.floor(sent / file.size * 100)); if (p !== shown) { shown = p; u.pct = p; saveUploads(); lastSig = ''; render(); } };
+  let CH = 8 * 1024 * 1024;
+  try {
+    let off = pieces.length ? pieces[pieces.length - 1].e : 0; show(off);
+    if (off) { u.msg = `Carrying on from ${Math.floor(off / file.size * 100)}%`; lastSig = ''; render(); }
+    let fails = 0;
+    while (off < file.size) {   // one piece at a time (GitHub blocks big uploads sent side by side)
+      const end = Math.min(file.size, off + CH);
+      const data = await b64(file.slice(off, end));
+      try {
+        const sha = await ghBlob(data, (f) => show(off + (end - off) * f * 0.97));
+        pieces.push({ e: end, s: sha }); keep(); off = end; fails = 0; u.msg = ''; show(off);
+      } catch (e) {
         const slow = e.status === 429 || (e.status === 403 && /rate limit|abuse|secondary|too many/i.test(e.ghmsg || ''));
         if (!slow && (e.status === 401 || e.status === 403 || e.status === 404)) throw e;   // a real key problem
-        const secs = slow ? Math.max(e.wait || 0, 60) : 3 * (t + 1);   // GitHub said "slow down": wait, then go on
-        u.msg = slow ? `GitHub asked to slow down — continuing in ${secs}s…` : `Connection hiccup (${why(e)}) — retrying (${t + 1}/${tries})…`;
-        show(); lastSig = ''; render(); await new Promise((r) => setTimeout(r, secs * 1000));
+        if (away()) {   // the phone locked / app switched / signal gone: not a real failure - wait, then carry on
+          u.msg = `Paused at ${Math.floor(off / file.size * 100)}% — keep the site open; it carries on by itself`; saveUploads(); lastSig = ''; render();
+          await backHere(); await wake(); continue;
+        }
+        fails += 1;
+        if (fails === 2 && CH > 2 * 1024 * 1024) CH = 2 * 1024 * 1024;   // the rest goes in smaller pieces
+        if (fails > 8) { const err = new Error(why(e)); err.retry = true; throw err; }
+        const secs = slow ? Math.max(e.wait || 0, 60) : Math.min(30, 3 * fails);
+        u.msg = slow ? `GitHub asked to slow down — continuing in ${secs}s…` : `Connection hiccup (${why(e)}) — retrying…`;
+        lastSig = ''; render(); await new Promise((r) => setTimeout(r, secs * 1000));
       }
     }
-    const err = new Error(why(last || {})); err.retry = true; throw err;
-  };
-  const sendAll = async (size, tries) => {
-    CH = size; n = Math.max(1, Math.ceil(file.size / CH)); shas = new Array(n); prog = new Array(n).fill(0); shown = -1; show();
-    for (let i = 0; i < n; i++) await sendOne(i, tries);   // one piece at a time (GitHub blocks big uploads sent side by side)
-  };
-  try {
-    try { await sendAll(8 * 1024 * 1024, 3); }
-    catch (e) { if (!e.retry) throw e; u.msg = `Big pieces kept failing (${e.message}) — trying smaller pieces…`; lastSig = ''; render(); await sendAll(2 * 1024 * 1024, 8); }
-    const parts = shas.map((_, i) => `uploads/${id}/part${String(i).padStart(3, '0')}`);
-    const tree = parts.map((path, i) => ({ path, mode: '100644', type: 'blob', sha: shas[i] }));
+    const parts = pieces.map((_, i) => `uploads/${id}/part${String(i).padStart(3, '0')}`);
+    const tree = parts.map((path, i) => ({ path, mode: '100644', type: 'blob', sha: pieces[i].s }));
     const t = await gh('POST', '/git/trees', { tree }); const c = await gh('POST', '/git/commits', { message: `upload ${u.name}`, tree: t.sha, parents: [] });
     await gh('POST', '/git/refs', { ref: `refs/heads/upload-${id}`, sha: c.sha });
     const iss = await gh('POST', '/issues', { title: `${extra.kind === 'long' ? 'longform' : 'upload'}: ${id}`, body: JSON.stringify({ id, ref: `upload-${id}`, parts, name: u.name, login, streamer, size: file.size, ...extra }) });
     Object.assign(u, { state: 'processing', pct: 100, issue: iss.number, msg: '' });
-    toast(extra.kind === 'long' ? 'Uploaded \u2014 the AI is watching it (long videos take a while)' : extra.asis ? 'Uploaded — adding it to the queue' : extra.find ? 'Uploaded — finding the funniest moments' : 'Uploaded — adding it to Your clips');
+    delete UPRETRY[id]; try { localStorage.removeItem(rkey); } catch (e) { /* */ }
+    toast(extra.kind === 'long' ? 'Uploaded — the AI is watching it (long videos take a while)' : extra.asis ? 'Uploaded — adding it to the queue' : extra.find ? 'Uploaded — finding the funniest moments' : 'Uploaded — adding it to Your clips');
   } catch (e) {
     u.state = 'failed';
+    UPRETRY[id] = { file, orig, login, streamer, extra, pieces, u };   // "Resume" on the card carries on from here
     u.msg = e.status === 401 ? 'Your GitHub key expired or is wrong — make a new one in Settings, then upload again.'
       : (e.status === 403 || e.status === 404) && /not accessible|permission|Not Found/i.test(e.ghmsg || e.message)
         ? `Your GitHub key needs Contents → Read and write (GitHub said: ${e.ghmsg || e.status}).`
-        : `Upload failed (${e.message}). Send Claude a screenshot of this.`;
+        : `Stopped at ${u.pct}% (${e.message}) — tap Resume to carry on from there.`;
   }
   try { lock && lock.release(); } catch (e) { /* */ }
   saveUploads(); lastSig = ''; render();
