@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-01T08:04:42Z",
- "videos": 83,
+ "updated": "2026-12-01T10:08:51Z",
+ "videos": 84,
  "v": 5,
  "findings": [
   {
    "feature": "streamer",
    "value": "xQc",
-   "x": 11.79,
+   "x": 11.09,
    "n": 3
   },
   {
@@ -22,16 +22,22 @@
    "n": 5
   },
   {
+   "feature": "hook length",
+   "value": "long (90+)",
+   "x": 0.23,
+   "n": 4
+  },
+  {
    "feature": "streamer",
    "value": "Lacy",
-   "x": 0.27,
+   "x": 0.26,
    "n": 12
   },
   {
-   "feature": "hook length",
-   "value": "long (90+)",
-   "x": 0.28,
-   "n": 4
+   "feature": "emotion word",
+   "value": "STUNNED",
+   "x": 0.3,
+   "n": 6
   },
   {
    "feature": "hook style",
@@ -40,51 +46,45 @@
    "n": 3
   },
   {
-   "feature": "emotion word",
-   "value": "STUNNED",
-   "x": 0.31,
-   "n": 6
-  },
-  {
    "feature": "streamer",
    "value": "Clix",
-   "x": 0.38,
+   "x": 0.34,
    "n": 6
   },
   {
    "feature": "CAPS words",
    "value": "4-6",
-   "x": 0.39,
+   "x": 0.38,
    "n": 6
   },
   {
    "feature": "streamer",
    "value": "Nick Eh 30",
-   "x": 2.55,
+   "x": 2.4,
    "n": 3
   },
   {
    "feature": "style:hooklen",
    "value": "tiny",
-   "x": 0.46,
+   "x": 0.44,
    "n": 12
-  },
-  {
-   "feature": "question",
-   "value": "yes",
-   "x": 2.07,
-   "n": 5
   },
   {
    "feature": "style:box",
    "value": "black",
-   "x": 0.5,
+   "x": 0.51,
    "n": 9
+  },
+  {
+   "feature": "question",
+   "value": "yes",
+   "x": 1.93,
+   "n": 5
   },
   {
    "feature": "style:pbar",
    "value": "on",
-   "x": 1.92,
+   "x": 1.93,
    "n": 5
   },
   {
@@ -94,95 +94,95 @@
    "n": 3
   },
   {
+   "feature": "CAPS words",
+   "value": "2-3",
+   "x": 0.54,
+   "n": 34
+  },
+  {
    "feature": "streamer",
    "value": "caseoh_",
    "x": 1.84,
    "n": 3
   },
   {
-   "feature": "streamer",
-   "value": "IShowSpeed",
-   "x": 1.8,
-   "n": 12
+   "feature": "CAPS words",
+   "value": "0-1",
+   "x": 1.83,
+   "n": 44
   },
   {
    "feature": "hook style",
    "value": "formula",
-   "x": 0.56,
+   "x": 0.55,
    "n": 19
   },
   {
    "feature": "style:cam",
    "value": "medium",
-   "x": 0.56,
+   "x": 0.55,
    "n": 28
   },
   {
-   "feature": "CAPS words",
-   "value": "0-1",
+   "feature": "posted",
+   "value": "morning (7-11)",
    "x": 1.75,
-   "n": 43
+   "n": 16
   },
   {
-   "feature": "CAPS words",
-   "value": "2-3",
-   "x": 0.58,
-   "n": 34
-  },
-  {
-   "feature": "style:cam",
-   "value": "small",
-   "x": 0.62,
-   "n": 13
-  },
-  {
-   "feature": "hook style",
-   "value": "unknown",
-   "x": 1.58,
-   "n": 44
+   "feature": "streamer",
+   "value": "IShowSpeed",
+   "x": 1.74,
+   "n": 12
   },
   {
    "feature": "streamer",
    "value": "?",
-   "x": 1.53,
-   "n": 19
+   "x": 1.7,
+   "n": 20
+  },
+  {
+   "feature": "style:cam",
+   "value": "small",
+   "x": 0.61,
+   "n": 13
   }
  ],
  "guidance": [
-  "AVOID: emotion word = STUNNED (0.31x views, 6 videos)"
+  "AVOID: emotion word = STUNNED (0.3x views, 6 videos)"
  ],
  "weights": {
   "formula": 0.069,
   "news": 0.069,
   "quote": 0.069,
   "question": 0.069,
-  "vibe": 0.649,
+  "vibe": 0.65,
   "lowcaps": 0.076
  },
  "style_weights": {
   "box": {
-   "white": 0.773,
-   "black": 0.227
+   "white": 0.768,
+   "black": 0.232
   },
   "cam": {
-   "small": 0.333,
-   "medium": 0.667
+   "small": 0.334,
+   "medium": 0.666
   },
   "hooklen": {
-   "tiny": 0.172,
-   "story": 0.828
+   "tiny": 0.169,
+   "story": 0.831
   },
   "punch": {
-   "off": 0.43,
-   "on": 0.57
+   "off": 0.429,
+   "on": 0.571
   },
   "pbar": {
-   "off": 0.407,
-   "on": 0.593
+   "off": 0.404,
+   "on": 0.596
   },
   "cap": {
-   "plain": 0.465,
-   "short": 0.535
+   "plain": 0.464,
+   "short": 0.536
   },
   "look": {
    "classic": 0.5,
@@ -195,6 +195,10 @@
    "views": 2567
   },
   {
+   "hook": "Nick eh 30 records guy getting eaten by a bear in GTA 6",
+   "views": 1603
+  },
+  {
    "hook": "xQc was SHOCKED saying GTA 6 is a 7.8 without Verya on PC",
    "views": 1483
   },
@@ -205,10 +209,6 @@
   {
    "hook": "Kai Cenat SHOCKED seeing UFO in GTA 6",
    "views": 1251
-  },
-  {
-   "hook": "What do you think about Nick not being family freindly?",
-   "views": 952
   }
  ],
  "style_counts": {
@@ -250,6 +250,11 @@
   }
  },
  "feed": [
+  {
+   "at": "2026-12-01T10:08:51Z",
+   "kind": "data",
+   "text": "judged 84 videos (was 83)"
+  },
   {
    "at": "2026-12-01T08:04:42Z",
    "kind": "data",
@@ -394,11 +399,6 @@
    "at": "2026-11-25T14:14:58Z",
    "kind": "dropped",
    "text": "DO: has a number = yes (1.25x views, 40 videos)"
-  },
-  {
-   "at": "2026-11-25T12:13:09Z",
-   "kind": "data",
-   "text": "judged 54 videos (was 53)"
   }
  ]
 }
