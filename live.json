@@ -1,19 +1,19 @@
 {
  "insights": {
-  "updated": "2026-12-01T06:00:49Z",
-  "videos": 82,
+  "updated": "2026-12-01T08:04:42Z",
+  "videos": 83,
   "v": 5,
   "findings": [
    {
     "feature": "streamer",
     "value": "xQc",
-    "x": 11.89,
+    "x": 11.79,
     "n": 3
    },
    {
     "feature": "clip length",
     "value": "16-22 s",
-    "x": 0.13,
+    "x": 0.12,
     "n": 5
    },
    {
@@ -43,7 +43,7 @@
    {
     "feature": "emotion word",
     "value": "STUNNED",
-    "x": 0.32,
+    "x": 0.31,
     "n": 6
    },
    {
@@ -53,40 +53,34 @@
     "n": 6
    },
    {
-    "feature": "streamer",
-    "value": "Nick Eh 30",
-    "x": 2.57,
-    "n": 3
-   },
-   {
     "feature": "CAPS words",
     "value": "4-6",
-    "x": 0.4,
+    "x": 0.39,
     "n": 6
+   },
+   {
+    "feature": "streamer",
+    "value": "Nick Eh 30",
+    "x": 2.55,
+    "n": 3
    },
    {
     "feature": "style:hooklen",
     "value": "tiny",
-    "x": 0.47,
+    "x": 0.46,
     "n": 12
    },
    {
     "feature": "question",
     "value": "yes",
-    "x": 2.09,
+    "x": 2.07,
     "n": 5
    },
    {
     "feature": "style:box",
     "value": "black",
-    "x": 0.51,
+    "x": 0.5,
     "n": 9
-   },
-   {
-    "feature": "streamer",
-    "value": "Kai",
-    "x": 1.92,
-    "n": 3
    },
    {
     "feature": "style:pbar",
@@ -96,90 +90,96 @@
    },
    {
     "feature": "streamer",
+    "value": "Kai",
+    "x": 1.9,
+    "n": 3
+   },
+   {
+    "feature": "streamer",
     "value": "caseoh_",
-    "x": 1.87,
+    "x": 1.84,
     "n": 3
    },
    {
     "feature": "streamer",
     "value": "IShowSpeed",
-    "x": 1.82,
+    "x": 1.8,
     "n": 12
-   },
-   {
-    "feature": "CAPS words",
-    "value": "0-1",
-    "x": 1.76,
-    "n": 42
    },
    {
     "feature": "hook style",
     "value": "formula",
-    "x": 0.57,
+    "x": 0.56,
     "n": 19
    },
    {
     "feature": "style:cam",
-    "value": "small",
-    "x": 0.57,
-    "n": 12
-   },
-   {
-    "feature": "style:cam",
     "value": "medium",
-    "x": 0.57,
+    "x": 0.56,
     "n": 28
    },
    {
     "feature": "CAPS words",
+    "value": "0-1",
+    "x": 1.75,
+    "n": 43
+   },
+   {
+    "feature": "CAPS words",
     "value": "2-3",
-    "x": 0.59,
+    "x": 0.58,
     "n": 34
+   },
+   {
+    "feature": "style:cam",
+    "value": "small",
+    "x": 0.62,
+    "n": 13
    },
    {
     "feature": "hook style",
     "value": "unknown",
-    "x": 1.59,
+    "x": 1.58,
     "n": 44
    },
    {
     "feature": "streamer",
     "value": "?",
-    "x": 1.54,
+    "x": 1.53,
     "n": 19
    }
   ],
   "guidance": [
-   "AVOID: emotion word = STUNNED (0.32x views, 6 videos)"
+   "AVOID: emotion word = STUNNED (0.31x views, 6 videos)"
   ],
   "weights": {
-   "formula": 0.07,
+   "formula": 0.069,
    "news": 0.069,
    "quote": 0.069,
    "question": 0.069,
-   "vibe": 0.642,
-   "lowcaps": 0.08
+   "vibe": 0.649,
+   "lowcaps": 0.076
   },
   "style_weights": {
    "box": {
-    "white": 0.77,
-    "black": 0.23
+    "white": 0.773,
+    "black": 0.227
    },
    "cam": {
-    "small": 0.321,
-    "medium": 0.679
+    "small": 0.333,
+    "medium": 0.667
    },
    "hooklen": {
-    "tiny": 0.175,
-    "story": 0.825
+    "tiny": 0.172,
+    "story": 0.828
    },
    "punch": {
-    "off": 0.438,
-    "on": 0.562
+    "off": 0.43,
+    "on": 0.57
    },
    "pbar": {
-    "off": 0.394,
-    "on": 0.606
+    "off": 0.407,
+    "on": 0.593
    },
    "cap": {
     "plain": 0.465,
@@ -217,28 +217,28 @@
    "news": 2,
    "quote": 5,
    "question": 3,
-   "vibe": 2,
+   "vibe": 3,
    "lowcaps": 7
   },
   "style_tested": {
    "box": {
-    "white": 29,
+    "white": 30,
     "black": 9
    },
    "cam": {
-    "small": 12,
+    "small": 13,
     "medium": 28
    },
    "hooklen": {
     "tiny": 12,
-    "story": 20
+    "story": 21
    },
    "punch": {
     "off": 10,
-    "on": 14
+    "on": 15
    },
    "pbar": {
-    "off": 6,
+    "off": 7,
     "on": 5
    },
    "cap": {
@@ -251,6 +251,11 @@
    }
   },
   "feed": [
+   {
+    "at": "2026-12-01T08:04:42Z",
+    "kind": "data",
+    "text": "judged 83 videos (was 82)"
+   },
    {
     "at": "2026-11-30T21:52:57Z",
     "kind": "data",
@@ -395,15 +400,10 @@
     "at": "2026-11-25T12:13:09Z",
     "kind": "data",
     "text": "judged 54 videos (was 53)"
-   },
-   {
-    "at": "2026-11-25T10:11:54Z",
-    "kind": "data",
-    "text": "judged 53 videos (was 52)"
    }
   ]
  },
- "updated": "2026-12-01T07:58:48Z",
+ "updated": "2026-12-01T08:04:42Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -416,7 +416,7 @@
    "first_seen": "2026-12-01T02:05:50Z",
    "text": "nick eh 30 finds something creepy in gta 6 😳 Follow for daily Nick Eh 30 clips Nick Eh 30 GTA 6 stream highlight 🎥 @nickeh30 #NickEh30 #GTA6 #GTAVI #gaming #fyp",
    "published": "",
-   "checked": "2026-12-01T07:54:18Z",
+   "checked": "2026-12-01T08:04:42Z",
    "views": 114,
    "clip": "vod2945368698_4493",
    "campaign": "",
@@ -441,7 +441,7 @@
    "first_seen": "2026-11-30T20:10:06Z",
    "text": "Nick going on a legendary run 💀😂 #gta6 #grandtheftauto6 #nickeh30 #GTAVI ",
    "published": "",
-   "checked": "2026-12-01T07:54:18Z",
+   "checked": "2026-12-01T08:04:42Z",
    "views": 121,
    "clip": "",
    "campaign": "",
@@ -490,7 +490,7 @@
    "first_seen": "2026-11-30T17:31:26Z",
    "text": "Would you have let that NPC slide or taken care of them too? 💀 Nick Eh 30 loses it  #GTA6 #GTAVI #gaming #fyp",
    "published": "",
-   "checked": "2026-12-01T07:54:18Z",
+   "checked": "2026-12-01T08:04:42Z",
    "views": 117,
    "clip": "",
    "campaign": "",
@@ -502,7 +502,7 @@
    "first_seen": "2026-11-30T16:44:50Z",
    "text": "Would you have given this NPC money or just walked away in GTA 6? 💀 Follow for daily Kai Cenat clips Kai Cenat roasted an NPC after she called him a dirty introvert Kai Cenat GTA 6 stream highlight 🎥 @kaicenat #KaiCenat #GTA6 #GTAVI #gaming #fyp",
    "published": "",
-   "checked": "2026-12-01T07:54:18Z",
+   "checked": "2026-12-01T08:04:42Z",
    "views": 107,
    "clip": "CheerfulLachrymoseCormorantHeyGuys-F31ls6l5zzvt0RJI",
    "campaign": "Kai",
@@ -514,7 +514,7 @@
    "first_seen": "2026-11-30T15:26:16Z",
    "text": "Nick eh 30 records guy getting eaten by a bear in GTA 6 #nickeh30 #gtaworld #gtamemes #gta6 ",
    "published": "2026-11-30T15:23:47+00:00",
-   "checked": "2026-12-01T07:54:18Z",
+   "checked": "2026-12-01T08:04:42Z",
    "views": 1546,
    "likes": 27,
    "clip": "",
@@ -527,7 +527,7 @@
    "first_seen": "2026-11-30T13:47:25Z",
    "text": "How did his car even explode that fast in GTA 6? 💀 Follow for daily YourRAGE clips bro really lost it after his car exploded YourRAGE GTA 6 stream highlight 🎥 @yourragegaming #YourRAGE #GTA6 #GTAVI #gaming #fyp",
    "published": "",
-   "checked": "2026-12-01T07:54:18Z",
+   "checked": "2026-12-01T08:04:42Z",
    "views": 139,
    "clip": "vod2944941080_25741",
    "campaign": "YourRAGE",
@@ -539,7 +539,7 @@
    "first_seen": "2026-11-30T01:50:16Z",
    "text": "Would you have stayed to film the alligator or run away immediately? 😳 Follow for daily Nick Eh 30 clips Nick Eh 30 panicked after finding a massive alligator under a car in GTA 6 Nick Eh 30 GTA 6 stream highlight 🎥 @nickeh30 #NickEh30 #GTA6 #GTAVI #gaming #fyp",
    "published": "",
-   "checked": "2026-12-01T07:54:18Z",
+   "checked": "2026-12-01T08:04:42Z",
    "views": 212,
    "clip": "vod2944332558_27495",
    "campaign": "",
@@ -551,7 +551,7 @@
    "first_seen": "2026-11-30T00:15:48Z",
    "text": "nobody was ready for this 😳 #Lacy #GTA6 #GTAVI #fyp",
    "published": "",
-   "checked": "2026-12-01T07:54:18Z",
+   "checked": "2026-12-01T08:04:42Z",
    "views": 98,
    "clip": "vod2944697080_3196",
    "campaign": "Lacy",
@@ -563,8 +563,8 @@
    "first_seen": "2026-11-29T21:19:30Z",
    "text": "Kai Cenat freaked out after his character randomly took a nap in GTA 6 😳 #KaiCenat #GTA6 #GTAVI #fyp",
    "published": "",
-   "checked": "2026-12-01T07:54:18Z",
-   "views": 200,
+   "checked": "2026-12-01T08:04:42Z",
+   "views": 201,
    "clip": "ElatedFantasticFiddleheadsPoooound-2Ww-d_woCV0C2vcq",
    "campaign": "Kai",
    "streamer": "Kai Cenat"
@@ -588,7 +588,7 @@
    "first_seen": "2026-11-29T07:02:04Z",
    "text": "How did that npc even survive that hit in gta 6? 😳 #NickEh30 #GTA6 #GTAVI #gaming #fyp",
    "published": "",
-   "checked": "2026-12-01T07:54:18Z",
+   "checked": "2026-12-01T08:04:42Z",
    "views": 156,
    "clip": "",
    "campaign": "",
@@ -600,7 +600,7 @@
    "first_seen": "2026-11-28T19:25:40Z",
    "text": "this gta 6 glitch is actually crazy. Have you ever seen items duplicate like this in GTA 6? 😂 Nick Eh 30 GTA 6 stream highlight 🎥 @nickeh30 #NickEh30 #GTA6 #GTAVI #fyp",
    "published": "",
-   "checked": "2026-12-01T07:54:18Z",
+   "checked": "2026-12-01T08:04:42Z",
    "views": 132,
    "clip": "vod2943284130_9502",
    "campaign": "",
@@ -674,7 +674,7 @@
    "first_seen": "2026-11-27T06:18:15Z",
    "text": "It’s just evil at this point @Jynxzi #Jynxzi #GTA6 #GTAVI #gaming #fyp #nickeh30 ",
    "published": "2026-11-27T05:42:43+00:00",
-   "checked": "2026-12-01T07:54:18Z",
+   "checked": "2026-12-01T08:04:42Z",
    "views": 626,
    "likes": 5,
    "clip": "",
@@ -796,7 +796,7 @@
    "first_seen": "2026-11-25T18:43:01Z",
    "text": "What do you think about Nick not being family freindly? @Jynxzi #Jynxzi #GTA6 #GTAVI #gaming #fyp ",
    "published": "2026-11-25T18:35:15+00:00",
-   "checked": "2026-12-01T07:54:18Z",
+   "checked": "2026-12-01T08:04:42Z",
    "views": 952,
    "likes": 20,
    "clip": "",
@@ -929,7 +929,7 @@
    "first_seen": "2026-11-24T13:45:48Z",
    "text": "IShowSpeed lost it after staying awake for 3 days playing GTA 6 @IShowSpeed  #GTA6 #GTAVI #gaming ",
    "published": "2026-11-24T13:31:02+00:00",
-   "checked": "2026-12-01T07:54:18Z",
+   "checked": "2026-12-01T08:04:42Z",
    "views": 2567,
    "likes": 29,
    "clip": "SpookyHorribleMuleBabyRage-0yBY5UZSn_pb8r8-",
@@ -1054,7 +1054,7 @@
    "first_seen": "2026-11-23T14:30:14Z",
    "text": "xQc was shocked saying GTA 6 is a 7.8 without Verya on pc #xQc #GTA6 #GTAV #gaming #fyp ",
    "published": "2026-11-23T14:08:51+00:00",
-   "checked": "2026-12-01T07:54:18Z",
+   "checked": "2026-12-01T08:04:42Z",
    "views": 1483,
    "likes": 11,
    "clip": "DullPrettyCaterpillarKappaWealth-_PBk2Ut1sJ0GUkqc",
@@ -1201,7 +1201,7 @@
    "first_seen": "2026-11-22T04:41:02Z",
    "text": "Kai Cenat shocked seeing ufo in GTA 6 @kaicenat#KaiCenat #GTA6 #GTAVI #gaming #fyp ",
    "published": "2026-11-22T04:36:29+00:00",
-   "checked": "2026-12-01T07:54:18Z",
+   "checked": "2026-12-01T08:04:42Z",
    "views": 1251,
    "likes": 19,
    "clip": "vod2936683310_11535",
@@ -1274,7 +1274,7 @@
    "first_seen": "2026-11-21T22:27:49Z",
    "text": "Lacy STUNNED by 90 HOUR restart #Shorts Lacy STUNNED by 90 HOUR restart\n\nCredit: Lacy (https://www.twitch.tv/lacy)\n\n#Lacy #GTA6 #GTAVI #gaming #Shorts",
    "published": "2026-11-21T22:08:27+00:00",
-   "checked": "2026-12-01T07:54:18Z",
+   "checked": "2026-12-01T08:04:42Z",
    "views": 3,
    "likes": 1,
    "clip": "PlayfulTriumphantWalletTinyFace-22B9lCIYz9kQ9j5O",
@@ -1299,7 +1299,7 @@
    "first_seen": "2026-11-21T21:27:03Z",
    "text": "Clix SHOCKED he TRICKED police with empty boat #Shorts Clix SHOCKED he TRICKED police with empty boat\n\nCredit: Clix (https://www.twitch.tv/clix)\n\n#Clix #GTA6 #GTAVI #gaming #Shorts",
    "published": "2026-11-21T21:07:49+00:00",
-   "checked": "2026-12-01T07:54:18Z",
+   "checked": "2026-12-01T08:04:42Z",
    "views": 3,
    "likes": 1,
    "clip": "vod2934996320_93392",
@@ -1391,7 +1391,7 @@
    "streamer": "Kai Cenat"
   }
  ],
- "videos_checked": "2026-12-01T07:54:18Z",
+ "videos_checked": "2026-12-01T08:04:42Z",
  "buffer_ok": true,
  "buffer_error": "",
  "buffer_off": false,
@@ -1432,7 +1432,7 @@
  "ai_off": false,
  "follow_voice": "am_puck",
  "channel_check": {
-  "at": "2026-12-01T07:54:18Z",
+  "at": "2026-12-01T08:04:42Z",
   "youtube": "ok",
   "tiktok": "ok"
  },
@@ -4829,6 +4829,8 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-12-01T07:58:48Z",
- "log": []
+ "stats_updated": "2026-12-01T08:04:42Z",
+ "log": [
+  "[08:04:44Z] hook learner: 83 videos, 1 lessons"
+ ]
 }
