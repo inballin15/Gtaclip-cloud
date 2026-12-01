@@ -34,7 +34,29 @@ export function supported() {
   return typeof window.VideoEncoder === 'function' && typeof window.VideoDecoder === 'function' && typeof window.VideoFrame === 'function';
 }
 
-export async function shrinkVideo(file, { onPct = () => {}, minSize = 60e6 } = {}) {
+// Dec 1 (Nicholas: "stuck at 55%"): the phone's video chip can stop answering (screen locked, app in the background,
+// iOS takes the encoder back) and the old loop then waited forever. A watchdog now ends the shrink with an error when
+// nothing comes out for 20 s while the site is on screen (time in the background doesn't count), so the upload
+// tries again / sends the original instead of hanging.
+const STALL_MS = 20000;
+function watchdog() {
+  let last = performance.now(), hid = document.hidden ? performance.now() : null;
+  const vis = () => { if (document.hidden) { if (hid == null) hid = performance.now(); } else if (hid != null) { last += performance.now() - hid; hid = null; } };
+  document.addEventListener('visibilitychange', vis);
+  return { tick: () => { last = performance.now(); }, stalled: () => !document.hidden && hid == null && performance.now() - last > STALL_MS,
+    stop: () => document.removeEventListener('visibilitychange', vis) };
+}
+const STALL = () => new Error('the phone\'s video chip stopped answering');
+async function waitOrStall(p, wd) {   // a flush that never finishes = stalled
+  let t; const guard = new Promise((_, rej) => { t = setInterval(() => { if (wd.stalled()) rej(STALL()); }, 1000); });
+  try { return await Promise.race([p, guard]); } finally { clearInterval(t); }
+}
+
+export async function shrinkVideo(file, opts = {}) {
+  const wd = watchdog();
+  try { return await shrinkInner(file, opts, wd); } finally { wd.stop(); }
+}
+async function shrinkInner(file, { onPct = () => {}, minSize = 60e6 } = {}, wd) {
   why = '';
   if (!supported()) return no('this browser can\'t re-make videos');
   if (file.size < minSize) return no('already small');
@@ -138,13 +160,14 @@ export async function shrinkVideo(file, { onPct = () => {}, minSize = 60e6 } = {
     }
   };
   const vOut = [];
-  const enc = new window.VideoEncoder({ output: (chunk, meta) => vOut.push([chunk, meta]), error: (e) => { failed = e; } });
+  const enc = new window.VideoEncoder({ output: (chunk, meta) => { wd.tick(); vOut.push([chunk, meta]); }, error: (e) => { failed = e; } });
   enc.configure(cfg);
   const scale = W !== sw || H !== sh;
   const cv = scale ? (typeof OffscreenCanvas === 'function' ? new OffscreenCanvas(W, H) : Object.assign(document.createElement('canvas'), { width: W, height: H })) : null;
   const g = cv && cv.getContext('2d');
   const dec = new window.VideoDecoder({
     output: (frame) => {
+      wd.tick();
       if (failed) { frame.close(); return; }
       const t = frame.timestamp / 1e6;
       if (lastT >= 0 && t < lastT + 1 / FPS - 0.004) { frame.close(); return; }   // over 60 fps: drop extras
@@ -174,7 +197,10 @@ export async function shrinkVideo(file, { onPct = () => {}, minSize = 60e6 } = {
     const blob = await readAt(file, a0, a1);
     for (let q = i; q <= j; q++) {
       const s = vs[q];
-      while ((dec.decodeQueueSize > 8 || enc.encodeQueueSize > 8) && !failed) { await waitQ(enc.encodeQueueSize > 8 ? enc : dec); await flushOut(); }
+      while ((dec.decodeQueueSize > 8 || enc.encodeQueueSize > 8) && !failed) {
+        if (wd.stalled()) { failed = STALL(); break; }
+        await waitQ(enc.encodeQueueSize > 8 ? enc : dec); await flushOut();
+      }
       if (failed) break;
       dec.decode(new window.EncodedVideoChunk({ type: s.is_sync ? 'key' : 'delta', timestamp: Math.round((s.cts / ts - t0) * 1e6),
         duration: Math.round(s.duration / ts * 1e6), data: blob.subarray(s.offset - a0, s.offset - a0 + s.size) }));
@@ -183,7 +209,7 @@ export async function shrinkVideo(file, { onPct = () => {}, minSize = 60e6 } = {
     i = j + 1;
   }
   if (failed || bad) throw failed || bad;
-  await dec.flush(); await enc.flush(); dec.close(); enc.close();
+  wd.tick(); await waitOrStall(dec.flush(), wd); wd.tick(); await waitOrStall(enc.flush(), wd); dec.close(); enc.close();
   if (failed) throw failed;
   await flushOut();
   if (aCfg) await audioUpTo(1e9);

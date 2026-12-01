@@ -2632,13 +2632,21 @@ function ghBlob(data, onProg) {
   return new Promise((res, rej) => {
     const x = new XMLHttpRequest(); x.open('POST', `https://api.github.com/repos/${REPO}/git/blobs`);
     const h = authH(); for (const k in h) x.setRequestHeader(k, h[k]); x.setRequestHeader('Content-Type', 'application/json');
-    x.timeout = 120000;   // a piece that hasn't finished in 2 minutes is stuck: try it again
-    x.upload.onprogress = (e) => { if (e.lengthComputable) onProg(e.loaded / e.total); };
+    // Dec 1: "stuck" = no bytes moving for 45 s while the site is on screen (was: any piece over 2 min, which a slow
+    // phone signal could never finish, so the same piece timed out again and again)
+    let last = Date.now(), fin = false;
+    const vis = () => { last = Date.now(); };
+    document.addEventListener('visibilitychange', vis);
+    const dog = setInterval(() => { if (!document.hidden && Date.now() - last > 45000 && !fin) { fin = true; x.abort(); } }, 3000);
+    const end = () => { clearInterval(dog); document.removeEventListener('visibilitychange', vis); };
+    const res0 = res, rej0 = rej; res = (v) => { end(); res0(v); }; rej = (e) => { end(); rej0(e); };
+    x.onabort = () => rej(new Error('stalled'));
+    x.upload.onprogress = (e) => { last = Date.now(); if (e.lengthComputable) onProg(e.loaded / e.total); };
     x.onload = () => { if (x.status >= 200 && x.status < 300) { try { res(JSON.parse(x.responseText).sha); } catch (e) { rej(e); } }
       else { let m = ''; try { m = JSON.parse(x.responseText).message || ''; } catch (e) { /* */ }
         const e = new Error(`GitHub ${x.status}${m ? ': ' + m : ''}`); e.status = x.status; e.ghmsg = m;
         e.wait = +(x.getResponseHeader('retry-after') || 0); rej(e); } };
-    x.onerror = () => rej(new Error('connection dropped')); x.ontimeout = () => rej(new Error('stalled'));
+    x.onerror = () => rej(new Error('connection dropped'));
     x.send(JSON.stringify({ content: data, encoding: 'base64' }));
   });
 }
@@ -2656,13 +2664,22 @@ async function uploadVideo(file, login, streamer, extra = {}, resume = null) {
   if (resume) file = resume.file;
   else if (file.size > 60e6) {
     u.state = 'shrinking'; u.pct = 0; saveUploads(); lastSig = ''; render();
-    try {
-      const mod = await import(PAGES + 'vendor/shrink.mjs?v=2');
-      let lastP = -1;
-      const small = await mod.shrinkVideo(file, { onPct: (p) => { const q = Math.floor(p * 100); if (q !== lastP) { lastP = q; u.pct = q; lastSig = ''; render(); } } });
-      if (small) { u.note = `Shrunk on your phone: ${Math.round(file.size / 1e6)} MB → ${Math.round(small.size / 1e6)} MB`; file = small; u.size = file.size; }
-      else u.note = `Not shrunk (${mod.why || 'no reason'}) — uploading the original ${Math.round(file.size / 1e6)} MB.`;
-    } catch (e) { u.note = `Not shrunk (${String((e && e.message) || e).slice(0, 80)}) — uploading the original.`; }
+    // Dec 1: if the phone's video chip stops (screen locked / app switched) the shrink now ends instead of hanging;
+    // it's tried once more from the start (usually fine once you're back), then the original is sent as before
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const mod = await import(PAGES + 'vendor/shrink.mjs?v=3');
+        let lastP = -1; u.pct = 0;
+        if (attempt > 1) { u.msg = 'Your phone paused the shrinking — starting it again (keep the site open)'; lastSig = ''; render(); }
+        const small = await mod.shrinkVideo(file, { onPct: (p) => { const q = Math.floor(p * 100); if (q !== lastP) { lastP = q; u.pct = q; lastSig = ''; render(); } } });
+        if (small) { u.note = `Shrunk on your phone: ${Math.round(file.size / 1e6)} MB → ${Math.round(small.size / 1e6)} MB`; file = small; u.size = file.size; }
+        else u.note = `Not shrunk (${mod.why || 'no reason'}) — uploading the original ${Math.round(file.size / 1e6)} MB.`;
+        break;
+      } catch (e) {
+        u.note = `Not shrunk (${String((e && e.message) || e).slice(0, 80)}) — uploading the original.`;
+        if (document.hidden) await new Promise((r) => { const f = () => { if (!document.hidden) { document.removeEventListener('visibilitychange', f); r(); } }; document.addEventListener('visibilitychange', f); });
+      }
+    }
     u.state = 'uploading'; u.pct = 0; u.msg = ''; saveUploads(); lastSig = ''; render();
   }
   // Dec 1 (Nicholas: "paused at 75% and then just failed"): the upload is RESUMABLE now.
