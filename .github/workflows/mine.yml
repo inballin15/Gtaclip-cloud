@@ -102,6 +102,8 @@ jobs:
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
       - name: publish your clips + save
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}   # (files over 95 MB go on the site-big release)
         run: |
           git config user.name "gtaclip-bot"; git config user.email "gtaclip-bot@users.noreply.github.com"
           python3 publish_mine.py

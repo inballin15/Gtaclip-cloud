@@ -50,8 +50,32 @@ def files() -> dict[str, Path]:
     return out
 
 
+BIG_MB = 95   # GitHub refuses files over 100 MB in a branch (Dec 2: a 3-min upload's final came out ~150 MB and EVERY
+              # publish was rejected) - those go only on the 'site-big' release, which the site already serves
+
+
+def put_big(want: dict[str, Path]) -> dict[str, Path]:
+    """Upload files too big for git to the site-big release (as the site serves them) and leave them out of the commit."""
+    small = {}
+    for path, f in want.items():
+        if f.stat().st_size <= BIG_MB * 1_000_000:
+            small[path] = f
+            continue
+        name = path.replace("/", "__")
+        tmp = Path("/tmp") / name
+        import shutil
+        shutil.copy(f, tmp)
+        r = subprocess.run(["gh", "release", "upload", "site-big", str(tmp), "--clobber"], capture_output=True, text=True)
+        tmp.unlink(missing_ok=True)
+        if r.returncode:
+            print(f"couldn't put the big file {path} on the release ({f.stat().st_size // 1_000_000} MB): {r.stderr[:200]}")
+        else:
+            print(f"{path} is {f.stat().st_size // 1_000_000} MB - served from the release, not the site branch")
+    return small
+
+
 def publish() -> None:
-    want = files()
+    want = put_big(files())
     blob_of = {path: git("hash-object", "-w", str(f)) for path, f in want.items()}
     mj = git("hash-object", "-w", "--stdin", inp=mine_json())
     for attempt in range(8):
