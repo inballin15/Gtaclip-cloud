@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T16:38:16Z",
- "videos": 96,
+ "updated": "2026-12-02T18:51:44Z",
+ "videos": 97,
  "v": 5,
  "findings": [
   {
    "feature": "streamer",
    "value": "xQc",
-   "x": 11.27,
+   "x": 11.23,
    "n": 3
   },
   {
@@ -34,16 +34,16 @@
    "n": 12
   },
   {
+   "feature": "emotion word",
+   "value": "STUNNED",
+   "x": 0.31,
+   "n": 6
+  },
+  {
    "feature": "hook style",
    "value": "question",
    "x": 0.31,
    "n": 3
-  },
-  {
-   "feature": "emotion word",
-   "value": "STUNNED",
-   "x": 0.32,
-   "n": 6
   },
   {
    "feature": "streamer",
@@ -60,7 +60,7 @@
   {
    "feature": "emotion word",
    "value": "LOSES IT",
-   "x": 2.34,
+   "x": 2.33,
    "n": 3
   },
   {
@@ -72,25 +72,25 @@
   {
    "feature": "posted",
    "value": "morning (7-11)",
-   "x": 2.09,
+   "x": 2.1,
    "n": 19
   },
   {
    "feature": "streamer",
    "value": "Kai",
-   "x": 2.02,
+   "x": 2.01,
    "n": 3
   },
   {
    "feature": "question",
    "value": "yes",
-   "x": 1.96,
+   "x": 1.95,
    "n": 6
   },
   {
    "feature": "streamer",
    "value": "caseoh_",
-   "x": 1.96,
+   "x": 1.95,
    "n": 3
   },
   {
@@ -126,38 +126,38 @@
   {
    "feature": "hook style",
    "value": "formula",
-   "x": 0.58,
+   "x": 0.57,
    "n": 19
   },
   {
    "feature": "CAPS words",
    "value": "0-1",
-   "x": 1.71,
-   "n": 54
+   "x": 1.7,
+   "n": 55
   },
   {
    "feature": "streamer",
    "value": "?",
-   "x": 1.6,
-   "n": 28
+   "x": 1.59,
+   "n": 29
   },
   {
-   "feature": "hook style",
-   "value": "unknown",
-   "x": 1.57,
-   "n": 53
+   "feature": "style:cam",
+   "value": "small",
+   "x": 0.64,
+   "n": 13
   }
  ],
  "guidance": [
-  "AVOID: emotion word = STUNNED (0.32x views, 6 videos)",
-  "DO: question = yes (1.96x views, 6 videos)"
+  "AVOID: emotion word = STUNNED (0.31x views, 6 videos)",
+  "DO: question = yes (1.95x views, 6 videos)"
  ],
  "weights": {
   "formula": 0.077,
   "news": 0.07,
   "quote": 0.07,
   "question": 0.07,
-  "vibe": 0.641,
+  "vibe": 0.642,
   "lowcaps": 0.073
  },
  "style_weights": {
@@ -193,7 +193,7 @@
  "top": [
   {
    "hook": "Nick eh 30 records guy getting eaten by a bear in GTA 6",
-   "views": 2894
+   "views": 2957
   },
   {
    "hook": "IShowSpeed lost it after staying awake for 3 days playing GTA 6",
@@ -205,7 +205,7 @@
   },
   {
    "hook": "No swear words tho",
-   "views": 1372
+   "views": 1407
   },
   {
    "hook": "Speed found him",
@@ -251,6 +251,11 @@
   }
  },
  "feed": [
+  {
+   "at": "2026-12-02T18:51:44Z",
+   "kind": "data",
+   "text": "judged 97 videos (was 96)"
+  },
   {
    "at": "2026-12-02T12:34:07Z",
    "kind": "data",
@@ -395,11 +400,6 @@
    "at": "2026-11-27T08:04:14Z",
    "kind": "data",
    "text": "judged 65 videos (was 64)"
-  },
-  {
-   "at": "2026-11-26T22:53:28Z",
-   "kind": "data",
-   "text": "judged 64 videos (was 63)"
   }
  ]
 }
