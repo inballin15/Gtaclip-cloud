@@ -1,13 +1,13 @@
 {
  "insights": {
-  "updated": "2026-12-02T10:32:34Z",
-  "videos": 95,
+  "updated": "2026-12-02T12:34:07Z",
+  "videos": 96,
   "v": 5,
   "findings": [
    {
     "feature": "streamer",
     "value": "xQc",
-    "x": 11.34,
+    "x": 11.28,
     "n": 3
    },
    {
@@ -55,13 +55,13 @@
    {
     "feature": "CAPS words",
     "value": "4-6",
-    "x": 0.4,
+    "x": 0.39,
     "n": 6
    },
    {
     "feature": "emotion word",
     "value": "LOSES IT",
-    "x": 2.35,
+    "x": 2.33,
     "n": 3
    },
    {
@@ -73,31 +73,31 @@
    {
     "feature": "posted",
     "value": "morning (7-11)",
-    "x": 2.1,
+    "x": 2.09,
     "n": 19
    },
    {
     "feature": "streamer",
     "value": "Kai",
-    "x": 2.04,
-    "n": 3
-   },
-   {
-    "feature": "streamer",
-    "value": "caseoh_",
-    "x": 1.98,
+    "x": 2.02,
     "n": 3
    },
    {
     "feature": "question",
     "value": "yes",
-    "x": 1.97,
+    "x": 1.96,
     "n": 6
+   },
+   {
+    "feature": "streamer",
+    "value": "caseoh_",
+    "x": 1.96,
+    "n": 3
    },
    {
     "feature": "CAPS words",
     "value": "2-3",
-    "x": 0.53,
+    "x": 0.52,
     "n": 36
    },
    {
@@ -105,6 +105,12 @@
     "value": "medium",
     "x": 0.53,
     "n": 32
+   },
+   {
+    "feature": "style:box",
+    "value": "black",
+    "x": 0.54,
+    "n": 9
    },
    {
     "feature": "style:punch",
@@ -115,14 +121,8 @@
    {
     "feature": "streamer",
     "value": "IShowSpeed",
-    "x": 1.83,
+    "x": 1.81,
     "n": 12
-   },
-   {
-    "feature": "style:box",
-    "value": "black",
-    "x": 0.55,
-    "n": 9
    },
    {
     "feature": "hook style",
@@ -133,28 +133,28 @@
    {
     "feature": "CAPS words",
     "value": "0-1",
-    "x": 1.72,
-    "n": 53
+    "x": 1.71,
+    "n": 54
    },
    {
     "feature": "streamer",
     "value": "?",
     "x": 1.6,
-    "n": 27
+    "n": 28
    },
    {
     "feature": "hook style",
     "value": "unknown",
     "x": 1.57,
-    "n": 52
+    "n": 53
    }
   ],
   "guidance": [
    "AVOID: emotion word = STUNNED (0.32x views, 6 videos)",
-   "DO: question = yes (1.97x views, 6 videos)"
+   "DO: question = yes (1.96x views, 6 videos)"
   ],
   "weights": {
-   "formula": 0.078,
+   "formula": 0.077,
    "news": 0.07,
    "quote": 0.07,
    "question": 0.07,
@@ -167,8 +167,8 @@
     "black": 0.25
    },
    "cam": {
-    "small": 0.35,
-    "medium": 0.65
+    "small": 0.351,
+    "medium": 0.649
    },
    "hooklen": {
     "tiny": 0.172,
@@ -183,18 +183,18 @@
     "on": 0.513
    },
    "cap": {
-    "plain": 0.459,
-    "short": 0.541
+    "plain": 0.46,
+    "short": 0.54
    },
    "look": {
-    "classic": 0.452,
-    "cinematic": 0.548
+    "classic": 0.451,
+    "cinematic": 0.549
    }
   },
   "top": [
    {
     "hook": "Nick eh 30 records guy getting eaten by a bear in GTA 6",
-    "views": 2761
+    "views": 2844
    },
    {
     "hook": "IShowSpeed lost it after staying awake for 3 days playing GTA 6",
@@ -206,7 +206,7 @@
    },
    {
     "hook": "No swear words tho",
-    "views": 1316
+    "views": 1318
    },
    {
     "hook": "Speed found him",
@@ -252,6 +252,11 @@
    }
   },
   "feed": [
+   {
+    "at": "2026-12-02T12:34:07Z",
+    "kind": "data",
+    "text": "judged 96 videos (was 95)"
+   },
    {
     "at": "2026-12-02T08:31:06Z",
     "kind": "data",
@@ -396,15 +401,10 @@
     "at": "2026-11-26T22:53:28Z",
     "kind": "data",
     "text": "judged 64 videos (was 63)"
-   },
-   {
-    "at": "2026-11-26T18:52:11Z",
-    "kind": "data",
-    "text": "judged 63 videos (was 62)"
    }
   ]
  },
- "updated": "2026-12-02T12:28:38Z",
+ "updated": "2026-12-02T12:34:07Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -4831,6 +4831,8 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-12-02T12:28:38Z",
- "log": []
+ "stats_updated": "2026-12-02T12:34:07Z",
+ "log": [
+  "[12:34:10Z] hook learner: 96 videos, 2 lessons"
+ ]
 }
