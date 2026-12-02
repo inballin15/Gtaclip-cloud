@@ -404,7 +404,7 @@
    }
   ]
  },
- "updated": "2026-12-02T02:28:44Z",
+ "updated": "2026-12-02T02:33:43Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -1406,12 +1406,12 @@
  "submitted": {},
  "budget": {
   "day": "2026-12-01",
-  "used": 3,
+  "used": 4,
   "cap": 33,
   "slots": 3,
-  "remain30": 623,
+  "remain30": 622,
   "reset30": "2026-12-18T22:03:15Z",
-  "remain24": 599,
+  "remain24": 598,
   "active": [
    [
     11,
@@ -3431,6 +3431,20 @@
  },
  "stats": [
   {
+   "service": "tiktok",
+   "link": "https://www.tiktok.com/@gtaclip96/video/7714335244639341838?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "sent": "2026-12-01T14:00:55.000Z",
+   "hook": "Gng this has to be the worst one yet ✌️💀 #gta6 #nickeh30 #GTAVI #fyp #xyzbca",
+   "clip": "",
+   "streamer": "",
+   "views": 102,
+   "likes": 5,
+   "comments": 1,
+   "shares": 1,
+   "reposts": 0,
+   "saves": 0
+  },
+  {
    "service": "youtube",
    "link": "https://www.youtube.com/shorts/uWKzOWTn6TE",
    "sent": "2026-12-01T13:36:27.000Z",
@@ -4815,22 +4829,8 @@
    "shares": 0,
    "reposts": 0,
    "saves": 0
-  },
-  {
-   "service": "youtube",
-   "link": "https://www.youtube.com/shorts/IrF40tWpeFE",
-   "sent": "2026-11-18T14:05:16.064Z",
-   "hook": "Clix refuses to dive in GTA 6 waters",
-   "clip": "",
-   "streamer": "Clix",
-   "views": 6,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
-   "reposts": 0,
-   "saves": 0
   }
  ],
- "stats_updated": "2026-12-02T02:28:44Z",
+ "stats_updated": "2026-12-02T02:33:43Z",
  "log": []
 }
