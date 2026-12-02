@@ -2022,7 +2022,24 @@ function reactGeom(W, H, cam, view) {   // same numbers as pipeline.react_geomet
   const c_w = Math.min(1080, c_h * (W * vw) / (H * vh)), f_w = Math.min(1040, f_h * pw / ph);
   return { vx, vy, vw, vh, cw: c_w, ch: c_h, cb: 400 + c_h + 24, fw: f_w, fh: f_h };
 }
+// Dec 1 (Nicholas: "it's all messed up every time I edit"): on his iPhone, cutting a piece out of the playing video /
+// decoded frame (drawImage with a source rectangle) used a different scale than the video's size, so the webcam strip
+// showed half the screen and the game ignored the zoom - while GitHub's copy was right. Every frame is now first copied
+// WHOLE onto a canvas of exactly W x H (a whole-picture copy has no such problem) and all the pieces are cut from that.
+let NORMCV = null;
+function normSrc(src, W, H) {
+  if (typeof HTMLCanvasElement !== 'undefined' && src instanceof HTMLCanvasElement) return src;
+  if (typeof OffscreenCanvas !== 'undefined' && src instanceof OffscreenCanvas) return src;
+  if (typeof HTMLImageElement !== 'undefined' && src instanceof HTMLImageElement && src.naturalWidth === W && src.naturalHeight === H) return src;
+  W = Math.max(2, Math.round(W)); H = Math.max(2, Math.round(H));
+  if (!NORMCV) NORMCV = typeof OffscreenCanvas === 'function' ? new OffscreenCanvas(W, H) : document.createElement('canvas');
+  if (NORMCV.width !== W || NORMCV.height !== H) { NORMCV.width = W; NORMCV.height = H; }
+  const c2 = NORMCV.getContext('2d'); c2.imageSmoothingEnabled = true; c2.imageSmoothingQuality = 'high';
+  c2.drawImage(src, 0, 0, W, H);
+  return NORMCV;
+}
 function drawLayout(g, src, W, H, S, cw, ch, view, t) {   // your layout from one frame of footage, on a cw x ch (9:16) canvas
+  try { src = normSrc(src, W, H); W = src.width || W; H = src.height || H; } catch (e) { /* draw from the source as before */ }
   g.fillStyle = '#000'; g.fillRect(0, 0, cw, ch);
   const pk = S.peak_at != null && t != null && t >= S.peak_at - 0.08;   // the payoff edit: face zoom + black & white
   const top = S.top_h || TOP; const tp = top / 1920 * ch; const k = cw / 1080;
