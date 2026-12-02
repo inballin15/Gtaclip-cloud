@@ -404,7 +404,7 @@
    }
   ]
  },
- "updated": "2026-12-02T20:32:45Z",
+ "updated": "2026-12-02T20:37:21Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -1406,12 +1406,12 @@
  "submitted": {},
  "budget": {
   "day": "2026-12-02",
-  "used": 2,
+  "used": 3,
   "cap": 35,
   "slots": 3,
-  "remain30": 620,
+  "remain30": 619,
   "reset30": "2026-12-18T22:03:15Z",
-  "remain24": 596,
+  "remain24": 599,
   "active": [
    [
     11,
@@ -3431,6 +3431,20 @@
  },
  "stats": [
   {
+   "service": "youtube",
+   "link": "https://www.youtube.com/watch?v=3CnrWFl9pl0",
+   "sent": "2026-12-02T16:00:32.000Z",
+   "hook": "",
+   "clip": "",
+   "streamer": "",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "reposts": 0,
+   "saves": 0
+  },
+  {
    "service": "tiktok",
    "link": "https://www.tiktok.com/@gtaclip96/video/7714055654658395405?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "sent": "2026-11-30T19:55:59.000Z",
@@ -4815,22 +4829,8 @@
    "shares": 0,
    "reposts": 0,
    "saves": 0
-  },
-  {
-   "service": "tiktok",
-   "link": "https://www.tiktok.com/@gtaclip96/video/7709551214022741262?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-   "sent": "2026-11-18T16:38:24.072Z",
-   "hook": "GTA 6 cops really just teleport in 😭🚔 #Clix #GTA6 #GTAVI #gta6gameplay #fyp",
-   "clip": "",
-   "streamer": "",
-   "views": 301,
-   "likes": 29,
-   "comments": 0,
-   "shares": 0,
-   "reposts": 0,
-   "saves": 0
   }
  ],
- "stats_updated": "2026-12-02T20:32:45Z",
+ "stats_updated": "2026-12-02T20:37:21Z",
  "log": []
 }
