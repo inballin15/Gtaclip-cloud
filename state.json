@@ -1,0 +1,1874 @@
+{
+ "clips": {
+  "upmwtgx8fl_1": {
+   "status": "skip",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "tag": "",
+   "campaign": "",
+   "title": "Don’t shoot—call out to the UFO abductee instead. This wild  @ 0:22",
+   "created": "2026-11-23T16:19:32Z",
+   "found": "2026-11-23T16:19:32Z",
+   "twitch": "",
+   "transcript": "Shout at him, and the ship just leaves. Then, he asks you to grab his car, which unlocks the truth is out there achievement. But, here's the twist. You're the one who gets taken next, and the dream you wake up from shows you a door code. Now, head to the airstrip east of the grass rivers, the building with the radio tower, and bring your partner so you both get the stats. Climb a ladder to the roof, drop in through the opening, and punch that code into the locked door. Skip the abduction?",
+   "seconds": 28,
+   "moment": {
+    "start": 22.82,
+    "end": 50.5,
+    "score": 2.83,
+    "reasons": [
+     "action on screen"
+    ]
+   },
+   "cam_v": 6,
+   "hook": "You're the one who gets taken next, and the dream you wake up from",
+   "hook_auto": true,
+   "hook_kind": "transcript",
+   "cam": "0,0,1,1",
+   "cam_q": "none",
+   "layout": "fill",
+   "trim": [
+    11.0,
+    27.0
+   ],
+   "cam_used": "0,0,1,1",
+   "layout_used": "full",
+   "final_v": "ffc7a87b07",
+   "clean_v": "dc81e3dae3",
+   "rendered": 1795451212,
+   "skip_reason": "removed by Nicholas"
+  },
+  "upmwtgx8fl_2": {
+   "status": "skip",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "tag": "",
+   "campaign": "",
+   "title": "Don’t shoot—call out to the UFO abductee instead. This wild  @ 1:03",
+   "created": "2026-11-23T16:19:32Z",
+   "found": "2026-11-23T16:19:32Z",
+   "twitch": "",
+   "transcript": "Then take the right door, use the bottle on the little chamber, and yes, that's an actual alien. Except now, the gas kicks in, so follow your partner's light and run for the elevator before time runs out. Make it out, and you get a permanent boost to your stamina, focus, and health.",
+   "seconds": 17,
+   "moment": {
+    "start": 63.84,
+    "end": 81.0,
+    "score": 1.51,
+    "reasons": [
+     "hype words"
+    ]
+   },
+   "cam_v": 6,
+   "hook": "Except now, the gas kicks in, so follow your partner's light and run",
+   "hook_auto": true,
+   "hook_kind": "transcript",
+   "cam": "0,0,1,1",
+   "cam_q": "none",
+   "layout": "fill",
+   "trim": [
+    2.0,
+    17.0
+   ],
+   "pic_ok": false,
+   "final_v": "b1d33f5a46",
+   "clean_v": "dc81e3dae3",
+   "rendered": 1795451083,
+   "skip_reason": "removed by Nicholas"
+  },
+  "upmwtgx8fl2_1": {
+   "status": "skip",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "tag": "",
+   "campaign": "",
+   "title": "Don’t shoot—call out to the UFO abductee instead. This wild  · Part 1",
+   "created": "2026-11-23T17:01:55Z",
+   "found": "2026-11-23T17:01:55Z",
+   "twitch": "",
+   "transcript": "Never shoot the guy getting abducted by a UFO in GTA 6. Call out to him instead, because this little side quest ends with every stat you have buffed for good. Okay, so after Chapter 1, go east of Port Gellhorn at 2 or 3 in the morning, and you'll find an abandoned car with its lights flickering. Walk into the forest behind it, and there he is, floating up into an alien mothership. Shout at him, and the ship just leaves. Then he asks you to grab his...",
+   "seconds": 26,
+   "moment": {
+    "start": 0.0,
+    "end": 26.5,
+    "score": 1.0,
+    "reasons": [
+     "part 1 of 3"
+    ]
+   },
+   "cam_v": 6,
+   "part": 1,
+   "parts": 3,
+   "hook": "",
+   "hook_kind": "user",
+   "cam": "0,0,1,1",
+   "cam_q": "none",
+   "layout": "fill",
+   "pic_ok": true,
+   "hook_variant": "lowcaps",
+   "cam_used": "0,0,1,1",
+   "layout_used": "fill",
+   "final_v": "5355866bac",
+   "clean_v": "b2c84db42c",
+   "rendered": 1795453763,
+   "hook_by_user": true,
+   "user_layout": {
+    "hook_y": 0.814,
+    "hook_scale": 1.49
+   },
+   "quick_at": 1795454449,
+   "skip_reason": "removed by Nicholas",
+   "no_hook": true
+  },
+  "upmwtgx8fl2_2": {
+   "status": "skip",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "tag": "",
+   "campaign": "",
+   "title": "Don’t shoot—call out to the UFO abductee instead. This wild  · Part 2",
+   "created": "2026-11-23T17:01:55Z",
+   "found": "2026-11-23T17:01:55Z",
+   "twitch": "",
+   "transcript": "car, which unlocks the truth is out there achievement. But here's the twist. You're the one who gets taken next, and the dream you wake up from shows you a door code. Now, head to the airstrip east of the grass rivers, the building with the radio tower, and bring your partner so you both get the stats. Climb a ladder to the roof, drop in through the opening, and punch that code into the locked door. Skip the abduction? The code always uses 1, 2, 3, and 4, so just try every combination.",
+   "seconds": 27,
+   "moment": {
+    "start": 26.5,
+    "end": 53.8,
+    "score": 1.0,
+    "reasons": [
+     "part 2 of 3"
+    ]
+   },
+   "cam_v": 6,
+   "part": 2,
+   "parts": 3,
+   "hook": "",
+   "hook_kind": "user",
+   "cam": "0,0,1,1",
+   "cam_q": "none",
+   "layout": "fill",
+   "cam_used": "0,0,1,1",
+   "layout_used": "fill",
+   "final_v": "326770ded4",
+   "clean_v": "b2c84db42c",
+   "rendered": 1795454174,
+   "skip_reason": "removed by Nicholas",
+   "hook_by_user": true,
+   "no_hook": true
+  },
+  "upmwtgx8fl2_3": {
+   "status": "skip",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "tag": "",
+   "campaign": "",
+   "title": "Don’t shoot—call out to the UFO abductee instead. This wild  · Part 3",
+   "created": "2026-11-23T17:01:55Z",
+   "found": "2026-11-23T17:01:55Z",
+   "twitch": "",
+   "transcript": "In the control room, match the knobs until the console glows blue and three doors open up. Go left first, all the way to the back and grab the milk bottle. Don't ask. Then, take the right door, use the bottle on the little chamber, and yes, that's an actual alien. Except now, the gas kicks in, so follow your partner's light and run for the elevator before time runs out. Make it out and you get a permanent boost to your stamina, focus, and health.",
+   "seconds": 27,
+   "moment": {
+    "start": 53.8,
+    "end": 81.02,
+    "score": 1.0,
+    "reasons": [
+     "part 3 of 3"
+    ]
+   },
+   "cam_v": 6,
+   "part": 3,
+   "parts": 3,
+   "hook": "",
+   "hook_kind": "user",
+   "cam": "0,0,1,1",
+   "cam_q": "none",
+   "layout": "fill",
+   "cam_used": "0,0,1,1",
+   "layout_used": "fill",
+   "final_v": "08fd224b0d",
+   "clean_v": "b2c84db42c",
+   "rendered": 1795454239,
+   "skip_reason": "removed by Nicholas",
+   "hook_by_user": true,
+   "no_hook": true
+  },
+  "upmwtgx8fl3_1": {
+   "status": "expired",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "tag": "",
+   "campaign": "",
+   "title": "Don’t shoot—call out to the UFO abductee instead. This wild ",
+   "created": "2026-11-23T17:46:45Z",
+   "found": "2026-11-23T17:46:45Z",
+   "twitch": "",
+   "transcript": "",
+   "seconds": 81,
+   "moment": {
+    "start": 0.0,
+    "end": 81.02,
+    "score": 1.0,
+    "reasons": [
+     "full video"
+    ]
+   },
+   "cam_v": 6,
+   "full": true,
+   "hook": "",
+   "no_hook": true,
+   "hook_kind": "user",
+   "hook_by_user": true,
+   "cam": "0,0,1,1",
+   "cam_q": "none",
+   "layout": "fill",
+   "cam_used": "0,0,1,1",
+   "layout_used": "fill",
+   "final_v": "f7bfa7cde2",
+   "rendered": 1795456838,
+   "quick_at": 1795458410,
+   "viral": 89,
+   "viral_why": "UFO content is high-interest clear story detail with the abductee",
+   "viral_verdict": "post",
+   "final_s": 81,
+   "hd_sfx": "_w_n"
+  },
+  "upmx3hh0cp_1": {
+   "status": "new",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "src_link": "https://www.tiktok.com/t/ZPN9Fkqeb/",
+   "src_commit": "",
+   "bars": null,
+   "src_s": 61.1,
+   "raw_win": [
+    0.0,
+    61.1
+   ],
+   "tag": "",
+   "campaign": "",
+   "title": "Someone needs to stop Nick bro😭🙏 || #nickeh30 #gta6 #grandth @ 0:07",
+   "created": "2026-11-30T16:30:02Z",
+   "found": "2026-11-30T16:30:02Z",
+   "twitch": "",
+   "transcript": "I've been playing this like 10 hours each day and it still feels like a new game We're still experiencing new easter eggs new encounters with NPCs. Hey, oh, how's it going dude? How does seems like you're in the middle of nowhere with no one nearby? No one to call for help. No one was cell phones and Want to give you a little hug come here The next thing I wanted to do is put this card to the test. How many bodies can we put in the back of this car?",
+   "seconds": 28,
+   "moment": {
+    "start": 7.76,
+    "end": 35.48,
+    "score": 8.8,
+    "reasons": [
+     "hype words",
+     "action on screen",
+     "fast talking"
+    ],
+    "ai_score": 8.0
+   },
+   "cam_v": 6,
+   "hook": "",
+   "hook_kind": "ai",
+   "viral": 80,
+   "viral_verdict": "post",
+   "viral_why": "hype words, action on screen, fast talking",
+   "cam": "0.0000,0.1845,0.3962,0.4098",
+   "cam_q": "owner",
+   "layout": "split",
+   "style": {
+    "box": "white",
+    "cam": "small",
+    "hooklen": "story",
+    "punch": "off",
+    "pbar": "off",
+    "cap": "question"
+   },
+   "span": [
+    5.8,
+    60.5
+   ],
+   "avail": [
+    0.0,
+    61.1
+   ],
+   "avail_max": [
+    0.0,
+    61.1
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cap_q": "How many bodies do you think you can fit in the back of that car?",
+   "hook_variant": "vibe",
+   "irl_x": -1,
+   "hd_cam": "0.0000,0.1845,0.3962,0.4098",
+   "cap_cut": 0.0,
+   "cam_used": "0.0000,0.1845,0.3962,0.4098",
+   "layout_used": "full",
+   "peak_at": 8.0,
+   "peak_src": 15.76,
+   "view_ok": true,
+   "view_why": "",
+   "final_s": 55,
+   "rendered": 1796064935,
+   "raw_asset": {
+    "name": "upmx3hh0cp_1_5b623d3f98.mp4",
+    "key": "5b623d3f98",
+    "size": 109967251
+   },
+   "wide": {
+    "k": "q2-0.00-61.1-109967251",
+    "t0": 0.0,
+    "t1": 61.1
+   },
+   "ed": {
+    "k": "4cab9996",
+    "t0": 0.0,
+    "t1": 61.1,
+    "path": "v/ed/upmx3hh0cp_1_4cab9996.mp4"
+   },
+   "user_layout": {
+    "mode": "full",
+    "v": 2,
+    "hook_style": "white",
+    "span": [
+     5.8,
+     60.5
+    ]
+   },
+   "quick_at": 1796059032,
+   "plain": true,
+   "no_hook": true,
+   "final_hash": "5479c41dd6",
+   "final_v": "5479c41dd6",
+   "clean_v": "ddd856d91c"
+  },
+  "upmx3hh0cp_2": {
+   "status": "new",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "src_link": "https://www.tiktok.com/t/ZPN9Fkqeb/",
+   "src_commit": "",
+   "bars": null,
+   "src_s": 61.1,
+   "raw_win": [
+    0.0,
+    61.1
+   ],
+   "tag": "",
+   "campaign": "",
+   "title": "Someone needs to stop Nick bro😭🙏 || #nickeh30 #gta6 #grandth @ 0:41",
+   "created": "2026-11-30T16:30:02Z",
+   "found": "2026-11-30T16:30:02Z",
+   "twitch": "",
+   "transcript": "We go more. Wait, we really can't get anything else That's it That's it. Oh my gosh, this will not work that only there was a way to make it worth it",
+   "seconds": 19,
+   "moment": {
+    "start": 41.64,
+    "end": 61.0,
+    "score": 7.58,
+    "reasons": [
+     "big reaction",
+     "action on screen",
+     "fast talking"
+    ],
+    "ai_score": 6.0
+   },
+   "cam_v": 6,
+   "hook": "",
+   "hook_kind": "ai",
+   "viral": 60,
+   "viral_verdict": "maybe",
+   "viral_why": "big reaction, action on screen, fast talking",
+   "cam": "0.0000,0.1845,0.3962,0.4098",
+   "cam_q": "owner",
+   "layout": "split",
+   "style": {
+    "box": "black",
+    "cam": "medium",
+    "hooklen": "tiny",
+    "punch": "off",
+    "pbar": "off",
+    "cap": "question"
+   },
+   "span": [
+    0.0,
+    39.5
+   ],
+   "avail": [
+    0.0,
+    39.5
+   ],
+   "avail_max": [
+    0.0,
+    61.1
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cap_q": "What would you have done if you were in this situation in GTA 6?",
+   "hook_variant": "lowcaps",
+   "irl_x": -1,
+   "hd_cam": "0.0000,0.1845,0.3962,0.4098",
+   "cap_cut": 0.0,
+   "cam_used": "0.0000,0.1845,0.3962,0.4098",
+   "layout_used": "full",
+   "peak_at": 8.0,
+   "peak_src": 49.64,
+   "view_ok": true,
+   "view_why": "",
+   "final_s": 40,
+   "rendered": 1796063564,
+   "raw_asset": {
+    "name": "upmx3hh0cp_2_5b623d3f98.mp4",
+    "key": "5b623d3f98",
+    "size": 109967251
+   },
+   "wide": {
+    "k": "q2-0.00-39.5-80164237",
+    "t0": 0.0,
+    "t1": 39.5
+   },
+   "ed": {
+    "k": "c2256220",
+    "t0": 0.0,
+    "t1": 39.5,
+    "path": "v/ed/upmx3hh0cp_2_c2256220.mp4"
+   },
+   "user_layout": {
+    "mode": "full",
+    "v": 2,
+    "hook_style": "white",
+    "span": [
+     0.0,
+     61.0
+    ]
+   },
+   "final_v": "5479c41dd6",
+   "clean_v": "ddd856d91c",
+   "quick_at": 1796060850,
+   "plain": true,
+   "no_hook": true,
+   "final_hash": "5479c41dd6"
+  },
+  "upmx3eiain_1": {
+   "status": "new",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "src_link": "https://www.twitch.tv/videos/2944332558",
+   "src_commit": "",
+   "bars": null,
+   "src_s": 0,
+   "raw_win": [
+    15986.24,
+    16049.0
+   ],
+   "tag": "",
+   "campaign": "",
+   "title": "FAMILY FRIENDLY GTA 6! (Day 12) @ 266:46",
+   "created": "2026-11-30T15:09:24Z",
+   "found": "2026-11-30T15:09:24Z",
+   "twitch": "https://www.twitch.tv/videos/2944332558",
+   "transcript": "Oh my god, oh, I bet holy guacamole Crap, there's actual physics of people to block elevators",
+   "seconds": 23,
+   "moment": {
+    "start": 16006.24,
+    "end": 16029.0,
+    "score": 9.21,
+    "reasons": [
+     "big reaction",
+     "fast talking"
+    ],
+    "ai_score": 9.0
+   },
+   "cam_v": 6,
+   "hook": "",
+   "hook_kind": "ai",
+   "viral": 90,
+   "viral_verdict": "post",
+   "viral_why": "big reaction, fast talking",
+   "cam": "0.0000,0.1890,0.2599,0.4452",
+   "cam_q": "owner",
+   "layout": "split",
+   "hd_sfx": "_w_n",
+   "style": {
+    "box": "black",
+    "cam": "medium",
+    "hooklen": "story",
+    "punch": "off",
+    "pbar": "on",
+    "cap": "short"
+   },
+   "span": [
+    16006.24,
+    16029.0
+   ],
+   "avail": [
+    15986.24,
+    16050.99
+   ],
+   "avail_max": [
+    0.0,
+    16110.99
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cap_q": "Did you know NPCs could actually block elevators in GTA 6?",
+   "hook_variant": "vibe",
+   "irl_x": -1,
+   "hd_cam": "0.0000,0.1890,0.2599,0.3456",
+   "cap_cut": 0.0,
+   "cam_used": "0.0000,0.1890,0.2599,0.3456",
+   "layout_used": "split",
+   "peak_at": 15.0,
+   "peak_src": 16021.24,
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "ab59c482e8",
+   "final_s": 23,
+   "clean_v": "b509a337b5",
+   "rendered": 1796061378,
+   "raw_asset": {
+    "name": "upmx3eiain_1_e7e15a8143.mp4",
+    "key": "e7e15a8143",
+    "size": 116333018
+   },
+   "wide": {
+    "k": "q2-15986.24-64.8-116333018",
+    "t0": 15986.24,
+    "t1": 16050.99
+   },
+   "ed": {
+    "k": "e014cd9c",
+    "t0": 15986.24,
+    "t1": 16050.99,
+    "path": "v/ed/upmx3eiain_1_e014cd9c.mp4"
+   },
+   "plain": true,
+   "no_hook": true,
+   "final_hash": "ab59c482e8"
+  },
+  "upmx3eiain_2": {
+   "status": "skip",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "src_link": "https://www.twitch.tv/videos/2944332558",
+   "src_commit": "",
+   "bars": null,
+   "src_s": 0,
+   "raw_win": [
+    21305.91,
+    21374.27
+   ],
+   "tag": "",
+   "campaign": "",
+   "title": "FAMILY FRIENDLY GTA 6! (Day 12) @ 355:25",
+   "created": "2026-11-30T15:09:24Z",
+   "found": "2026-11-30T15:09:24Z",
+   "twitch": "https://www.twitch.tv/videos/2944332558",
+   "transcript": "Who's this? Is that Nico? Oh my god! Nico Bellic from Grand Theft Auto 4!",
+   "seconds": 28,
+   "moment": {
+    "start": 21325.91,
+    "end": 21354.27,
+    "score": 9.15,
+    "reasons": [
+     "fast talking",
+     "strong opening line"
+    ],
+    "ai_score": 9.0
+   },
+   "cam_v": 6,
+   "hook": "Streamer freaked out after spotting Nico Bellic in GTA 6",
+   "hook_kind": "ai",
+   "viral": 90,
+   "viral_verdict": "post",
+   "viral_why": "fast talking, strong opening line",
+   "cam": "0.0000,0.1890,0.2599,0.4452",
+   "cam_q": "owner",
+   "layout": "react",
+   "hd_sfx": "_w_n",
+   "react": true,
+   "react_by": "faces",
+   "style": {
+    "box": "white",
+    "cam": "medium",
+    "hooklen": "tiny",
+    "punch": "off",
+    "pbar": "on",
+    "cap": "short"
+   },
+   "span": [
+    21325.91,
+    21354.27
+   ],
+   "avail": [
+    21305.91,
+    21376.28
+   ],
+   "avail_max": [
+    0.0,
+    21436.28
+   ],
+   "cam_used": "0.0000,0.1890,0.2599,0.4452",
+   "layout_used": "react",
+   "peak_at": 11.0,
+   "peak_src": 21336.91,
+   "view_ok": true,
+   "view_why": "",
+   "final_hash": "65da4c99dd",
+   "final_v": "65da4c99dd",
+   "final_s": 28,
+   "clean_v": "cf5740d4f4",
+   "rendered": 1796052901,
+   "pic_ok": false,
+   "skip_reason": "AI picture check: The video contains a character who is completely nude bare buttocks and genitals visible i"
+  },
+  "upmx3eiain_3": {
+   "status": "new",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "src_link": "https://www.twitch.tv/videos/2944332558",
+   "src_commit": "",
+   "bars": null,
+   "src_s": 0,
+   "raw_win": [
+    35588.04,
+    35651.0
+   ],
+   "tag": "",
+   "campaign": "",
+   "title": "FAMILY FRIENDLY GTA 6! (Day 12) @ 593:28",
+   "created": "2026-11-30T15:09:24Z",
+   "found": "2026-11-30T15:09:24Z",
+   "twitch": "https://www.twitch.tv/videos/2944332558",
+   "transcript": "What can she do here? There's literally nothing she can do. No way! Chop? What happens if I didn't jump?",
+   "seconds": 23,
+   "moment": {
+    "start": 35608.04,
+    "end": 35631.0,
+    "score": 8.78,
+    "reasons": [
+     "hype words",
+     "fast talking",
+     "strong opening line"
+    ],
+    "ai_score": 8.0
+   },
+   "cam_v": 6,
+   "hook": "",
+   "hook_kind": "ai",
+   "viral": 80,
+   "viral_verdict": "post",
+   "viral_why": "hype words, fast talking, strong opening line",
+   "cam": "0.0000,0.1890,0.2599,0.4452",
+   "cam_q": "owner",
+   "layout": "split",
+   "hd_sfx": "_w_n",
+   "style": {
+    "box": "white",
+    "cam": "medium",
+    "hooklen": "story",
+    "punch": "on",
+    "pbar": "on",
+    "cap": "question"
+   },
+   "span": [
+    35608.04,
+    35631.0
+   ],
+   "avail": [
+    35588.04,
+    35652.99
+   ],
+   "avail_max": [
+    0.0,
+    35712.99
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cap_q": "Would you have jumped or tried to find another way down?",
+   "hook_variant": "vibe",
+   "irl_x": -1,
+   "hd_cam": "0.0000,0.1890,0.2599,0.3553",
+   "cap_cut": 0.0,
+   "cam_used": "0.0000,0.1890,0.2599,0.3553",
+   "layout_used": "split",
+   "peak_at": 13.0,
+   "peak_src": 35621.04,
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "ab59c482e8",
+   "final_s": 23,
+   "clean_v": "b509a337b5",
+   "rendered": 1796061553,
+   "raw_asset": {
+    "name": "upmx3eiain_3_dd0b0cf34a.mp4",
+    "key": "dd0b0cf34a",
+    "size": 114327832
+   },
+   "wide": {
+    "k": "q2-35588.04-65.0-114327832",
+    "t0": 35588.04,
+    "t1": 35652.99
+   },
+   "ed": {
+    "k": "de5c9ff2",
+    "t0": 35588.04,
+    "t1": 35652.99,
+    "path": "v/ed/upmx3eiain_3_de5c9ff2.mp4"
+   },
+   "plain": true,
+   "no_hook": true,
+   "final_hash": "ab59c482e8"
+  },
+  "upmx3eiain_4": {
+   "status": "new",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "src_link": "https://www.twitch.tv/videos/2944332558",
+   "src_commit": "",
+   "bars": null,
+   "src_s": 0,
+   "raw_win": [
+    14777.32,
+    14844.5
+   ],
+   "tag": "",
+   "campaign": "",
+   "title": "FAMILY FRIENDLY GTA 6! (Day 12) @ 246:37",
+   "created": "2026-11-30T15:09:24Z",
+   "found": "2026-11-30T15:09:24Z",
+   "twitch": "https://www.twitch.tv/videos/2944332558",
+   "transcript": "Okay We really just trust in this guy stealing helicopters. Oh my gosh Come on Lucy. What do you got a little front flip jump? All right, we got to follow Okay, auto pulled it",
+   "seconds": 27,
+   "moment": {
+    "start": 14797.32,
+    "end": 14824.5,
+    "score": 7.99,
+    "reasons": [
+     "big reaction",
+     "fast talking"
+    ],
+    "ai_score": 7.0
+   },
+   "cam_v": 6,
+   "hook": "",
+   "hook_kind": "ai",
+   "viral": 70,
+   "viral_verdict": "post",
+   "viral_why": "big reaction, fast talking",
+   "cam": "0.0000,0.1890,0.2599,0.4452",
+   "cam_q": "owner",
+   "layout": "split",
+   "hd_sfx": "_w_n",
+   "style": {
+    "box": "white",
+    "cam": "medium",
+    "hooklen": "story",
+    "punch": "on",
+    "pbar": "off",
+    "cap": "story"
+   },
+   "span": [
+    14797.32,
+    14824.5
+   ],
+   "avail": [
+    14777.32,
+    14846.49
+   ],
+   "avail_max": [
+    0.0,
+    14906.49
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cap_q": "Would you have jumped out of that helicopter or stayed inside?",
+   "hook_variant": "vibe",
+   "irl_x": -1,
+   "hd_cam": "0.0000,0.1890,0.2599,0.3512",
+   "cap_cut": 0.149,
+   "cam_used": "0.0000,0.1890,0.2599,0.3512",
+   "layout_used": "split",
+   "peak_at": 10.0,
+   "peak_src": 14807.32,
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "ab59c482e8",
+   "final_s": 27,
+   "clean_v": "b509a337b5",
+   "rendered": 1796061864,
+   "raw_asset": {
+    "name": "upmx3eiain_4_0aac2c254d.mp4",
+    "key": "0aac2c254d",
+    "size": 136160256
+   },
+   "wide": {
+    "k": "q2-14777.32-69.2-136160256",
+    "t0": 14777.32,
+    "t1": 14846.49
+   },
+   "ed": {
+    "k": "6a462171",
+    "t0": 14777.32,
+    "t1": 14846.49,
+    "path": "v/ed/upmx3eiain_4_6a462171.mp4"
+   },
+   "plain": true,
+   "no_hook": true,
+   "final_hash": "ab59c482e8"
+  },
+  "upmx3gkymz_1": {
+   "status": "new",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "src_link": "https://www.tiktok.com/t/ZTPTStPMT/",
+   "src_commit": "",
+   "bars": null,
+   "src_s": 60.0,
+   "raw_win": [
+    13.81,
+    60.03
+   ],
+   "tag": "",
+   "campaign": "",
+   "title": "Nick strikes again 💀 #gta6 #grandtheftauto6 #nickeh30 #edit  @ 0:33",
+   "created": "2026-11-30T16:05:13Z",
+   "found": "2026-11-30T16:05:13Z",
+   "twitch": "",
+   "transcript": "Oh my god, that's so funny What did you just wait wait wait wait wait what did you just say? I know you didn't just curse We haven't learned our lesson yet They carry you real quick. I'm gonna take care of you real quick You don't curse on my family friendly stream all right",
+   "seconds": 24,
+   "moment": {
+    "start": 33.81,
+    "end": 58.21,
+    "score": 8.2,
+    "reasons": [
+     "hype words",
+     "fast talking"
+    ],
+    "ai_score": 7.0
+   },
+   "cam_v": 6,
+   "hook": "",
+   "hook_kind": "ai",
+   "viral": 70,
+   "viral_verdict": "post",
+   "viral_why": "hype words, fast talking",
+   "cam": "0.0000,0.1920,0.3921,0.4039",
+   "cam_q": "owner",
+   "layout": "split",
+   "style": {
+    "box": "white",
+    "cam": "small",
+    "hooklen": "tiny",
+    "punch": "off",
+    "pbar": "on",
+    "cap": "question"
+   },
+   "span": [
+    23.8,
+    60.0
+   ],
+   "avail": [
+    13.81,
+    60.03
+   ],
+   "avail_max": [
+    0.0,
+    60.0
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cap_q": "Would you have let that NPC slide or taken care of them too?",
+   "hook_variant": "lowcaps",
+   "irl_x": -1,
+   "hd_cam": "0.0000,0.1920,0.3921,0.4039",
+   "cap_cut": 0.143,
+   "cam_used": "0.0000,0.1920,0.3921,0.4039",
+   "layout_used": "full",
+   "peak_at": 11.0,
+   "peak_src": 44.81,
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "42260c5ec3",
+   "final_s": 36,
+   "rendered": 1796063455,
+   "raw_asset": {
+    "name": "upmx3gkymz_1_d6520d6a38.mp4",
+    "key": "d6520d6a38",
+    "size": 69574329
+   },
+   "wide": {
+    "k": "q2-13.81-46.2-69574329",
+    "t0": 13.81,
+    "t1": 60.03
+   },
+   "ed": {
+    "k": "6a74267b",
+    "t0": 13.81,
+    "t1": 60.03,
+    "path": "v/ed/upmx3gkymz_1_6a74267b.mp4"
+   },
+   "user_layout": {
+    "mode": "full",
+    "v": 2,
+    "hook_y": 0.639,
+    "hook_style": "outline",
+    "span": [
+     23.8,
+     60.0
+    ]
+   },
+   "hook_short_tried": true,
+   "clean_v": "93e10686d6",
+   "quick_at": 1796059308,
+   "plain": true,
+   "no_hook": true,
+   "final_hash": "42260c5ec3"
+  },
+  "upmx3gkymz_2": {
+   "status": "new",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "src_link": "https://www.tiktok.com/t/ZTPTStPMT/",
+   "src_commit": "",
+   "bars": null,
+   "src_s": 60.0,
+   "raw_win": [
+    0.0,
+    30.2
+   ],
+   "tag": "",
+   "campaign": "",
+   "title": "Nick strikes again 💀 #gta6 #grandtheftauto6 #nickeh30 #edit  @ 0:00",
+   "created": "2026-11-30T16:05:13Z",
+   "found": "2026-11-30T16:05:13Z",
+   "twitch": "",
+   "transcript": "Oh wow, they got a bridge here guys. This is sick What sounds like Santa?",
+   "seconds": 10,
+   "moment": {
+    "start": 0.0,
+    "end": 10.2,
+    "score": 2.57,
+    "reasons": [],
+    "ai_score": 2.0
+   },
+   "cam_v": 6,
+   "hook": "",
+   "hook_kind": "ai",
+   "viral": 20,
+   "viral_verdict": "skip",
+   "viral_why": "",
+   "cam": "0.0000,0.1920,0.3921,0.4039",
+   "cam_q": "owner",
+   "layout": "split",
+   "react": false,
+   "style": {
+    "box": "white",
+    "cam": "medium",
+    "hooklen": "tiny",
+    "punch": "off",
+    "pbar": "off",
+    "cap": "short"
+   },
+   "span": [
+    0.0,
+    23.2
+   ],
+   "avail": [
+    0.0,
+    30.2
+   ],
+   "avail_max": [
+    0.0,
+    60.0
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cap_q": "Have you explored this bridge area in GTA 6 yet?",
+   "hook_variant": "vibe",
+   "irl_x": -1,
+   "hd_cam": "0.0000,0.2158,0.3395,0.3106",
+   "cap_cut": 0.0,
+   "cam_used": "0.0000,0.1920,0.3921,0.4039",
+   "layout_used": "full",
+   "peak_at": 9.0,
+   "peak_src": 9.0,
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "42260c5ec3",
+   "final_s": 23,
+   "rendered": 1796065639,
+   "raw_asset": {
+    "name": "upmx3gkymz_2_d36140fe90.mp4",
+    "key": "d36140fe90",
+    "size": 58667328
+   },
+   "wide": {
+    "k": "q2-0.00-30.2-58667328",
+    "t0": 0.0,
+    "t1": 30.2
+   },
+   "ed": {
+    "k": "2a34a0ad",
+    "t0": 0.0,
+    "t1": 30.2,
+    "path": "v/ed/upmx3gkymz_2_2a34a0ad.mp4"
+   },
+   "user_layout": {
+    "mode": "full",
+    "v": 2,
+    "hook_style": "white",
+    "span": [
+     0.0,
+     23.2
+    ]
+   },
+   "quick_at": 1796065667,
+   "plain": true,
+   "no_hook": true,
+   "final_hash": "42260c5ec3",
+   "clean_v": "93e10686d6"
+  },
+  "upmx3gualt_1": {
+   "status": "new",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "src_link": "https://www.tiktok.com/t/ZPN98Hbg8/",
+   "src_commit": "",
+   "bars": null,
+   "src_s": 35.3,
+   "raw_win": [
+    0.0,
+    35.3
+   ],
+   "tag": "",
+   "campaign": "",
+   "title": "What do you mean \"sike\"??😭 #nickeh30 #neverbackdown #foryoup @ 0:05",
+   "created": "2026-11-30T16:13:43Z",
+   "found": "2026-11-30T16:13:43Z",
+   "twitch": "",
+   "transcript": "Okay. You're an actor!",
+   "seconds": 24,
+   "moment": {
+    "start": 5.74,
+    "end": 30.0,
+    "score": 3.37,
+    "reasons": [
+     "hype words",
+     "action on screen",
+     "fast talking"
+    ]
+   },
+   "cam_v": 6,
+   "hook": "",
+   "hook_auto": true,
+   "hook_kind": "transcript",
+   "cam": "0.0000,0.0000,0.3428,0.3320",
+   "cam_q": "owner1",
+   "layout": "split",
+   "style": {
+    "box": "white",
+    "cam": "medium",
+    "hooklen": "story",
+    "punch": "off",
+    "pbar": "on",
+    "cap": "question"
+   },
+   "span": [
+    0.0,
+    35.3
+   ],
+   "avail": [
+    0.0,
+    35.3
+   ],
+   "avail_max": [
+    0.0,
+    35.3
+   ],
+   "irl_x": -1,
+   "hd_cam": "0.0000,0.0000,0.3428,0.3320",
+   "cap_cut": 0.086,
+   "cam_used": "0.0000,0.0000,0.3428,0.3320",
+   "layout_used": "full",
+   "peak_at": 12.0,
+   "peak_src": 17.74,
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "ba7fd67c21",
+   "final_s": 35,
+   "rendered": 1796063677,
+   "raw_asset": {
+    "name": "upmx3gualt_1_211631686c.mp4",
+    "key": "211631686c",
+    "size": 47043705
+   },
+   "wide": {
+    "k": "q2-0.00-35.3-47043705",
+    "t0": 0.0,
+    "t1": 35.3
+   },
+   "ed": {
+    "k": "a3874247",
+    "t0": 0.0,
+    "t1": 35.3,
+    "path": "v/ed/upmx3gualt_1_a3874247.mp4"
+   },
+   "user_layout": {
+    "mode": "full",
+    "v": 2,
+    "hook_style": "white",
+    "span": [
+     0.0,
+     35.3
+    ]
+   },
+   "quick_at": 1796056035,
+   "viral": 15,
+   "viral_why": "Lacks context and streamer identity, making it unengaging for viewers",
+   "viral_verdict": "skip",
+   "pic_ok": true,
+   "in_game": true,
+   "clean_v": "32c3311069",
+   "plain": true,
+   "no_hook": true,
+   "final_hash": "ba7fd67c21"
+  },
+  "upmx4p161k_1": {
+   "status": "new",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "src_link": "https://www.tiktok.com/t/ZTPKNjHuk/",
+   "src_commit": "",
+   "bars": null,
+   "src_s": 69.3,
+   "raw_win": [
+    0.0,
+    69.28
+   ],
+   "tag": "",
+   "campaign": "",
+   "title": "Nick has truly lost it 😭🙏 #gta6 #grandtheftauto6 #nickeh30 #",
+   "created": "2026-12-01T12:49:42Z",
+   "found": "2026-12-01T12:49:42Z",
+   "twitch": "",
+   "transcript": "",
+   "seconds": 69,
+   "moment": {
+    "start": 0.0,
+    "end": 69.28333333333333,
+    "score": 1.0,
+    "reasons": [
+     "your whole video"
+    ]
+   },
+   "cam_v": 6,
+   "full": true,
+   "hook": "",
+   "no_hook": true,
+   "hook_kind": "user",
+   "hook_by_user": true,
+   "plain": true,
+   "cam": "0.0000,0.1916,0.3746,0.4012",
+   "cam_q": "owner1",
+   "layout": "full",
+   "span": [
+    0.0,
+    69.28
+   ],
+   "avail": [
+    0.0,
+    69.28
+   ],
+   "avail_max": [
+    0.0,
+    69.3
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cam_used": "0.0000,0.1916,0.3746,0.4012",
+   "layout_used": "full",
+   "view_ok": true,
+   "view_why": "",
+   "final_hash": "dad6c9f9ea",
+   "final_v": "dad6c9f9ea",
+   "final_s": 69,
+   "clean_v": "0663299098",
+   "rendered": 1796129707,
+   "raw_asset": {
+    "name": "upmx4p161k_1_6ff2164fa0.mp4",
+    "key": "6ff2164fa0",
+    "size": 66354329
+   },
+   "wide": {
+    "k": "q2-0.00-69.3-66354329",
+    "t0": 0.0,
+    "t1": 69.28
+   },
+   "ed": {
+    "k": "cf1c05f4",
+    "t0": 0.0,
+    "t1": 69.28,
+    "path": "v/ed/upmx4p161k_1_cf1c05f4.mp4"
+   },
+   "viral": 88,
+   "viral_why": "High drama and emotional breakdown from a major streamer creates curiosity",
+   "viral_verdict": "post"
+  },
+  "upmx4p7x8r_1": {
+   "status": "new",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "src_link": "https://www.tiktok.com/t/ZPNQeTN9r/",
+   "src_commit": "",
+   "bars": null,
+   "src_s": 25.7,
+   "raw_win": [
+    0.0,
+    25.67
+   ],
+   "tag": "",
+   "campaign": "",
+   "title": "NickEh30 needs to be stopped… #nickeh30 #nickeh30clips #gta ",
+   "created": "2026-12-01T12:57:42Z",
+   "found": "2026-12-01T12:57:42Z",
+   "twitch": "",
+   "transcript": "Wait, that's a fresh new bike Hey girl",
+   "seconds": 26,
+   "moment": {
+    "start": 0.0,
+    "end": 25.666666666666668,
+    "score": 1.0,
+    "reasons": [
+     "finished clip"
+    ]
+   },
+   "cam_v": 6,
+   "cam": "0,0,1,1",
+   "cam_q": "none",
+   "layout": "fill",
+   "raw_asset": {
+    "name": "upmx4p7x8r_1_cfbfc3f06f.mp4",
+    "key": "cfbfc3f06f",
+    "size": 39111810
+   },
+   "viral": 75,
+   "viral_why": "Funny interaction with an NPC and a vehicle theft is relatable",
+   "viral_verdict": "post",
+   "hook": "",
+   "hook_kind": "user",
+   "span": [
+    0.0,
+    25.67
+   ],
+   "avail": [
+    0.0,
+    25.67
+   ],
+   "avail_max": [
+    0.0,
+    25.7
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cap_q": "Would you have taken the bike or kept walking in GTA 6?",
+   "hook_variant": "lowcaps",
+   "cam_used": "0,0,1,1",
+   "layout_used": "fill",
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "6575ed0ce5",
+   "final_s": 26,
+   "clean_v": "0dcb33f05a",
+   "rendered": 1796131565,
+   "plain": true,
+   "full": true,
+   "no_hook": true,
+   "hook_by_user": true,
+   "final_hash": "6575ed0ce5",
+   "wide": {
+    "k": "q2-0.00-25.7-39111810",
+    "t0": 0.0,
+    "t1": 25.67
+   },
+   "ed": {
+    "k": "334e00ea",
+    "t0": 0.0,
+    "t1": 25.67,
+    "path": "v/ed/upmx4p7x8r_1_334e00ea.mp4"
+   }
+  },
+  "upmx4pv0r1_1": {
+   "status": "new",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "src_link": "https://www.tiktok.com/t/ZTPKFrHxc/",
+   "src_commit": "",
+   "bars": null,
+   "src_s": 30.3,
+   "raw_win": [
+    0.0,
+    30.3
+   ],
+   "tag": "",
+   "campaign": "",
+   "title": "He had strings but now he’s free… #nickeh30 #nickeh30clips #",
+   "created": "2026-12-01T13:13:06Z",
+   "found": "2026-12-01T13:13:06Z",
+   "twitch": "",
+   "transcript": "",
+   "seconds": 30,
+   "moment": {
+    "start": 0.0,
+    "end": 30.3,
+    "score": 1.0,
+    "reasons": [
+     "your whole video"
+    ]
+   },
+   "cam_v": 6,
+   "full": true,
+   "hook": "",
+   "no_hook": true,
+   "hook_kind": "user",
+   "hook_by_user": true,
+   "plain": true,
+   "cam": "0.0000,0.0359,1.0000,0.5601",
+   "cam_q": "owner1",
+   "layout": "full",
+   "viral": 82,
+   "viral_why": "A dramatic character arc moment that feels like a cinematic payoff",
+   "viral_verdict": "post",
+   "span": [
+    0.0,
+    30.3
+   ],
+   "avail": [
+    0.0,
+    30.3
+   ],
+   "avail_max": [
+    0.0,
+    30.3
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cam_used": "0.0000,0.0359,1.0000,0.5601",
+   "layout_used": "full",
+   "view_ok": true,
+   "view_why": "",
+   "final_hash": "514568aec6",
+   "final_v": "514568aec6",
+   "final_s": 30,
+   "clean_v": "8738cec192",
+   "rendered": 1796131105,
+   "raw_asset": {
+    "name": "upmx4pv0r1_1_1e2976e050.mp4",
+    "key": "1e2976e050",
+    "size": 105294107
+   },
+   "wide": {
+    "k": "q2-0.00-30.3-105294107",
+    "t0": 0.0,
+    "t1": 30.3
+   },
+   "ed": {
+    "k": "5521113c",
+    "t0": 0.0,
+    "t1": 30.3,
+    "path": "v/ed/upmx4pv0r1_1_5521113c.mp4"
+   }
+  },
+  "upmx4sty7b_1": {
+   "status": "new",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "src_link": "https://www.tiktok.com/t/ZTPKMLDfC/",
+   "src_commit": "",
+   "bars": null,
+   "src_s": 60.0,
+   "raw_win": [
+    0.0,
+    60.0
+   ],
+   "tag": "",
+   "campaign": "",
+   "title": "Nick broke the game 💀 #gta6 #grandtheftauto6 #nickeh30 #edit",
+   "created": "2026-12-01T14:36:23Z",
+   "found": "2026-12-01T14:36:23Z",
+   "twitch": "",
+   "transcript": "",
+   "seconds": 60,
+   "moment": {
+    "start": 0.0,
+    "end": 60.0,
+    "score": 1.0,
+    "reasons": [
+     "your whole video"
+    ]
+   },
+   "cam_v": 6,
+   "full": true,
+   "hook": "",
+   "no_hook": true,
+   "hook_kind": "user",
+   "hook_by_user": true,
+   "plain": true,
+   "cam": "0.0000,0.1999,0.4040,0.4227",
+   "cam_q": "owner1",
+   "layout": "full",
+   "span": [
+    0.0,
+    60.0
+   ],
+   "avail": [
+    0.0,
+    60.0
+   ],
+   "avail_max": [
+    0.0,
+    60.0
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cam_used": "0.0000,0.1999,0.4040,0.4227",
+   "layout_used": "full",
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "e097f62dd6",
+   "final_s": 60,
+   "rendered": 1796142639,
+   "raw_asset": {
+    "name": "upmx4sty7b_1_7f02b6dec2.mp4",
+    "key": "7f02b6dec2",
+    "size": 64945316
+   },
+   "wide": {
+    "k": "q2-0.00-60.0-64945316",
+    "t0": 0.0,
+    "t1": 60.0
+   },
+   "ed": {
+    "k": "c8b8b2f1",
+    "t0": 0.0,
+    "t1": 60.0,
+    "path": "v/ed/upmx4sty7b_1_c8b8b2f1.mp4"
+   },
+   "user_layout": {
+    "mode": "full",
+    "v": 2,
+    "hook_style": "white"
+   },
+   "viral": 42,
+   "viral_why": "Missing transcript makes context unclear, but streamer name adds some appeal",
+   "viral_verdict": "skip",
+   "final_hash": "e097f62dd6",
+   "clean_v": "1e72126b03"
+  },
+  "upmx51ykro_1": {
+   "status": "new",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "src_link": "",
+   "src_commit": "6affac5643da5551530aa90434070d0121441d6e",
+   "bars": [
+    262,
+    0,
+    2380,
+    1320
+   ],
+   "src_s": 182.5,
+   "raw_win": [
+    0.0,
+    182.53
+   ],
+   "tag": "",
+   "campaign": "",
+   "title": "ScreenRecording_12-01-2026 13-10-59_1",
+   "created": "2026-12-01T18:55:21Z",
+   "found": "2026-12-01T18:55:21Z",
+   "twitch": "",
+   "transcript": "",
+   "seconds": 183,
+   "moment": {
+    "start": 0.0,
+    "end": 182.52833333333334,
+    "score": 1.0,
+    "reasons": [
+     "your whole video"
+    ]
+   },
+   "cam_v": 6,
+   "full": true,
+   "hook": "",
+   "no_hook": true,
+   "hook_kind": "user",
+   "hook_by_user": true,
+   "plain": true,
+   "cam": "0.0000,0.1878,0.2492,0.4352",
+   "cam_q": "owner1",
+   "layout": "full",
+   "span": [
+    0.0,
+    182.53
+   ],
+   "avail": [
+    0.0,
+    182.53
+   ],
+   "avail_max": [
+    0.0,
+    182.5
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cam_used": "0.0000,0.1878,0.2492,0.4352",
+   "layout_used": "full",
+   "view_ok": false,
+   "view_why": "the picture is black / too dark",
+   "final_v": "ec2dcfd35d",
+   "final_s": 183,
+   "rendered": 1796153276,
+   "raw_asset": {
+    "name": "upmx51ykro_1_a54605a080.mp4",
+    "key": "a54605a080",
+    "size": 436820417
+   },
+   "wide": {
+    "k": "q2-0.00-182.5-436820417",
+    "t0": 0.0,
+    "t1": 182.53
+   },
+   "ed": {
+    "k": "bd9cadb5",
+    "t0": 0.0,
+    "t1": 182.53,
+    "path": "v/ed/upmx51ykro_1_bd9cadb5.mp4"
+   },
+   "viral": 0,
+   "viral_why": "Nothing happens in this clip, it is a long empty recording",
+   "viral_verdict": "skip",
+   "quick_at": 1796187265,
+   "user_layout": {
+    "mode": "split",
+    "v": 2,
+    "cam": "0.0000,0.1878,0.2492,0.4352",
+    "pan": -0.119,
+    "top_h": 768.0,
+    "hook_style": "white"
+   },
+   "final_hash": "ec2dcfd35d",
+   "clean_v": "253b576400"
+  },
+  "upmx52tnec_1": {
+   "status": "new",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "src_link": "https://www.tiktok.com/t/ZTPKt2tfp/",
+   "src_commit": "",
+   "bars": null,
+   "src_s": 25.7,
+   "raw_win": [
+    0.0,
+    25.65
+   ],
+   "tag": "",
+   "campaign": "",
+   "title": "NickEh30 shows his true colors 💔 #gta6 #nickeh30 #gta6edit #",
+   "created": "2026-12-01T19:15:23Z",
+   "found": "2026-12-01T19:15:23Z",
+   "twitch": "",
+   "transcript": "",
+   "seconds": 26,
+   "moment": {
+    "start": 0.0,
+    "end": 25.65065065065065,
+    "score": 1.0,
+    "reasons": [
+     "your whole video"
+    ]
+   },
+   "cam_v": 6,
+   "full": true,
+   "hook": "",
+   "no_hook": true,
+   "hook_kind": "user",
+   "hook_by_user": true,
+   "plain": true,
+   "cam": "0,0,1,1",
+   "cam_q": "none",
+   "layout": "full",
+   "viral": 45,
+   "viral_why": "Clear streamer focus but lacks a specific event hook",
+   "viral_verdict": "maybe",
+   "span": [
+    0.0,
+    25.65
+   ],
+   "avail": [
+    0.0,
+    25.65
+   ],
+   "avail_max": [
+    0.0,
+    25.7
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cam_used": "0,0,1,1",
+   "layout_used": "full",
+   "view_ok": true,
+   "view_why": "",
+   "final_hash": "414faccb7a",
+   "final_v": "414faccb7a",
+   "final_s": 26,
+   "clean_v": "6a04ea2544",
+   "rendered": 1796152705,
+   "raw_asset": {
+    "name": "upmx52tnec_1_4f35606bc9.mp4",
+    "key": "4f35606bc9",
+    "size": 52436823
+   },
+   "wide": {
+    "k": "q2-0.00-25.7-52436823",
+    "t0": 0.0,
+    "t1": 25.65
+   },
+   "ed": {
+    "k": "723145b6",
+    "t0": 0.0,
+    "t1": 25.65,
+    "path": "v/ed/upmx52tnec_1_723145b6.mp4"
+   }
+  },
+  "upmx52rujw_1": {
+   "status": "new",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "src_link": "https://www.tiktok.com/t/ZTPKtLp5e/",
+   "src_commit": "",
+   "bars": null,
+   "src_s": 25.7,
+   "raw_win": [
+    0.0,
+    25.65
+   ],
+   "tag": "",
+   "campaign": "",
+   "title": "Nick has to be stopped🙏😭 #gta6 #grandtheftauto6 #nickeh30 #e",
+   "created": "2026-12-01T19:15:23Z",
+   "found": "2026-12-01T19:15:23Z",
+   "twitch": "",
+   "transcript": "",
+   "seconds": 26,
+   "moment": {
+    "start": 0.0,
+    "end": 25.65065065065065,
+    "score": 1.0,
+    "reasons": [
+     "your whole video"
+    ]
+   },
+   "cam_v": 6,
+   "full": true,
+   "hook": "",
+   "no_hook": true,
+   "hook_kind": "user",
+   "hook_by_user": true,
+   "plain": true,
+   "cam": "0,0,1,1",
+   "cam_q": "none",
+   "layout": "full",
+   "viral": 40,
+   "viral_why": "Vague title makes it hard to identify a specific viral moment",
+   "viral_verdict": "skip",
+   "span": [
+    0.0,
+    25.65
+   ],
+   "avail": [
+    0.0,
+    25.65
+   ],
+   "avail_max": [
+    0.0,
+    25.7
+   ],
+   "cam_used": "0,0,1,1",
+   "layout_used": "full",
+   "view_ok": true,
+   "view_why": "",
+   "final_hash": "414faccb7a",
+   "final_v": "414faccb7a",
+   "final_s": 26,
+   "clean_v": "6a04ea2544",
+   "rendered": 1796152725,
+   "pic_ok": true,
+   "raw_asset": {
+    "name": "upmx52rujw_1_0555ec24c4.mp4",
+    "key": "0555ec24c4",
+    "size": 52436823
+   },
+   "wide": {
+    "k": "q2-0.00-25.7-52436823",
+    "t0": 0.0,
+    "t1": 25.65
+   },
+   "ed": {
+    "k": "723145b6",
+    "t0": 0.0,
+    "t1": 25.65,
+    "path": "v/ed/upmx52rujw_1_723145b6.mp4"
+   }
+  },
+  "upmx5b19p8_1": {
+   "status": "new",
+   "source": "upload",
+   "streamer": "",
+   "login": "",
+   "src_link": "https://www.tiktok.com/t/ZTPEYDD4U/",
+   "src_commit": "",
+   "bars": null,
+   "src_s": 19.4,
+   "raw_win": [
+    0.0,
+    19.36
+   ],
+   "tag": "",
+   "campaign": "",
+   "title": "Nickeh30 situation is getting worse… #nickeh30 #gta6",
+   "created": "2026-12-01T23:05:43Z",
+   "found": "2026-12-01T23:05:43Z",
+   "twitch": "",
+   "transcript": "",
+   "seconds": 19,
+   "moment": {
+    "start": 0.0,
+    "end": 19.36,
+    "score": 1.0,
+    "reasons": [
+     "your whole video"
+    ]
+   },
+   "cam_v": 6,
+   "full": true,
+   "hook": "",
+   "no_hook": true,
+   "hook_kind": "user",
+   "hook_by_user": true,
+   "plain": true,
+   "cam": "0.0655,0.0585,0.8571,0.8715",
+   "cam_q": "owner1",
+   "layout": "full",
+   "span": [
+    0.0,
+    19.36
+   ],
+   "avail": [
+    0.0,
+    19.36
+   ],
+   "avail_max": [
+    0.0,
+    19.4
+   ],
+   "pic_ok": true,
+   "cam_used": "0.0655,0.0585,0.8571,0.8715",
+   "layout_used": "full",
+   "view_ok": true,
+   "view_why": "",
+   "final_hash": "cebdfac2a4",
+   "final_v": "cebdfac2a4",
+   "final_s": 19,
+   "clean_v": "bd1eb6c7f5",
+   "rendered": 1796166415,
+   "raw_asset": {
+    "name": "upmx5b19p8_1_c01aa6d448.mp4",
+    "key": "c01aa6d448",
+    "size": 10365636
+   },
+   "wide": {
+    "k": "q2-0.00-19.4-10365636",
+    "t0": 0.0,
+    "t1": 19.36
+   },
+   "ed": {
+    "k": "478d4d73",
+    "t0": 0.0,
+    "t1": 19.36,
+    "path": "v/ed/upmx5b19p8_1_478d4d73.mp4"
+   },
+   "viral": 8,
+   "viral_why": "Low score because nothing happens in the transcript or blank clip",
+   "viral_verdict": "skip"
+  }
+ },
+ "redo_wholebox_v": 1,
+ "redo_natural_cam_v": 1,
+ "upload_fill_v": 1,
+ "upload_name_v": 1,
+ "parts_plain_v": 1,
+ "ufo_nohook_v": 1,
+ "mine_cam_redo_v": 3,
+ "mine_hook_fix_v": 4,
+ "mine_timing_v": 1,
+ "safe_view_v": 2,
+ "wide_v": 1,
+ "revive_edited_v": 1,
+ "kai_duo_v": 1,
+ "band_recheck_v": 2,
+ "react_fill_v": 4,
+ "usual_cam_v": 3,
+ "react_cam_v": 1,
+ "ronaldo_cam_v": 1,
+ "not_game_v": 1,
+ "caps_v": 1,
+ "subs_off_v": 2,
+ "mine_view_fix_v": 1,
+ "cutout_redo_v": 1,
+ "big_only_v": 1,
+ "short_redo_v": 2,
+ "kai_chat_v": 1,
+ "nick_cam_v": 1,
+ "nocam_revive_v": 1,
+ "quality_revive_v": 2,
+ "redo_camonly_v": 1,
+ "redo_captions_v": 1,
+ "redo_kaichat_v": 6,
+ "redo_vodhq_v": 1,
+ "redo_wholecam_v": 1,
+ "redo_hd_v": 1,
+ "redo_face_v2": 1,
+ "redo_face_v": 1,
+ "redo_vision_v": 1,
+ "redo_hookfit_v": 1,
+ "redo_kai_v2": 1,
+ "redo_all_v": 1,
+ "redo_kai_lacy_v": 1,
+ "restored_v": 1,
+ "rehook_v": 1,
+ "shrink_v": 1,
+ "ai_status": "ok",
+ "ai_checked": "2026-12-02T12:51:09Z",
+ "plain_mine_v": 4
+}

@@ -1,0 +1,24 @@
+[12:51:27Z] quick edit applied: upmx51ykro_1
+[12:51:27Z] hook learner: 2 lessons from 96 videos, style weights {'formula': 0.077, 'news': 0.07, 'quote': 0.07, 'question': 0.07, 'vibe': 0.641, 'lowcaps': 0.073}
+[12:51:36Z] AI models answering now: gemini-3.1-flash-lite, gemini-3-flash-preview
+[12:51:36Z] AI scoring: gemini-3.1-flash-lite: HTTP 503 {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+[12:51:38Z] AI scoring: 1 clips rated (ok)
+[12:51:43Z] got your clip's footage from the saved copy (fast): upmx3eiain_1
+[12:51:48Z] got your clip's footage from the saved copy (fast): upmx4p161k_1
+[12:51:51Z] got your clip's footage from the saved copy (fast): upmx4pv0r1_1
+[12:51:54Z] got your clip's footage from the saved copy (fast): upmx3hh0cp_1
+[12:51:56Z] got your clip's footage from the saved copy (fast): upmx3eiain_3
+[12:51:57Z] got your clip's footage from the saved copy (fast): upmx4p7x8r_1
+[12:52:01Z] got your clip's footage from the saved copy (fast): upmx3eiain_4
+[12:52:02Z] got your clip's footage from the saved copy (fast): upmx3gkymz_1
+[12:52:06Z] got your clip's footage from the saved copy (fast): upmx52tnec_1
+[12:52:08Z] got your clip's footage from the saved copy (fast): upmx4sty7b_1
+[12:52:10Z] got your clip's footage from the saved copy (fast): upmx52rujw_1
+[12:52:12Z] got your clip's footage from the saved copy (fast): upmx3gkymz_2
+[12:52:14Z] got your clip's footage from the saved copy (fast): upmx3gualt_1
+[12:52:14Z] got your clip's footage from the saved copy (fast): upmx5b19p8_1
+[12:52:26Z] got your clip's footage from the saved copy (fast): upmx51ykro_1
+[12:52:31Z] queue: 16 ready (16 with final video)
