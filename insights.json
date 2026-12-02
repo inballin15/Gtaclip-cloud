@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02T00:22:01Z",
+ "updated": "2026-12-02T02:25:00Z",
  "videos": 92,
  "v": 5,
  "findings": [
   {
    "feature": "streamer",
    "value": "xQc",
-   "x": 12.06,
+   "x": 12.04,
    "n": 3
   },
   {
@@ -60,7 +60,7 @@
   {
    "feature": "emotion word",
    "value": "LOSES IT",
-   "x": 2.34,
+   "x": 2.36,
    "n": 3
   },
   {
@@ -90,7 +90,7 @@
   {
    "feature": "posted",
    "value": "morning (7-11)",
-   "x": 1.95,
+   "x": 1.96,
    "n": 16
   },
   {
@@ -126,7 +126,7 @@
   {
    "feature": "CAPS words",
    "value": "0-1",
-   "x": 1.68,
+   "x": 1.69,
    "n": 50
   },
   {
@@ -178,8 +178,8 @@
    "on": 0.622
   },
   "pbar": {
-   "off": 0.495,
-   "on": 0.505
+   "off": 0.494,
+   "on": 0.506
   },
   "cap": {
    "plain": 0.459,
@@ -193,11 +193,11 @@
  "top": [
   {
    "hook": "IShowSpeed lost it after staying awake for 3 days playing GTA 6",
-   "views": 2567
+   "views": 2569
   },
   {
    "hook": "Nick eh 30 records guy getting eaten by a bear in GTA 6",
-   "views": 2277
+   "views": 2517
   },
   {
    "hook": "xQc was SHOCKED saying GTA 6 is a 7.8 without Verya on PC",
