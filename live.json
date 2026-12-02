@@ -1,6 +1,6 @@
 {
  "insights": {
-  "updated": "2026-12-02T14:36:31Z",
+  "updated": "2026-12-02T16:38:16Z",
   "videos": 96,
   "v": 5,
   "findings": [
@@ -25,7 +25,7 @@
    {
     "feature": "hook length",
     "value": "long (90+)",
-    "x": 0.22,
+    "x": 0.21,
     "n": 4
    },
    {
@@ -35,16 +35,16 @@
     "n": 12
    },
    {
+    "feature": "hook style",
+    "value": "question",
+    "x": 0.31,
+    "n": 3
+   },
+   {
     "feature": "emotion word",
     "value": "STUNNED",
     "x": 0.32,
     "n": 6
-   },
-   {
-    "feature": "hook style",
-    "value": "question",
-    "x": 0.32,
-    "n": 3
    },
    {
     "feature": "streamer",
@@ -171,8 +171,8 @@
     "medium": 0.649
    },
    "hooklen": {
-    "tiny": 0.172,
-    "story": 0.828
+    "tiny": 0.173,
+    "story": 0.827
    },
    "punch": {
     "off": 0.379,
@@ -194,7 +194,7 @@
   "top": [
    {
     "hook": "Nick eh 30 records guy getting eaten by a bear in GTA 6",
-    "views": 2902
+    "views": 2894
    },
    {
     "hook": "IShowSpeed lost it after staying awake for 3 days playing GTA 6",
@@ -202,11 +202,11 @@
    },
    {
     "hook": "xQc was SHOCKED saying GTA 6 is a 7.8 without Verya on PC",
-    "views": 1488
+    "views": 1489
    },
    {
     "hook": "No swear words tho",
-    "views": 1316
+    "views": 1372
    },
    {
     "hook": "Speed found him",
@@ -404,11 +404,11 @@
    }
   ]
  },
- "updated": "2026-12-02T16:32:53Z",
+ "updated": "2026-12-02T16:38:16Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
- "next_slot": "2026-12-02T16:37:00Z",
+ "next_slot": "2026-12-02T21:07:00Z",
  "up_next": null,
  "videos": [
   {
@@ -4831,6 +4831,8 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-12-02T16:32:53Z",
- "log": []
+ "stats_updated": "2026-12-02T16:38:16Z",
+ "log": [
+  "[16:38:18Z] hook learner: 96 videos, 2 lessons"
+ ]
 }
