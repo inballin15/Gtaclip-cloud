@@ -1,0 +1,23 @@
+name: grab footage (full-quality VOD pieces for hand-made edits)
+on:
+  workflow_dispatch:
+    inputs:
+      vod: { description: "Twitch VOD id", required: true }
+      ranges: { description: "start-end seconds, comma separated", required: true }
+permissions:
+  contents: write
+jobs:
+  grab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q -r requirements.txt
+      - run: python grab_footage.py "${{ inputs.vod }}" "${{ inputs.ranges }}"
+      - name: put the pieces on the raw-footage release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view raw-footage >/dev/null 2>&1 || gh release create raw-footage --prerelease --title "Raw footage for edits" --notes "Full-quality VOD pieces for hand-made edits. Removed when no longer needed."
+          gh release upload raw-footage grab/*.mp4 --clobber
