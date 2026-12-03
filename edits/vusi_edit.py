@@ -122,7 +122,7 @@ plan = [
     (9.80,  lambda d: shot(c(2), 6.0, d, "bw")),                    # blood + his face, going black & white
     (9.95,  lambda d: shot(GRAN, 33.35, d, "bw", whip=True)),        # the drop
     (11.47, lambda d: shot(GRAN, 33.5, d, "bw")),                    # "I'm trying to get her to the edge"
-    (13.30, lambda d: shot(GRAN, 41.95, d, "bw")),                   # over she goes
+    (13.30, lambda d: shot(GRAN, 43.55, d, "bw")),                   # over she goes: the throw over the rail at ~45.0 (Dec 3: was 41.95, missed it)
     (14.60, lambda d: shot(AIR, 17.4, d, "bw", lift=1.3)),                    # airport stampede
     (15.70, lambda d: shot(c(18), 0.0, d, "bw", lift=1.1)),                   # bodies in the car - "don't tell anyone!"
     (18.03, lambda d: shot(ROB, 10.3, d, "bw")),                              # Nick robs the cash store, shoots at the counter - "give me your money"                            # robbing the store - he shoots at the cashier
@@ -220,7 +220,7 @@ run("-i", AUDIO, "-i", "/tmp/claude-0/sep/music.wav", "-i", str(W / "voice.wav")
     "[bed][v]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95,loudnorm=I=-13:TP=-1.0:LRA=8,aresample=48000,asetpts=N/SR/TB,"
     f"atrim=0:{AEND:.3f},afade=t=out:st={AEND - 0.35:.3f}:d=0.35[a]",
     "-map", "[a]", "-t", f"{AEND:.3f}", "-c:a", "pcm_s16le", str(W / "audio.wav"))
-out = Path("/tmp/claude-0/v10/NickEh30_best_of_VUSI_edit_v6.mp4")
+out = Path("/tmp/claude-0/v10/NickEh30_best_of_VUSI_edit_v7.mp4")
 run(*ins, "-filter_complex", flt + f";[{last}]format=yuv420p[v]", "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-preset", "slow",
     "-crf", "15", "-profile:v", "high", "-r", "60", "-c:a", "aac", "-b:a", "256k", "-t", f"{AEND:.3f}", "-movflags", "+faststart", str(out))
 print("done", out)
