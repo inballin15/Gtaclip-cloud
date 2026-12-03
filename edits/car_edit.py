@@ -30,8 +30,14 @@ SHOTS = [
     ("IMG_5402", 6.0, 1.178, 1, 1.18, 1.08, 1, 1, 0, None),
     ("IMG_5396", 9.0, 2.135, 1, 1.06, 1.20, 1, 0, 0, "back."),
 ]
+SYNC = True  # v5: cuts land on the 808 hits (3-3-2 pattern), slow stabilized pans
 PANS = True  # v4: few long slow pans, car is the focus, stabilized
-if PANS:
+CUTS = [0, 1.846, 4.200, 5.379, 7.146, 8.912, 10.090, 11.856, 13.034, 14.58]
+SYNC_SHOTS = [("IMG_5404", 1.0), ("IMG_5402", 0.0), ("IMG_5396", 5.79), ("IMG_5396", 6.97),
+              ("IMG_5404", 3.5), ("IMG_5402", 3.8), ("IMG_5403", 0.5), ("IMG_5404", 6.5), ("IMG_5396", 10.5)]
+if SYNC:
+    SHOTS = [(c, st, CUTS[i+1]-CUTS[i], 1, 1.00, 1.03, 0, 0, 0, None) for i, (c, st) in enumerate(SYNC_SHOTS)]
+elif PANS:
     SHOTS = [
         ("IMG_5404", 1.0, 3.613, 1, 1.00, 1.02, 0, 0, 0, None),   # side pan wheel -> rear
         ("IMG_5396", 5.204, 1.766, 1, 1.00, 1.03, 0, 0, 0, None),  # dark rear, build
@@ -55,7 +61,7 @@ FPS = 30
 os.makedirs("seg", exist_ok=True)
 parts = []
 for i, (clip, st, dur, sp, z0, z1, punch, shake, flash, txt) in enumerate(SHOTS):
-    n = round(dur * FPS)
+    n = round(sum(x[2] for x in SHOTS[:i+1]) * FPS) - round(sum(x[2] for x in SHOTS[:i]) * FPS)
     z = f"({z0}+({z1}-{z0})*n/{max(n-1,1)})"
     if punch:
         z += "*(1+0.09*exp(-n/3))"
