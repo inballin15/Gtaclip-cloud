@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-03T09:19:49Z",
- "videos": 99,
+ "updated": "2026-12-03T11:20:37Z",
+ "videos": 101,
  "v": 5,
  "findings": [
   {
    "feature": "streamer",
    "value": "xQc",
-   "x": 11.22,
+   "x": 10.79,
    "n": 3
   },
   {
@@ -24,14 +24,20 @@
   {
    "feature": "hook length",
    "value": "long (90+)",
-   "x": 0.21,
+   "x": 0.19,
    "n": 4
   },
   {
    "feature": "streamer",
    "value": "Lacy",
-   "x": 0.27,
+   "x": 0.26,
    "n": 12
+  },
+  {
+   "feature": "streamer",
+   "value": "Clix",
+   "x": 0.3,
+   "n": 6
   },
   {
    "feature": "emotion word",
@@ -46,114 +52,109 @@
    "n": 3
   },
   {
-   "feature": "streamer",
-   "value": "Clix",
-   "x": 0.33,
-   "n": 6
-  },
-  {
    "feature": "CAPS words",
    "value": "4-6",
-   "x": 0.39,
+   "x": 0.38,
    "n": 6
-  },
-  {
-   "feature": "emotion word",
-   "value": "LOSES IT",
-   "x": 2.33,
-   "n": 3
   },
   {
    "feature": "style:hooklen",
    "value": "tiny",
-   "x": 0.44,
+   "x": 0.43,
    "n": 14
   },
   {
-   "feature": "posted",
-   "value": "morning (7-11)",
-   "x": 2.05,
-   "n": 20
-  },
-  {
-   "feature": "streamer",
-   "value": "Kai",
-   "x": 2.01,
-   "n": 3
-  },
-  {
-   "feature": "question",
-   "value": "yes",
-   "x": 1.95,
-   "n": 6
-  },
-  {
-   "feature": "streamer",
-   "value": "caseoh_",
-   "x": 1.95,
+   "feature": "emotion word",
+   "value": "LOSES IT",
+   "x": 2.31,
    "n": 3
   },
   {
    "feature": "CAPS words",
    "value": "2-3",
-   "x": 0.52,
+   "x": 0.5,
    "n": 36
+  },
+  {
+   "feature": "streamer",
+   "value": "Kai",
+   "x": 2.0,
+   "n": 3
+  },
+  {
+   "feature": "posted",
+   "value": "morning (7-11)",
+   "x": 1.94,
+   "n": 21
+  },
+  {
+   "feature": "streamer",
+   "value": "caseoh_",
+   "x": 1.94,
+   "n": 3
   },
   {
    "feature": "style:cam",
    "value": "medium",
-   "x": 0.53,
+   "x": 0.52,
    "n": 32
   },
   {
    "feature": "style:box",
    "value": "black",
-   "x": 0.54,
+   "x": 0.53,
    "n": 9
   },
   {
    "feature": "style:punch",
    "value": "off",
-   "x": 0.54,
+   "x": 0.53,
    "n": 14
   },
   {
-   "feature": "streamer",
-   "value": "IShowSpeed",
-   "x": 1.81,
-   "n": 12
+   "feature": "question",
+   "value": "yes",
+   "x": 1.87,
+   "n": 6
   },
   {
    "feature": "hook style",
    "value": "formula",
-   "x": 0.57,
+   "x": 0.56,
    "n": 19
+  },
+  {
+   "feature": "streamer",
+   "value": "IShowSpeed",
+   "x": 1.76,
+   "n": 12
   },
   {
    "feature": "CAPS words",
    "value": "0-1",
-   "x": 1.67,
-   "n": 57
+   "x": 1.68,
+   "n": 59
   },
   {
    "feature": "style:cam",
    "value": "small",
-   "x": 0.64,
+   "x": 0.62,
    "n": 13
   },
   {
    "feature": "streamer",
    "value": "?",
-   "x": 1.54,
-   "n": 31
+   "x": 1.59,
+   "n": 33
   }
  ],
  "guidance": [
   "AVOID: emotion word = STUNNED (0.31x views, 6 videos)",
-  "DO: question = yes (1.95x views, 6 videos)"
+  "DO: question = yes (1.87x views, 6 videos)",
+  "AVOID: emotion word = SHOCKED (0.79x views, 13 videos)"
  ],
  "weights": {
-  "formula": 0.077,
+  "formula": 0.076,
   "news": 0.07,
   "quote": 0.07,
   "question": 0.07,
@@ -162,20 +163,20 @@
  },
  "style_weights": {
   "box": {
-   "white": 0.75,
-   "black": 0.25
+   "white": 0.747,
+   "black": 0.253
   },
   "cam": {
-   "small": 0.35,
-   "medium": 0.65
+   "small": 0.351,
+   "medium": 0.649
   },
   "hooklen": {
-   "tiny": 0.173,
-   "story": 0.827
+   "tiny": 0.172,
+   "story": 0.828
   },
   "punch": {
-   "off": 0.38,
-   "on": 0.62
+   "off": 0.379,
+   "on": 0.621
   },
   "pbar": {
    "off": 0.486,
@@ -186,14 +187,14 @@
    "short": 0.54
   },
   "look": {
-   "classic": 0.453,
-   "cinematic": 0.547
+   "classic": 0.451,
+   "cinematic": 0.549
   }
  },
  "top": [
   {
    "hook": "Nick eh 30 records guy getting eaten by a bear in GTA 6",
-   "views": 3018
+   "views": 3019
   },
   {
    "hook": "IShowSpeed lost it after staying awake for 3 days playing GTA 6",
@@ -251,6 +252,16 @@
   }
  },
  "feed": [
+  {
+   "at": "2026-12-03T11:20:37Z",
+   "kind": "data",
+   "text": "judged 101 videos (was 99)"
+  },
+  {
+   "at": "2026-12-03T11:20:37Z",
+   "kind": "new",
+   "text": "AVOID: emotion word = SHOCKED (0.79x views, 13 videos)"
+  },
   {
    "at": "2026-12-03T09:19:49Z",
    "kind": "data",
@@ -390,16 +401,6 @@
    "at": "2026-11-27T16:19:10Z",
    "kind": "data",
    "text": "judged 70 videos (was 69)"
-  },
-  {
-   "at": "2026-11-27T14:16:43Z",
-   "kind": "data",
-   "text": "judged 69 videos (was 66)"
-  },
-  {
-   "at": "2026-11-27T14:16:43Z",
-   "kind": "shift",
-   "text": "pbar: off -> on"
   }
  ]
 }
