@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-03T11:20:37Z",
+ "updated": "2026-12-03T13:24:45Z",
  "videos": 101,
  "v": 5,
  "findings": [
   {
    "feature": "streamer",
    "value": "xQc",
-   "x": 10.79,
+   "x": 10.66,
    "n": 3
   },
   {
@@ -30,7 +30,7 @@
   {
    "feature": "streamer",
    "value": "Lacy",
-   "x": 0.26,
+   "x": 0.25,
    "n": 12
   },
   {
@@ -60,7 +60,7 @@
   {
    "feature": "style:hooklen",
    "value": "tiny",
-   "x": 0.43,
+   "x": 0.42,
    "n": 14
   },
   {
@@ -72,7 +72,7 @@
   {
    "feature": "CAPS words",
    "value": "2-3",
-   "x": 0.5,
+   "x": 0.49,
    "n": 36
   },
   {
@@ -82,10 +82,10 @@
    "n": 3
   },
   {
-   "feature": "posted",
-   "value": "morning (7-11)",
-   "x": 1.94,
-   "n": 21
+   "feature": "style:cam",
+   "value": "medium",
+   "x": 0.51,
+   "n": 32
   },
   {
    "feature": "streamer",
@@ -94,10 +94,10 @@
    "n": 3
   },
   {
-   "feature": "style:cam",
-   "value": "medium",
-   "x": 0.52,
-   "n": 32
+   "feature": "posted",
+   "value": "morning (7-11)",
+   "x": 1.91,
+   "n": 21
   },
   {
    "feature": "style:box",
@@ -114,7 +114,7 @@
   {
    "feature": "question",
    "value": "yes",
-   "x": 1.87,
+   "x": 1.85,
    "n": 6
   },
   {
@@ -126,57 +126,57 @@
   {
    "feature": "streamer",
    "value": "IShowSpeed",
-   "x": 1.76,
+   "x": 1.75,
    "n": 12
   },
   {
    "feature": "CAPS words",
    "value": "0-1",
-   "x": 1.68,
+   "x": 1.7,
    "n": 59
+  },
+  {
+   "feature": "streamer",
+   "value": "?",
+   "x": 1.62,
+   "n": 33
   },
   {
    "feature": "style:cam",
    "value": "small",
    "x": 0.62,
    "n": 13
-  },
-  {
-   "feature": "streamer",
-   "value": "?",
-   "x": 1.59,
-   "n": 33
   }
  ],
  "guidance": [
   "AVOID: emotion word = STUNNED (0.31x views, 6 videos)",
-  "DO: question = yes (1.87x views, 6 videos)",
-  "AVOID: emotion word = SHOCKED (0.79x views, 13 videos)"
+  "DO: question = yes (1.85x views, 6 videos)",
+  "AVOID: emotion word = SHOCKED (0.78x views, 13 videos)"
  ],
  "weights": {
   "formula": 0.076,
   "news": 0.07,
   "quote": 0.07,
   "question": 0.07,
-  "vibe": 0.642,
+  "vibe": 0.643,
   "lowcaps": 0.072
  },
  "style_weights": {
   "box": {
-   "white": 0.747,
-   "black": 0.253
+   "white": 0.746,
+   "black": 0.254
   },
   "cam": {
-   "small": 0.351,
-   "medium": 0.649
+   "small": 0.352,
+   "medium": 0.648
   },
   "hooklen": {
-   "tiny": 0.172,
-   "story": 0.828
+   "tiny": 0.171,
+   "story": 0.829
   },
   "punch": {
-   "off": 0.379,
-   "on": 0.621
+   "off": 0.378,
+   "on": 0.622
   },
   "pbar": {
    "off": 0.486,
@@ -187,8 +187,8 @@
    "short": 0.54
   },
   "look": {
-   "classic": 0.451,
-   "cinematic": 0.549
+   "classic": 0.45,
+   "cinematic": 0.55
   }
  },
  "top": [
@@ -202,7 +202,7 @@
   },
   {
    "hook": "xQc was SHOCKED saying GTA 6 is a 7.8 without Verya on PC",
-   "views": 1490
+   "views": 1492
   },
   {
    "hook": "No swear words tho",
