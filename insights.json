@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T03:02:25Z",
+ "updated": "2026-12-03T05:05:20Z",
  "videos": 98,
  "v": 5,
  "findings": [
@@ -34,16 +34,16 @@
    "n": 12
   },
   {
+   "feature": "hook style",
+   "value": "question",
+   "x": 0.31,
+   "n": 3
+  },
+  {
    "feature": "emotion word",
    "value": "STUNNED",
    "x": 0.32,
    "n": 6
-  },
-  {
-   "feature": "hook style",
-   "value": "question",
-   "x": 0.32,
-   "n": 3
   },
   {
    "feature": "streamer",
@@ -174,8 +174,8 @@
    "story": 0.827
   },
   "punch": {
-   "off": 0.379,
-   "on": 0.621
+   "off": 0.38,
+   "on": 0.62
   },
   "pbar": {
    "off": 0.486,
