@@ -67,18 +67,50 @@ def black(dur):
     return out, dur
 
 def outro(dur, tail=None):
+    """VUSI outro, Dec 3 v2: same idea (the word flicking through fonts) but finished: a white flash in, the word
+    punching from 112% to 100%, letter-spaced, a soft glow, a red/blue split on every font change, a tiny shake,
+    film grain, and a quick fade to black at the very end."""
     AUD.append((tail[0], tail[1], dur) if tail else (None, 0, dur))
     fonts = ["Anton-Regular.ttf", "Cardo-Bold.ttf", "Inter-Bold.otf", "Anton-Regular.ttf", "Inter-SemiBold.otf", "Cardo-Bold.ttf"]
-    k = max(1, int(round(dur / 0.25))); paths = []
-    for i in range(k):
-        im = Image.new("RGB", (1080, 1920), "black"); d = ImageDraw.Draw(im)
-        f = ImageFont.truetype(str(FONTS / fonts[i % len(fonts)]), 110)
-        tw = d.textlength("VUSI", font=f); d.text(((1080 - tw) / 2, 900), "VUSI", font=f, fill="white")
-        p = W / f"vusi{i}.png"; im.save(p); paths.append(p)
-    (W / "vusi.txt").write_text("".join(f"file '{p}'\nduration {dur / k:.4f}\n" for p in paths) + f"file '{paths[-1]}'\n")
+    import random
+    rnd = random.Random(7)
+    n = max(2, int(round(dur * 60))); swap = 0.18
+    (W / "vusi").mkdir(exist_ok=True)
+    def word(fi, size, track):
+        f = ImageFont.truetype(str(FONTS / fonts[fi % len(fonts)]), size)
+        ws = [f.getlength(ch) for ch in "VUSI"]; tw = sum(ws) + track * 3
+        bb = f.getbbox("VUSI"); th = bb[3] - bb[1]
+        im = Image.new("L", (int(tw) + 40, th + 60), 0); d = ImageDraw.Draw(im); x = 20
+        for ch, w_ in zip("VUSI", ws):
+            d.text((x, 30 - bb[1]), ch, font=f, fill=255); x += w_ + track
+        return im
+    for k in range(n):
+        t = k / 60; fi = int(t / swap); since = t - fi * swap
+        pop = 1 + 0.12 * max(0.0, 1 - t / 0.22) ** 2          # punch in
+        size = int(118 * pop)
+        m = word(fi, size, int(size * 0.16))
+        frame = Image.new("RGB", (1080, 1920), "black")
+        glow = m.filter(ImageFilter.GaussianBlur(18)).point(lambda v: int(v * 0.55))
+        sx, sy = (rnd.randint(-3, 3), rnd.randint(-3, 3)) if since < 0.05 else (0, 0)   # tiny shake on each change
+        cx, cy = (1080 - m.width) // 2 + sx, (1920 - m.height) // 2 + sy
+        split = 7 if since < 0.06 else 0                                              # red/blue split on each change
+        r = Image.new("L", (1080, 1920), 0); g_ = Image.new("L", (1080, 1920), 0); b_ = Image.new("L", (1080, 1920), 0)
+        for ch_img, dx in ((r, -split), (g_, 0), (b_, split)):
+            ch_img.paste(glow, (cx + dx, cy), glow); ch_img.paste(m, (cx + dx, cy), m)
+        frame = Image.merge("RGB", (r, g_, b_))
+        a = 1.0
+        if t < 0.07:
+            frame = Image.blend(Image.new("RGB", frame.size, "white"), frame, t / 0.07)   # white flash in
+        if t > dur - 0.2:
+            a = max(0.0, (dur - t) / 0.2)
+        if a < 1:
+            frame = Image.blend(Image.new("RGB", frame.size, "black"), frame, a)
+        frame.save(W / "vusi" / f"o{k:04d}.png")
     n_[0] += 1; out = W / f"s{n_[0]:02d}.mp4"
-    run("-f", "concat", "-safe", "0", "-i", str(W / "vusi.txt"), "-vf", "fps=60,format=yuv420p", "-t", f"{dur:.3f}", "-c:v", "libx264", "-crf", "12", str(out))
+    run("-framerate", "60", "-i", str(W / "vusi" / "o%04d.png"), "-vf", "noise=alls=5:allf=t,format=yuv420p",
+        "-t", f"{dur:.3f}", "-r", "60", "-c:v", "libx264", "-crf", "12", str(out))
     return out, dur
+
 
 WEB14 = (0.005, 0.16, 0.42)   # webcam on the 1440p (red shirt) streams
 WEB10 = (0.01, 0.185, 0.37)   # granny / bowling stream
@@ -133,6 +165,7 @@ def sub_png(text, name, size=50, max_w=900):
     im.alpha_composite(sh, (0, 2)); draw(ImageDraw.Draw(im), (255, 255, 255, 250))
     p = W / f"{name}.png"; im.save(p); return str(p)
 OUTRO_SRC = None
+CAP_END = 22.30   # Dec 3: captions stop where the outro starts (the WASTED shot, black, VUSI)
 events, t = [], 0.0
 OVR = {}
 for (src, t0, d) in AUD:
@@ -151,7 +184,7 @@ for (src, t0, d) in AUD:
             b = min(nxt, t + ch[-1][1] - t0 + 0.8, t + d)
             txt = " ".join(x[2] for x in ch).strip(" ,").replace("bitch", "b*tch").replace("killed them", "killed him")
             txt = re.sub(r"\s+I$", "", txt)   # no dangling last word ("edge I")
-            if src != OUTRO_SRC and b - a > 0.15 and a < 23.55: events.append((a, min(b, 23.55), txt))
+            if src != OUTRO_SRC and b - a > 0.15 and a < CAP_END - 0.2: events.append((a, min(b, CAP_END), txt))
     t += d
 ins, flt, last = ["-i", str(W / "video.mp4"), "-i", str(W / "audio.wav")], "", "0:v"
 for i, (a, b, txt) in enumerate(events):
@@ -181,11 +214,13 @@ run("-i", AUDIO, "-i", "/tmp/claude-0/sep/music.wav", "-i", str(W / "voice.wav")
     # song as is, except where his old lines are: there the clean music (gentle 0.25 s blends, so nothing drops out)
     f"[0:a]aresample=48000,volume='1-0.85*({g})':eval=frame,asetpts=N/SR/TB[s];"
     f"[1:a]aresample=48000,volume='1.6*({g})':eval=frame[m];"
-    "[s][m]amix=inputs=2:normalize=0,alimiter=limit=0.9,loudnorm=I=-14:TP=-2:LRA=7[bed];"
-    "[2:a]aresample=48000,highpass=f=90,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,dynaudnorm=f=150:g=7:p=0.9,volume=0.45[v];"
-    "[bed][v]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95,loudnorm=I=-13:TP=-1.0:LRA=8,aresample=48000[a]",
+    "[s][m]amix=inputs=2:normalize=0,alimiter=limit=0.9,loudnorm=I=-14:TP=-2:LRA=7,aresample=48000,asetpts=N/SR/TB[bed];"
+    "[2:a]aresample=48000,highpass=f=90,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,dynaudnorm=f=150:g=7:p=0.9,volume=0.45,asetpts=N/SR/TB[v];"
+    # Dec 3 fix: 'duration=first' after loudnorm ended the sound at 22.7 s (3 s early) - keep the longest, trim to the song
+    "[bed][v]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95,loudnorm=I=-13:TP=-1.0:LRA=8,aresample=48000,asetpts=N/SR/TB,"
+    f"atrim=0:{AEND:.3f},afade=t=out:st={AEND - 0.35:.3f}:d=0.35[a]",
     "-map", "[a]", "-t", f"{AEND:.3f}", "-c:a", "pcm_s16le", str(W / "audio.wav"))
-out = Path("/tmp/claude-0/v10/NickEh30_best_of_VUSI_edit_v5.mp4")
+out = Path("/tmp/claude-0/v10/NickEh30_best_of_VUSI_edit_v6.mp4")
 run(*ins, "-filter_complex", flt + f";[{last}]format=yuv420p[v]", "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-preset", "slow",
     "-crf", "15", "-profile:v", "high", "-r", "60", "-c:a", "aac", "-b:a", "256k", "-t", f"{AEND:.3f}", "-movflags", "+faststart", str(out))
 print("done", out)
