@@ -1,0 +1,28 @@
+name: separate audio (music without the voice, for hand-made edits)
+on:
+  workflow_dispatch:
+    inputs:
+      file: { description: "branch:path of the audio", required: true }
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q demucs soundfile imageio-ffmpeg
+      - name: separate
+        run: |
+          x="${{ inputs.file }}"; b="${x%%:*}"; p="${x#*:}"
+          git fetch -q --depth=1 origin "$b"; git show "FETCH_HEAD:$p" > in_audio
+          FF=$(python -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
+          "$FF" -v error -y -i in_audio -ac 2 -ar 44100 in.wav
+          python -m demucs --two-stems=vocals -n htdemucs -o sep in.wav
+          mkdir -p out && cp sep/htdemucs/in/no_vocals.wav out/music.wav && cp sep/htdemucs/in/vocals.wav out/voice.wav
+          git config user.name gtaclip-bot; git config user.email gtaclip-bot@users.noreply.github.com
+          git checkout -q --detach FETCH_HEAD; mkdir -p sep_out; cp out/*.wav sep_out/
+          git add -f sep_out/*.wav; git commit -qm "separated audio"; git push -q origin "HEAD:refs/heads/$b"
