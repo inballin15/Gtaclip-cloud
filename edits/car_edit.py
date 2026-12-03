@@ -30,7 +30,16 @@ SHOTS = [
     ("IMG_5402", 6.0, 1.178, 1, 1.18, 1.08, 1, 1, 0, None),
     ("IMG_5396", 9.0, 2.135, 1, 1.06, 1.20, 1, 0, 0, "back."),
 ]
-if CLEAN:
+PANS = True  # v4: few long slow pans, car is the focus, stabilized
+if PANS:
+    SHOTS = [
+        ("IMG_5404", 1.0, 3.613, 1, 1.00, 1.02, 0, 0, 0, None),   # side pan wheel -> rear
+        ("IMG_5396", 5.204, 1.766, 1, 1.00, 1.03, 0, 0, 0, None),  # dark rear, build
+        ("IMG_5396", 6.97, 3.533, 1, 1.03, 1.06, 0, 0, 0, None),   # drop: lights wake up
+        ("IMG_5402", 3.0, 2.355, 1, 1.00, 1.02, 0, 0, 0, None),    # front pan into grille
+        ("IMG_5403", 0.5, 3.313, 1, 1.00, 1.03, 0, 0, 0, None),    # front 3/4 pan, fade out
+    ]
+elif CLEAN:
     SHOTS = [
         ("IMG_5404", 2.0, 1.846, 1, 1.00, 1.04, 0, 0, 0, None),
         ("IMG_5402", 0.0, 1.767, 1, 1.00, 1.04, 0, 0, 0, None),
@@ -53,7 +62,15 @@ for i, (clip, st, dur, sp, z0, z1, punch, shake, flash, txt) in enumerate(SHOTS)
     blur = f",tmix=frames={round(sp)}" if sp >= 1.4 else ""
     sx = "+14*sin(n*2.1)*exp(-n/9)" if shake else ""
     sy = "+10*cos(n*1.7)*exp(-n/9)" if shake else ""
-    vf = (f"setpts=(PTS-STARTPTS)/{sp},scale=1080:1920:flags=lanczos{blur},fps={FPS},"
+    stab = ""
+    if PANS:
+        trf = f"seg/{i:02d}.trf"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(st), "-t", f"{dur*sp+0.2:.3f}",
+                        "-i", f"{RAW}/{clip}.mov", "-vf",
+                        f"scale=1080:1920,vidstabdetect=shakiness=6:accuracy=12:result={trf}",
+                        "-f", "null", "-"], check=True)
+        stab = f",vidstabtransform=input={trf}:smoothing=40:optzoom=1:interpol=bicubic"
+    vf = (f"setpts=(PTS-STARTPTS)/{sp},scale=1080:1920:flags=lanczos{stab}{blur},fps={FPS},"
           f"scale=w='trunc(1080*{z}/2)*2':h='trunc(1920*{z}/2)*2':eval=frame,"
           f"crop=1080:1920:x='(iw-1080)/2{sx}':y='(ih-1920)/2{sy}',{GRADE}")
     if txt:
