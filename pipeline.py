@@ -3394,6 +3394,14 @@ def main() -> None:
                 for k in ("final_hash", "clean_v", "final_v", "react_view", "react_by", "cam_used", "layout_used"):
                     c0.pop(k, None)
                 log(f"{cid0}: Kai is playing (a duo's webcam isn't a reaction) - re-made game-big")
+    if not MINE and st.get("cine_empty_v", 0) < 1:   # Dec 3: one time - cinematic edits made without a setup line
+        st["cine_empty_v"] = 1                          # (black bars, no text at all) are re-made classic with the hook
+        for c0 in clips.values():
+            s0 = c0.get("style")
+            if c0["status"] == "new" and isinstance(s0, dict) and s0.get("look") == "cinematic" \
+                    and c0.get("cine_v") == 1 and not (c0.get("cine") or {}).get("text") and not c0.get("user_layout"):
+                s0["look"] = "classic"
+                c0.pop("final_hash", None)
     if not MINE:   # Nov 30: the look test reaches clips already waiting - up to 6 re-made as cinematic per run
         n = 0
         for cid0, c0 in sorted(clips.items(), key=lambda kv: kv[1].get("found", ""), reverse=True):
@@ -4203,8 +4211,14 @@ def main() -> None:
                 if cine is None:
                     cine = cine_line(raw) or {}
                     c["cine"], c["cine_v"] = cine, 1
-                lay = "full"
-                log(f"cinematic edit for {cid}: '{cine.get('text', '')}'")
+                if cine.get("text"):
+                    lay = "full"
+                    log(f"cinematic edit for {cid}: '{cine.get('text', '')}'")
+                else:   # Dec 3: no setup line found -> a cinematic edit would be letterboxed gameplay with no text at all
+                    cine = None
+                    if isinstance(c.get("style"), dict):
+                        c["style"]["look"] = "classic"   # so the learner counts it as what was really made
+                    log(f"no setup line in {cid}: classic edit with the hook instead of a text-less cinematic one")
             except Exception as e:  # noqa: BLE001
                 cine = None
                 log(f"cinematic edit skipped for {cid}: {e}")
