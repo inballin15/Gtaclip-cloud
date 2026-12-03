@@ -1,5 +1,6 @@
 """RECIPE (Dec 3 2026) - the VUSI-style streamer edit Nicholas approved, kept so the next one is one short run.
-Steps: 1) Actions "best clips" (login, count, extra=branch:path of the reference audio, ids=exact clips) -> footage + word timings
+Quick rebuild: bash edits/vusi_setup.sh && python3 edits/vusi_edit.py  (inputs saved: raw-footage release, edit-audio branch, edits/data).
+Steps (a NEW edit): 1) Actions "best clips" (login, count, extra=branch:path of the reference audio, ids=exact clips) -> footage + word timings
 2) Actions "separate audio" on the reference audio -> music without the old voice lines
 3) edit the plan list (cut times = the reference video's cuts; each shot = source, start, look) and run this script.
 Rules he set: audio never drops out, whole facecam always visible, captions never on the VUSI outro, every shot holds the real action.
