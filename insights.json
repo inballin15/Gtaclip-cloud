@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-03T07:13:23Z",
- "videos": 98,
+ "updated": "2026-12-03T09:19:49Z",
+ "videos": 99,
  "v": 5,
  "findings": [
   {
    "feature": "streamer",
    "value": "xQc",
-   "x": 11.26,
+   "x": 11.22,
    "n": 3
   },
   {
@@ -34,16 +34,16 @@
    "n": 12
   },
   {
+   "feature": "emotion word",
+   "value": "STUNNED",
+   "x": 0.31,
+   "n": 6
+  },
+  {
    "feature": "hook style",
    "value": "question",
    "x": 0.31,
    "n": 3
-  },
-  {
-   "feature": "emotion word",
-   "value": "STUNNED",
-   "x": 0.32,
-   "n": 6
   },
   {
    "feature": "streamer",
@@ -60,7 +60,7 @@
   {
    "feature": "emotion word",
    "value": "LOSES IT",
-   "x": 2.34,
+   "x": 2.33,
    "n": 3
   },
   {
@@ -72,25 +72,25 @@
   {
    "feature": "posted",
    "value": "morning (7-11)",
-   "x": 2.1,
-   "n": 19
+   "x": 2.05,
+   "n": 20
   },
   {
    "feature": "streamer",
    "value": "Kai",
-   "x": 2.02,
+   "x": 2.01,
    "n": 3
   },
   {
    "feature": "question",
    "value": "yes",
-   "x": 1.96,
+   "x": 1.95,
    "n": 6
   },
   {
    "feature": "streamer",
    "value": "caseoh_",
-   "x": 1.96,
+   "x": 1.95,
    "n": 3
   },
   {
@@ -126,14 +126,14 @@
   {
    "feature": "hook style",
    "value": "formula",
-   "x": 0.58,
+   "x": 0.57,
    "n": 19
   },
   {
    "feature": "CAPS words",
    "value": "0-1",
-   "x": 1.68,
-   "n": 56
+   "x": 1.67,
+   "n": 57
   },
   {
    "feature": "style:cam",
@@ -144,13 +144,13 @@
   {
    "feature": "streamer",
    "value": "?",
-   "x": 1.55,
-   "n": 30
+   "x": 1.54,
+   "n": 31
   }
  ],
  "guidance": [
-  "AVOID: emotion word = STUNNED (0.32x views, 6 videos)",
-  "DO: question = yes (1.96x views, 6 videos)"
+  "AVOID: emotion word = STUNNED (0.31x views, 6 videos)",
+  "DO: question = yes (1.95x views, 6 videos)"
  ],
  "weights": {
   "formula": 0.077,
@@ -251,6 +251,11 @@
   }
  },
  "feed": [
+  {
+   "at": "2026-12-03T09:19:49Z",
+   "kind": "data",
+   "text": "judged 99 videos (was 98)"
+  },
   {
    "at": "2026-12-02T23:01:09Z",
    "kind": "data",
@@ -395,11 +400,6 @@
    "at": "2026-11-27T14:16:43Z",
    "kind": "shift",
    "text": "pbar: off -> on"
-  },
-  {
-   "at": "2026-11-27T12:13:44Z",
-   "kind": "data",
-   "text": "judged 66 videos (was 65)"
   }
  ]
 }
