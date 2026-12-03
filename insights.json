@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T13:24:45Z",
+ "updated": "2026-12-03T15:27:28Z",
  "videos": 101,
  "v": 5,
  "findings": [
@@ -167,16 +167,16 @@
    "black": 0.254
   },
   "cam": {
-   "small": 0.352,
-   "medium": 0.648
+   "small": 0.351,
+   "medium": 0.649
   },
   "hooklen": {
    "tiny": 0.171,
    "story": 0.829
   },
   "punch": {
-   "off": 0.378,
-   "on": 0.622
+   "off": 0.379,
+   "on": 0.621
   },
   "pbar": {
    "off": 0.486,
@@ -194,7 +194,7 @@
  "top": [
   {
    "hook": "Nick eh 30 records guy getting eaten by a bear in GTA 6",
-   "views": 3019
+   "views": 3022
   },
   {
    "hook": "IShowSpeed lost it after staying awake for 3 days playing GTA 6",
