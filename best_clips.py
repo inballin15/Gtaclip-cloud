@@ -1,0 +1,57 @@
+"""Best-of footage for hand-made edits (Dec 3): a streamer's most-watched GTA 6 Twitch clips of ALL time (not just
+recent ones), downloaded at full quality, with word timings for captions.
+Usage: python best_clips.py <login> <how many to download> [extra audio file to transcribe]
+Writes grab/clip_<n>_<id>.mp4 and prints one 'CLIP' line per clip (views, title, length) and 'WORDS' lines."""
+import json
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import imageio_ffmpeg
+import numpy as np
+
+import fetch_clips as fc
+
+login, n = sys.argv[1], int(sys.argv[2])
+extra = sys.argv[3] if len(sys.argv) > 3 else ""
+h = fc.twitch_headers()
+uid = fc.helix(h, "users", login=login)["data"][0]["id"]
+game = str(fc.CFG["game_id"])
+clips, cur = [], None
+start = (datetime.now(timezone.utc) - timedelta(days=365)).strftime("%Y-%m-%dT%H:%M:%SZ")
+for _ in range(10):   # Twitch gives the most-viewed first; read a few pages to be sure
+    p = {"broadcaster_id": uid, "first": 100, "started_at": start, "ended_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    if cur:
+        p["after"] = cur
+    r = fc.helix(h, "clips", **p)
+    clips += r.get("data") or []
+    cur = (r.get("pagination") or {}).get("cursor")
+    if not cur:
+        break
+gta = [c for c in clips if str(c.get("game_id")) == game]
+gta.sort(key=lambda c: -c.get("view_count", 0))
+for i, c in enumerate(gta[:40]):
+    print("CLIP", i, c["view_count"], round(c.get("duration", 0), 1), c["created_at"][:10], c["id"], json.dumps(c["title"]), flush=True)
+out = Path("grab"); out.mkdir(exist_ok=True)
+from faster_whisper import WhisperModel
+m = WhisperModel("small", device="cpu", compute_type="int8")
+
+
+def words(path: Path) -> list:
+    pcm = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-i", str(path), "-ac", "1", "-ar", "16000",
+                          "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    segs, _ = m.transcribe(np.frombuffer(pcm, np.float32), language="en", word_timestamps=True)
+    return [[round(w.start, 2), round(w.end, 2), w.word.strip()] for s in segs for w in (s.words or [])]
+
+
+for i, c in enumerate(gta[:n]):
+    try:
+        f = fc.download(c["url"], out)
+        dst = out / f"clip_{i:02d}_{c['id'][:40]}.mp4"
+        f.rename(dst)
+        print("WORDS", dst.name, json.dumps(words(dst)), flush=True)
+    except Exception as e:  # noqa: BLE001
+        print("skip", c["id"], e, flush=True)
+if extra and Path(extra).exists():
+    print("WORDS", Path(extra).name, json.dumps(words(Path(extra))), flush=True)
