@@ -14,6 +14,7 @@ import numpy as np
 import fetch_clips as fc
 
 login, n = sys.argv[1], int(sys.argv[2])
+IDS = [x for x in (sys.argv[4] if len(sys.argv) > 4 else "").split(",") if x]   # exact clip ids to fetch instead
 extra = sys.argv[3] if len(sys.argv) > 3 else ""
 h = fc.twitch_headers()
 uid = fc.helix(h, "users", login=login)["data"][0]["id"]
@@ -30,6 +31,8 @@ for _ in range(10):   # Twitch gives the most-viewed first; read a few pages to 
     if not cur:
         break
 gta = [c for c in clips if str(c.get("game_id")) == game]
+if IDS:   # specific clips (e.g. a store robbery for an edit), in the order given
+    gta = [c for i in IDS for c in (fc.helix(h, "clips", id=i).get("data") or [])]
 gta.sort(key=lambda c: -c.get("view_count", 0))
 for i, c in enumerate(gta[:40]):
     print("CLIP", i, c["view_count"], round(c.get("duration", 0), 1), c["created_at"][:10], c["id"], json.dumps(c["title"]), flush=True)
@@ -45,10 +48,10 @@ def words(path: Path) -> list:
     return [[round(w.start, 2), round(w.end, 2), w.word.strip()] for s in segs for w in (s.words or [])]
 
 
-for i, c in enumerate(gta[:n]):
+for i, c in enumerate(gta[:n] if not IDS else gta):
     try:
         f = fc.download(c["url"], out)
-        dst = out / f"clip_{i:02d}_{c['id'][:40]}.mp4"
+        dst = out / (f"pick_{c['id'][:40]}.mp4" if IDS else f"clip_{i:02d}_{c['id'][:40]}.mp4")
         f.rename(dst)
         print("WORDS", dst.name, json.dumps(words(dst)), flush=True)
     except Exception as e:  # noqa: BLE001
