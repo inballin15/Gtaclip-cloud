@@ -1,0 +1,31 @@
+name: transcribe footage (word timings for hand-made edit captions)
+on:
+  workflow_dispatch:
+    inputs:
+      files: { description: "release:asset names, comma separated", required: true }
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q faster-whisper
+      - name: transcribe
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p t
+          IFS=',' read -ra F <<< "${{ inputs.files }}"
+          for x in "${F[@]}"; do gh release download "${x%%:*}" -p "${x#*:}" -D t --clobber; done
+          python - <<'PY'
+          import json, pathlib
+          from faster_whisper import WhisperModel
+          m = WhisperModel("small", device="cpu", compute_type="int8")
+          for f in sorted(pathlib.Path("t").glob("*")):
+              segs, _ = m.transcribe(str(f), language="en", word_timestamps=True, vad_filter=False)
+              words = [[round(w.start, 2), round(w.end, 2), w.word.strip()] for s in segs for w in (s.words or [])]
+              print("WORDS", f.name, json.dumps(words), flush=True)
+          PY
