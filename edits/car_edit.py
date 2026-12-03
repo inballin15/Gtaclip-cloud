@@ -1,60 +1,69 @@
-"""Car page comeback edit (M340i night shoot).
-Inputs: release Car-footage (IMG_5396..5404.mov) in ./raw. Output: car_edit.mp4 (1080x1920).
-Cut on a 140 BPM grid; the drop (tail lights waking up) lands at 3.43 s.
-Run: python3 car_edit.py <raw_dir> <font.ttf> <out.mp4>
+"""Car page comeback edit v2 (M340i night shoot) cut to the chosen TikTok sound.
+Inputs (release Car-footage): IMG_5396..5404.mov + the sound video. Sound: ~102 BPM,
+beat grid 0.08 + 0.5888*k, 808 drop at 5.38 s (tail lights wake up on it).
+Run: python3 car_edit.py <raw_dir> <sound.wav> <font.ttf> <out.mp4>
 """
 import subprocess, sys, os
 
-RAW, FONT, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
-B = 60 / 140  # one beat
-GRADE = ("eq=contrast=1.18:brightness=-0.03:saturation=1.3,"
-         "curves=r='0/0 0.25/0.18 1/0.95':g='0/0 0.25/0.2 1/0.97':b='0/0.03 0.25/0.26 1/1',"
-         "vignette=PI/4.5,noise=alls=7:allf=t")
-
-# (clip, start, beats, speed, zoom_from, zoom_to, keep_audio, text)
+RAW, SND, FONT, OUT = sys.argv[1:5]
+GRADE = ("eq=gamma=1.12:contrast=1.12:saturation=1.38,"
+         "colorbalance=rs=-0.04:bs=0.09:bm=0.05:rh=0.02,"
+         "curves=all='0/0 0.06/0.03 0.5/0.52 1/0.97',"
+         "vignette=PI/5,noise=alls=4:allf=t")
+INTRO = "it's been a while."
+# clip, src_start, out_dur, speed, zoom_from, zoom_to, punch, shake, flash, text
 SHOTS = [
-    ("IMG_5398", 0.5, 2, 1.0, 1.25, 1.32, True, "it's been a while."),
-    ("IMG_5396", 4.43, 6, 1.0, 1.0, 1.12, True, "it's been a while."),
-    ("IMG_5396", 6.97, 4, 1.0, 1.18, 1.0, True, None),        # drop: lights wake up
-    ("IMG_5404", 0.0, 2, 2.0, 1.05, 1.15, False, None),
-    ("IMG_5404", 3.0, 2, 2.0, 1.15, 1.05, False, None),
-    ("IMG_5404", 6.0, 2, 2.0, 1.05, 1.15, False, None),
-    ("IMG_5402", 3.0, 2, 2.0, 1.0, 1.1, False, None),
-    ("IMG_5402", 6.0, 2, 2.0, 1.1, 1.2, False, None),
-    ("IMG_5403", 1.0, 2, 2.0, 1.15, 1.05, False, None),
-    ("IMG_5401", 6.1, 4, 2.0, 1.0, 1.08, False, None),       # roll-in
-    ("IMG_5396", 10.0, 4, 1.0, 1.12, 1.0, True, None),       # outro hold
-    ("IMG_5396", 13.0, 2, 1.0, 1.0, 1.0, True, "back."),
+    ("IMG_5398", 0.2, 1.846, 1, 1.10, 1.22, 0, 0, 0, INTRO),
+    ("IMG_5404", 2.0, 1.767, 1, 1.08, 1.14, 0, 0, 0, INTRO),
+    ("IMG_5396", 5.204, 1.766, 1, 1.06, 1.20, 0, 0, 0, None),
+    ("IMG_5396", 6.97, 1.178, 1, 1.22, 1.08, 1, 1, 1, None),   # DROP: lights wake up
+    ("IMG_5404", 0.0, 0.500, 1, 1.08, 1.10, 1, 0, 0, None),     # ramp in
+    ("IMG_5404", 0.5, 0.678, 2.8, 1.10, 1.14, 0, 0, 0, None),
+    ("IMG_5402", 3.0, 0.450, 1, 1.08, 1.10, 1, 0, 0, None),
+    ("IMG_5402", 3.45, 0.728, 2.5, 1.10, 1.16, 0, 0, 0, None),
+    ("IMG_5403", 1.0, 0.589, 1.5, 1.08, 1.14, 1, 0, 0, None),
+    ("IMG_5404", 6.0, 0.589, 2, 1.14, 1.08, 1, 0, 0, None),
+    ("IMG_5401", 5.5, 0.600, 3.5, 1.06, 1.08, 1, 0, 0, None),  # roll-in
+    ("IMG_5401", 7.6, 0.577, 3.2, 1.08, 1.12, 0, 1, 0, None),
+    ("IMG_5402", 6.0, 1.178, 1, 1.18, 1.08, 1, 1, 0, None),
+    ("IMG_5396", 9.0, 2.135, 1, 1.06, 1.20, 1, 0, 0, "back."),
 ]
-
+FPS = 30
 os.makedirs("seg", exist_ok=True)
 parts = []
-for i, (clip, st, beats, sp, z0, z1, aud, txt) in enumerate(SHOTS):
-    dur = beats * B
-    src_len = dur * sp
-    n = round(dur * 30)
-    z = f"{z0}+({z1}-{z0})*n/{max(n-1,1)}"
-    vf = (f"setpts=(PTS-STARTPTS)/{sp},scale=1080:1920,fps=30,"
-          f"scale=w='1080*({z})':h='1920*({z})':eval=frame,crop=1080:1920,{GRADE}")
+for i, (clip, st, dur, sp, z0, z1, punch, shake, flash, txt) in enumerate(SHOTS):
+    n = round(dur * FPS)
+    z = f"({z0}+({z1}-{z0})*n/{max(n-1,1)})"
+    if punch:
+        z += "*(1+0.09*exp(-n/3))"
+    blur = f",tmix=frames={round(sp)}" if sp >= 1.4 else ""
+    sx = "+14*sin(n*2.1)*exp(-n/9)" if shake else ""
+    sy = "+10*cos(n*1.7)*exp(-n/9)" if shake else ""
+    vf = (f"setpts=(PTS-STARTPTS)/{sp},scale=1080:1920{blur},fps={FPS},"
+          f"scale=w='trunc(1080*{z}/2)*2':h='trunc(1920*{z}/2)*2':eval=frame,"
+          f"crop=1080:1920:x='(iw-1080)/2{sx}':y='(ih-1920)/2{sy}',{GRADE}")
     if txt:
-        vf += (f",drawtext=fontfile={FONT}:text='{txt.replace(chr(39), chr(8217))}':fontsize=64:"
-               f"fontcolor=white@0.92:x=(w-tw)/2:y=h*0.72:shadowcolor=black@0.6:shadowx=2:shadowy=2")
-    if i == 2:   # white flash on the drop
-        vf += ",fade=t=in:st=0:d=0.12:color=white"
+        t0 = 0.9 if txt == "back." else 0
+        vf += (f",drawtext=fontfile={FONT}:text='{txt.replace(chr(39), chr(8217))}':fontsize=66:"
+               f"fontcolor=white@0.93:x=(w-tw)/2:y=h*0.70:shadowcolor=black@0.6:shadowx=2:shadowy=2"
+               f":enable='gte(t,{t0})'")
+    if i == 0:
+        vf += ",fade=t=in:st=0:d=0.4"
+    if flash:
+        vf += ",fade=t=in:st=0:d=0.15:color=white"
     if i == len(SHOTS) - 1:
-        vf += f",fade=t=out:st={dur-0.5:.3f}:d=0.5"
-    af = (f"atempo={sp}," if sp != 1 else "") + ("volume=1.0" if aud else "volume=0.25")
-    af += f",apad,atrim=0:{dur:.4f}"
+        vf += f",fade=t=out:st={dur-0.6:.3f}:d=0.6"
     out = f"seg/{i:02d}.mp4"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(st), "-t", f"{src_len+0.1:.3f}",
-                    "-i", f"{RAW}/{clip}.mov", "-vf", vf, "-af", af, "-frames:v", str(n),
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p",
-                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-t", f"{dur:.4f}", out], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(st), "-t", f"{dur*sp+0.2:.3f}",
+                    "-i", f"{RAW}/{clip}.mov", "-vf", vf, "-an", "-frames:v", str(n),
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", out],
+                   check=True)
     parts.append(out)
 
 with open("seg/list.txt", "w") as f:
     f.writelines(f"file '{os.path.basename(p)}'\n" for p in parts)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "seg/list.txt",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p",
-                "-movflags", "+faststart", "-c:a", "aac", "-b:a", "192k", OUT], check=True)
+                "-i", SND, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium",
+                "-crf", "19", "-maxrate", "18M", "-bufsize", "36M", "-pix_fmt", "yuv420p",
+                "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", OUT], check=True)
 print("done", OUT)
