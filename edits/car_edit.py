@@ -6,10 +6,12 @@ Run: python3 car_edit.py <raw_dir> <sound.wav> <font.ttf> <out.mp4>
 import subprocess, sys, os
 
 RAW, SND, FONT, OUT = sys.argv[1:5]
-GRADE = ("eq=gamma=1.12:contrast=1.12:saturation=1.38,"
-         "colorbalance=rs=-0.04:bs=0.09:bm=0.05:rh=0.02,"
-         "curves=all='0/0 0.06/0.03 0.5/0.52 1/0.97',"
-         "vignette=PI/5,noise=alls=4:allf=t")
+GRADE = ("eq=gamma=1.08:contrast=1.04:saturation=1.18,"
+         "colorbalance=rs=-0.03:bs=0.06:bm=0.03:rh=0.03:gh=0.01,"
+         "curves=all='0/0.02 0.15/0.12 0.5/0.5 0.85/0.82 1/0.93',"
+         "vignette=PI/7,noise=alls=2:allf=t")
+# v3 = clean cinematic: real speed only, hard cuts on the beat, slow subtle push-ins, no text/flash/shake.
+CLEAN = True
 INTRO = "it's been a while."
 # clip, src_start, out_dur, speed, zoom_from, zoom_to, punch, shake, flash, text
 SHOTS = [
@@ -28,6 +30,18 @@ SHOTS = [
     ("IMG_5402", 6.0, 1.178, 1, 1.18, 1.08, 1, 1, 0, None),
     ("IMG_5396", 9.0, 2.135, 1, 1.06, 1.20, 1, 0, 0, "back."),
 ]
+if CLEAN:
+    SHOTS = [
+        ("IMG_5404", 2.0, 1.846, 1, 1.00, 1.04, 0, 0, 0, None),
+        ("IMG_5402", 0.0, 1.767, 1, 1.00, 1.04, 0, 0, 0, None),
+        ("IMG_5396", 5.204, 1.766, 1, 1.00, 1.05, 0, 0, 0, None),
+        ("IMG_5396", 6.97, 2.355, 1, 1.05, 1.08, 0, 0, 0, None),  # drop: lights wake up
+        ("IMG_5404", 0.0, 1.178, 1, 1.00, 1.03, 0, 0, 0, None),
+        ("IMG_5402", 6.0, 1.178, 1, 1.00, 1.03, 0, 0, 0, None),
+        ("IMG_5403", 1.5, 1.177, 1, 1.03, 1.00, 0, 0, 0, None),
+        ("IMG_5401", 8.3, 1.178, 1, 1.00, 1.03, 0, 0, 0, None),
+        ("IMG_5396", 11.0, 2.135, 1, 1.00, 1.05, 0, 0, 0, None),
+    ]
 FPS = 30
 os.makedirs("seg", exist_ok=True)
 parts = []
@@ -39,7 +53,7 @@ for i, (clip, st, dur, sp, z0, z1, punch, shake, flash, txt) in enumerate(SHOTS)
     blur = f",tmix=frames={round(sp)}" if sp >= 1.4 else ""
     sx = "+14*sin(n*2.1)*exp(-n/9)" if shake else ""
     sy = "+10*cos(n*1.7)*exp(-n/9)" if shake else ""
-    vf = (f"setpts=(PTS-STARTPTS)/{sp},scale=1080:1920{blur},fps={FPS},"
+    vf = (f"setpts=(PTS-STARTPTS)/{sp},scale=1080:1920:flags=lanczos{blur},fps={FPS},"
           f"scale=w='trunc(1080*{z}/2)*2':h='trunc(1920*{z}/2)*2':eval=frame,"
           f"crop=1080:1920:x='(iw-1080)/2{sx}':y='(ih-1920)/2{sy}',{GRADE}")
     if txt:
