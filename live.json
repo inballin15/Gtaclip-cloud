@@ -405,7 +405,7 @@
    }
   ]
  },
- "updated": "2026-12-03T20:45:24Z",
+ "updated": "2026-12-03T20:50:28Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -1407,12 +1407,12 @@
  "submitted": {},
  "budget": {
   "day": "2026-12-03",
-  "used": 2,
+  "used": 3,
   "cap": 37,
   "slots": 3,
-  "remain30": 616,
+  "remain30": 615,
   "reset30": "2026-12-18T22:03:15Z",
-  "remain24": 596,
+  "remain24": 599,
   "active": [
    [
     11,
@@ -3433,6 +3433,20 @@
  "stats": [
   {
    "service": "youtube",
+   "link": "https://www.youtube.com/shorts/B2sTZeGJju4",
+   "sent": "2026-12-03T15:40:18.000Z",
+   "hook": "",
+   "clip": "",
+   "streamer": "",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "reposts": 0,
+   "saves": 0
+  },
+  {
+   "service": "youtube",
    "link": "https://www.youtube.com/watch?v=3CnrWFl9pl0",
    "sent": "2026-12-02T16:00:32.000Z",
    "hook": "",
@@ -4816,22 +4830,8 @@
    "shares": 0,
    "reposts": 0,
    "saves": 0
-  },
-  {
-   "service": "youtube",
-   "link": "https://www.youtube.com/shorts/YuteHoOwHUA",
-   "sent": "2026-11-18T16:37:09.044Z",
-   "hook": "GTA 6 cops really just teleport in 😭🚔 #Clix #GTA6 #Shorts",
-   "clip": "",
-   "streamer": "",
-   "views": 1,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
-   "reposts": 0,
-   "saves": 0
   }
  ],
- "stats_updated": "2026-12-03T20:45:24Z",
+ "stats_updated": "2026-12-03T20:50:28Z",
  "log": []
 }
