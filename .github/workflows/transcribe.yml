@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
-      - run: pip install -q faster-whisper
+      - run: pip install -q faster-whisper imageio-ffmpeg
       - name: transcribe
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
@@ -21,12 +21,12 @@ jobs:
           IFS=',' read -ra F <<< "${{ inputs.files }}"
           for x in "${F[@]}"; do gh release download "${x%%:*}" -p "${x#*:}" -D t --clobber; done
           python - <<'PY'
-          import json, pathlib, subprocess
+          import json, pathlib, subprocess, imageio_ffmpeg
           import numpy as np
           from faster_whisper import WhisperModel
           m = WhisperModel("small", device="cpu", compute_type="int8")
           for f in sorted(pathlib.Path("t").glob("*")):
-              pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+              pcm = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-i", str(f), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
                                    capture_output=True, check=True).stdout
               audio = np.frombuffer(pcm, np.float32)   # (decoded with ffmpeg: faster-whisper's PyAV call breaks on new av)
               segs, _ = m.transcribe(audio, language="en", word_timestamps=True, vad_filter=False)
