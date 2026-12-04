@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T19:52:46Z",
+ "updated": "2026-12-04T21:56:26Z",
  "videos": 103,
  "v": 5,
  "findings": [
@@ -175,8 +175,8 @@
    "story": 0.83
   },
   "punch": {
-   "off": 0.378,
-   "on": 0.622
+   "off": 0.379,
+   "on": 0.621
   },
   "pbar": {
    "off": 0.484,
@@ -187,8 +187,8 @@
    "short": 0.539
   },
   "look": {
-   "classic": 0.449,
-   "cinematic": 0.551
+   "classic": 0.45,
+   "cinematic": 0.55
   }
  },
  "top": [
