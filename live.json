@@ -1,6 +1,6 @@
 {
  "insights": {
-  "updated": "2026-12-04T11:42:50Z",
+  "updated": "2026-12-04T13:44:12Z",
   "videos": 103,
   "v": 5,
   "findings": [
@@ -180,8 +180,8 @@
     "on": 0.622
    },
    "pbar": {
-    "off": 0.485,
-    "on": 0.515
+    "off": 0.484,
+    "on": 0.516
    },
    "cap": {
     "plain": 0.461,
@@ -405,7 +405,7 @@
    }
   ]
  },
- "updated": "2026-12-04T13:40:17Z",
+ "updated": "2026-12-04T13:44:12Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -4832,6 +4832,8 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-12-04T13:40:17Z",
- "log": []
+ "stats_updated": "2026-12-04T13:44:12Z",
+ "log": [
+  "[13:44:14Z] hook learner: 103 videos, 3 lessons"
+ ]
 }
