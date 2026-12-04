@@ -20,13 +20,17 @@ CAM = {"kaicenat_clip_00": (0.0023, 0.4056, 0.1977, 0.3123), "clix_clip_00": (0.
        "ishowspeed_clip_01": (0.0280, 0.4141, 0.1487, 0.2351), "ishowspeed_clip_00": (0.0, 0.43, 0.20, 0.235)}
 
 # (kind, source, start, dur, caption)  T trailer / S streamer frame (safe screens only) / F face only
+# Dec 4: every cut on the song's beat. Song part A starts on the beat at 3.24 s (0.511 s beats, 117 bpm),
+# part B on the beat at 70.21 s (0.522 s beats). Shot lengths are whole beats; the last shot ends before "COMING 2025".
+SA, PA, SB, PB = 3.24, 0.511, 70.21, 0.522
 COLD = [("F", "ishowspeed_clip_01", 0.0, 0.9, "AAAH!")]
-A = [("T", None, 3.0, 3.9, ""), ("S", "lacy_clip_00", 3.3, 2.7, "LUCIA... OH MY GOD"), ("T", None, 11.0, 1.8, ""),
-     ("S", "jynxzi_clip_03", 4.9, 2.7, "GTA 6, COME ON!"), ("T", None, 13.2, 1.8, ""),
-     ("F", "kaicenat_clip_00", 1.6, 1.7, "WHAT THE?!"), ("F", "ishowspeed_clip_00", 3.7, 1.4, "NOBODY GET TO SEE MY WIFE"),
-     ("T", None, 17.9, 1.5, "")]
-B = [("T", None, 69.9, 2.3, ""), ("F", "clix_clip_00", 3.0, 2.1, "WHAT DID I JUST GET MYSELF INTO"), ("T", None, 61.0, 2.2, ""),
-     ("F", "ishowspeed_clip_01", 9.7, 1.3, "AAAH!"), ("T", None, 66.0, 1.4, ""), ("T", None, 77.0, 1.5, ""), ("T", None, 79.0, 5.6, "")]   # ends at 84.6 - "COMING 2025" appears at ~85.0 (out of date)
+A = [("T", None, 3.24, 7 * PA, ""), ("S", "lacy_clip_00", 3.9, 6 * PA, "OH MY GOD"), ("T", None, 11.0, 3 * PA, ""),   # Lacy fills the trailer's own pause (9.45-9.8); cut + flash on the drop
+     ("S", "jynxzi_clip_03", 4.9, 5 * PA, "GTA 6, COME ON!"), ("T", None, 13.2, 3 * PA, ""),
+     ("F", "kaicenat_clip_00", 1.6, 3 * PA, "WHAT THE?!"), ("F", "ishowspeed_clip_00", 3.7, 3 * PA, "NOBODY GET TO SEE MY WIFE"),
+     ("T", None, 17.9, 3 * PA, "")]
+B = [("T", None, 70.21, 4 * PB, ""), ("F", "clix_clip_00", 3.0, 4 * PB, "WHAT DID I JUST GET MYSELF INTO"),
+     ("T", None, 61.0, 4 * PB, ""), ("F", "ishowspeed_clip_01", 9.7, 2 * PB, "AAAH!"), ("T", None, 66.0, 3 * PB, ""),
+     ("T", None, 77.0, 3 * PB, ""), ("T", None, 80.13, 8 * PB, "")]   # ends 84.31 - "COMING 2025" shows from ~84.6
 NAMES = {"lacy": "LACY", "jynxzi": "JYNXZI", "kaicenat": "KAI CENAT", "clix": "CLIX", "ishowspeed": "ISHOWSPEED"}
 
 
@@ -58,12 +62,18 @@ def shot(i, kind, name, ss, d, cap, hook=True, shake=False):
         f = f"[0:v]fps={FPS},scale=1440:810:flags=lanczos,crop={BW}:{BH},unsharp=5:5:0.7,{zoom},{cropz},{blur},setsar=1[b]"
     elif kind == "S":   # the streamer's screen, left part (their webcam sits left), scaled to the band
         inp = ["-ss", f"{ss}", "-t", f"{d}", "-i", src(name)]
-        f = f"[0:v]fps={FPS},scale=1440:810:flags=lanczos,crop={BW}:{BH}:0:0,{zoom},{cropz},{blur},setsar=1[b]"
+        f = (f"[0:v]fps={FPS},scale=1440:810:flags=lanczos,crop={BW}:{BH}:0:0,unsharp=5:5:0.6,"
+             f"colorbalance=rs=0.04:bs=-0.03:rh=0.03:bh=-0.04,{zoom},{cropz},{blur},setsar=1[b]")
     else:               # face only, as big as fits, on a blurred copy of itself
         x, y, w, h = CAM[name]
+        px, py = w * 0.08, h * 0.08            # Dec 4: a little room around the webcam (heads weren't cut tight)
+        x, y = max(0.0, x - px), max(0.0, y - py)
+        w, h = min(1 - x, w + 2 * px), min(1 - y, h + 2 * py)
         inp = ["-ss", f"{ss}", "-t", f"{d}", "-i", src(name)]
-        f = (f"[0:v]fps={FPS},crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},split[c1][c2];[c1]scale={BW}:{BH},boxblur=26:2,"
-             f"eq=brightness=-0.15[bg];[c2]scale=-2:{BH}:flags=lanczos,unsharp=5:5:0.5[fg];[bg][fg]overlay=(W-w)/2:0,"
+        f = (f"[0:v]fps={FPS},crop=iw*{w:.4f}:ih*{h:.4f}:iw*{x:.4f}:ih*{y:.4f},hqdn3d=1.5:1.5:3:3,split[c1][c2];"
+             f"[c1]scale={BW}:{BH},boxblur=26:2,eq=brightness=-0.18:saturation=0.8[bg];"
+             f"[c2]scale=-2:{BH}:flags=lanczos,unsharp=5:5:0.9:3:3:0.4,"
+             f"colorbalance=rs=0.04:bs=-0.03:rh=0.03:bh=-0.04,eq=contrast=1.06:gamma=0.97[fg];[bg][fg]overlay=(W-w)/2:0,"
              f"{zoom},{cropz},{blur},setsar=1[b]")
     f += (f";[b]eq=contrast=1.07:saturation=1.1,vignette=PI/5,noise=alls=5:allf=t[b2];"
           f"color=black:s=1080x1920:r={FPS}:d={d}[bk];[bk][b2]overlay=0:{BY}:shortest=1")
@@ -75,11 +85,6 @@ def shot(i, kind, name, ss, d, cap, hook=True, shake=False):
         size = 74 if len(cap) <= 16 else 58
         f += (f",drawtext=fontfile={FONT}:text='{esc(cap)}':fontsize={size}:fontcolor=white:borderw=6:bordercolor=black"
               f":x=(w-text_w)/2:y={BY + BH + 50}:alpha='min(1,t/0.08)'")
-    if name:
-        who = NAMES[name.split("_")[0]]
-        f += (f",drawbox=x=40:y={BY + 26}:w={30 + 21 * len(who)}:h=46:color=black@0.55:t=fill"
-              f",drawtext=fontfile={FONT}:text='{who}':fontsize=30:fontcolor=white:x=55:y={BY + 35}"
-              f",drawbox=x=40:y={BY + 26}:w=6:h=46:color=0xff2e88:t=fill")
     f += ",format=yuv420p[v]"
     run(*inp, "-filter_complex", f, "-map", "[v]", "-frames:v", str(n), "-r", str(FPS),
         "-c:v", "libx264", "-preset", "medium", "-crf", "15", str(out))
@@ -89,7 +94,12 @@ def shot(i, kind, name, ss, d, cap, hook=True, shake=False):
 def main():
     seq = COLD + A + B
     shots, t, ev, starts = [], 0.0, [], []
+    ends, acc = [], 0.0
+    for s_ in seq:
+        acc += s_[3]; ends.append(round(acc * FPS))
     for i, s in enumerate(seq):
+        nfr = ends[i] - (ends[i - 1] if i else 0)          # frame-exact: no drift against the beat
+        s = (s[0], s[1], s[2], nfr / FPS, s[4])
         p, d = shot(i, *s, shake=(s[0] == "F"))
         shots.append(p); starts.append(t)
         if s[0] != "T":
@@ -97,7 +107,7 @@ def main():
         t += d
     total = t
     cold = COLD[0][3]
-    flash_at = [cold, cold + sum(s[3] for s in A), total - B[-1][3]]
+    flash_at = [cold, starts[3], cold + sum(s[3] for s in A), total - B[-1][3]]   # + the drop after Lacy
     lst = W / "list.txt"; lst.write_text("".join(f"file '{p}'\n" for p in shots))
     run("-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(W / "cat.mp4"))
     fl = ",".join(f"eq=brightness='if(between(t,{a:.3f},{a + 0.12:.3f}),0.7*(1-(t-{a:.3f})/0.12),0)':eval=frame" for a in flash_at)
@@ -105,12 +115,13 @@ def main():
         "-r", str(FPS), str(W / "video.mp4"))
     # sound: cold-open scream alone, then the trailer song (two parts joined on a beat), dipped under every streamer
     la, lb = sum(s[3] for s in A), sum(s[3] for s in B)
-    ins = ["-ss", "3.0", "-t", f"{la + 0.1}", "-i", str(TR), "-ss", "69.9", "-t", f"{lb}", "-i", str(TR)]
+    ins = ["-ss", f"{SA}", "-t", f"{la + 0.1}", "-i", str(TR), "-ss", f"{SB}", "-t", f"{lb}", "-i", str(TR)]
     ms0 = int(cold * 1000)
     flt = (f"[0:a]aresample=48000[a0];[1:a]aresample=48000[a1];[a0][a1]acrossfade=d=0.1:c1=tri:c2=tri,"
            f"afade=t=in:d=0.05,adelay={ms0}|{ms0}[song];")
-    duck = "+".join(f"between(t,{a - 0.05:.2f},{a + d + 0.05:.2f})" for a, _, _, d in ev if a > 0.1)
-    flt += f"[song]volume='if({duck},0.25,1)':eval=frame[sd];"
+    # Dec 4: smooth dip (ramps 0.12 s, never below 35 %) - the hard dip + voice fade left a silent hole after Lacy
+    tz = "+".join(f"clip(min((t-{a - 0.12:.3f})/0.12,({a + d + 0.08:.3f}-t)/0.12),0,1)" for a, _, _, d in ev if a > 0.1)
+    flt += f"[song]volume='1-0.65*min(1,{tz})':eval=frame[sd];"
     mix = ["[sd]"]
     for k, (a, name, ss, d) in enumerate(ev):
         ins += ["-ss", str(ss), "-t", str(d), "-i", src(name)]
