@@ -5,6 +5,7 @@ on:
       login: { description: "Twitch login", required: true, default: "nickeh30" }
       count: { description: "how many to download", required: true, default: "20" }
       extra: { description: "optional: branch:path of an audio file to transcribe too", required: false, default: "" }
+      window: { description: "optional: dates YYYY-MM-DD:YYYY-MM-DD (e.g. launch week) instead of all time", required: false, default: "" }
       ids: { description: "optional: exact Twitch clip ids (comma separated) instead of the top list", required: false, default: "" }
 permissions:
   contents: write
@@ -27,7 +28,7 @@ jobs:
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
         run: |
           x="${{ inputs.extra }}"
-          python best_clips.py "${{ inputs.login }}" "${{ inputs.count }}" "${x:+extra_${x##*/}}" "${{ inputs.ids }}"
+          python best_clips.py "${{ inputs.login }}" "${{ inputs.count }}" "${x:+extra_${x##*/}}" "${{ inputs.ids }}" "${{ inputs.window }}"
       - name: put the clips on the raw-footage release
         env: { GH_TOKEN: "${{ github.token }}" }
         run: ls grab/*.mp4 >/dev/null 2>&1 && gh release upload raw-footage grab/*.mp4 --clobber || true

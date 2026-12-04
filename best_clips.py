@@ -21,8 +21,13 @@ uid = fc.helix(h, "users", login=login)["data"][0]["id"]
 game = str(fc.CFG["game_id"])
 clips, cur = [], None
 start = (datetime.now(timezone.utc) - timedelta(days=365)).strftime("%Y-%m-%dT%H:%M:%SZ")
+end = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+WIN = sys.argv[5] if len(sys.argv) > 5 else ""   # Dec 4: optional "YYYY-MM-DD:YYYY-MM-DD" (e.g. launch week)
+if WIN:
+    a_, b_ = WIN.split(":")
+    start, end = f"{a_}T00:00:00Z", f"{b_}T23:59:59Z"
 for _ in range(10):   # Twitch gives the most-viewed first; read a few pages to be sure
-    p = {"broadcaster_id": uid, "first": 100, "started_at": start, "ended_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    p = {"broadcaster_id": uid, "first": 100, "started_at": start, "ended_at": end}
     if cur:
         p["after"] = cur
     r = fc.helix(h, "clips", **p)
@@ -51,7 +56,7 @@ def words(path: Path) -> list:
 for i, c in enumerate(gta[:n] if not IDS else gta):
     try:
         f = fc.download(c["url"], out)
-        dst = out / (f"pick_{c['id'][:40]}.mp4" if IDS else f"clip_{i:02d}_{c['id'][:40]}.mp4")
+        dst = out / (f"pick_{c['id'][:40]}.mp4" if IDS else (f"{login}_" if WIN else "") + f"clip_{i:02d}_{c['id'][:40]}.mp4")
         f.rename(dst)
         print("WORDS", dst.name, json.dumps(words(dst)), flush=True)
     except Exception as e:  # noqa: BLE001
