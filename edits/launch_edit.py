@@ -105,7 +105,8 @@ def main():
             f"aresample=48000,asetpts=N/SR/TB,atrim=0:{total:.3f},afade=t=out:st={total - 0.6:.3f}:d=0.6[a]")
     run(*ins, "-filter_complex", flt, "-map", "[a]", "-t", f"{total:.3f}", str(W / "audio.wav"))
     out = T / "GTA6_launch_day_edit.mp4"
-    run("-i", str(W / "video.mp4"), "-i", str(W / "audio.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+    run("-i", str(W / "video.mp4"), "-i", str(W / "audio.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow",
+        "-b:v", "18M", "-maxrate", "22M", "-bufsize", "36M", "-pix_fmt", "yuv420p",   # under 100 MB (GitHub)
         "-c:a", "aac", "-b:a", "256k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(out))
     print("done", out, round(total, 2), "s")
 
