@@ -14,7 +14,7 @@ FONT = str(Path(__file__).resolve().parent.parent / "fonts" / "Inter-Bold.otf")
 FPS, BW, BH = 30, 1080, 810
 BY = 560                                   # band top (bottom at 1370; captions under it, hook above it)
 TR = T / "trailer.mp4"
-HOOK = ["streamers playing gta 6", "for the first time"]
+HOOK = []   # Dec 4: no top line - the GTA VI logo sits there instead and fades away (see logo_png)
 
 CAM = {"kaicenat_clip_00": (0.0023, 0.4056, 0.1977, 0.3123), "clix_clip_00": (0.0508, 0.0880, 0.1531, 0.2420),
        "ishowspeed_clip_01": (0.0280, 0.4141, 0.1487, 0.2351), "ishowspeed_clip_00": (0.0, 0.43, 0.20, 0.235)}
@@ -44,6 +44,21 @@ def src(name):
 
 def esc(s):
     return s.replace("\\", "\\\\").replace(":", "\\:").replace("'", "’").replace(",", "\\,")
+
+
+def logo_png():
+    """The VI logo from the trailer's last shot (84.2 s), black keyed out (alpha = brightness), 300 px tall."""
+    from PIL import Image
+    import numpy as np
+    run("-ss", "84.2", "-i", str(TR), "-frames:v", "1", str(W / "logo_src.png"))
+    im = Image.open(W / "logo_src.png").convert("RGB").crop((150, 62, 456, 298))
+    im = im.resize((int(im.width * 300 / im.height), 300), Image.LANCZOS)
+    a = np.asarray(im).astype(float)
+    alpha = np.clip((a.max(axis=2) - 18) * 1.6, 0, 255)
+    rgb = np.clip(a * 255 / np.maximum(alpha[..., None], 1), 0, 255)     # un-premultiply so the glow stays bright
+    out = np.dstack([rgb, alpha]).astype(np.uint8)
+    Image.fromarray(out, "RGBA").save(W / "logo.png")
+    return W / "logo.png"
 
 
 def shot(i, kind, name, ss, d, cap, hook=True, shake=False):
@@ -111,7 +126,11 @@ def main():
     lst = W / "list.txt"; lst.write_text("".join(f"file '{p}'\n" for p in shots))
     run("-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(W / "cat.mp4"))
     fl = ",".join(f"eq=brightness='if(between(t,{a:.3f},{a + 0.12:.3f}),0.7*(1-(t-{a:.3f})/0.12),0)':eval=frame" for a in flash_at)
-    run("-i", str(W / "cat.mp4"), "-vf", fl + ",format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "15",
+    # the VI logo above the picture from the first frame, fading out until the big logo returns at the end
+    lg = logo_png(); ls_ = total - B[-1][3]
+    run("-i", str(W / "cat.mp4"), "-loop", "1", "-framerate", str(FPS), "-i", str(lg), "-filter_complex",
+        f"[1:v]format=rgba,fade=t=out:st=0.6:d={ls_ - 0.6:.2f}:alpha=1[lg];[0:v][lg]overlay=(W-w)/2:{BY - 315}:shortest=1,"
+        + fl + ",format=yuv420p[v]", "-map", "[v]", "-c:v", "libx264", "-preset", "medium", "-crf", "15",
         "-r", str(FPS), str(W / "video.mp4"))
     # sound: cold-open scream alone, then the trailer song (two parts joined on a beat), dipped under every streamer
     la, lb = sum(s[3] for s in A), sum(s[3] for s in B)
