@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T01:36:51Z",
+ "updated": "2026-12-04T03:37:55Z",
  "videos": 101,
  "v": 5,
  "findings": [
@@ -171,8 +171,8 @@
    "medium": 0.649
   },
   "hooklen": {
-   "tiny": 0.171,
-   "story": 0.829
+   "tiny": 0.172,
+   "story": 0.828
   },
   "punch": {
    "off": 0.379,
@@ -183,18 +183,18 @@
    "on": 0.515
   },
   "cap": {
-   "plain": 0.46,
-   "short": 0.54
+   "plain": 0.461,
+   "short": 0.539
   },
   "look": {
-   "classic": 0.451,
-   "cinematic": 0.549
+   "classic": 0.452,
+   "cinematic": 0.548
   }
  },
  "top": [
   {
    "hook": "Nick eh 30 records guy getting eaten by a bear in GTA 6",
-   "views": 3026
+   "views": 3030
   },
   {
    "hook": "IShowSpeed lost it after staying awake for 3 days playing GTA 6",
@@ -206,7 +206,7 @@
   },
   {
    "hook": "No swear words tho",
-   "views": 1440
+   "views": 1441
   },
   {
    "hook": "Speed found him",
