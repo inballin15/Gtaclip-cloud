@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-04T07:40:37Z",
- "videos": 101,
+ "updated": "2026-12-04T09:41:22Z",
+ "videos": 103,
  "v": 5,
  "findings": [
   {
    "feature": "streamer",
    "value": "xQc",
-   "x": 10.65,
+   "x": 10.17,
    "n": 3
   },
   {
@@ -18,13 +18,13 @@
   {
    "feature": "hook style",
    "value": "quote",
-   "x": 0.14,
+   "x": 0.13,
    "n": 5
   },
   {
    "feature": "hook length",
    "value": "long (90+)",
-   "x": 0.19,
+   "x": 0.16,
    "n": 4
   },
   {
@@ -36,7 +36,7 @@
   {
    "feature": "streamer",
    "value": "Clix",
-   "x": 0.3,
+   "x": 0.27,
    "n": 6
   },
   {
@@ -54,50 +54,56 @@
   {
    "feature": "CAPS words",
    "value": "4-6",
-   "x": 0.38,
+   "x": 0.37,
    "n": 6
   },
   {
    "feature": "style:hooklen",
    "value": "tiny",
-   "x": 0.42,
+   "x": 0.41,
    "n": 14
   },
   {
    "feature": "emotion word",
    "value": "LOSES IT",
-   "x": 2.3,
+   "x": 2.29,
    "n": 3
   },
   {
    "feature": "CAPS words",
    "value": "2-3",
-   "x": 0.49,
+   "x": 0.47,
    "n": 36
-  },
-  {
-   "feature": "streamer",
-   "value": "Kai",
-   "x": 1.99,
-   "n": 3
-  },
-  {
-   "feature": "style:cam",
-   "value": "medium",
-   "x": 0.51,
-   "n": 32
-  },
-  {
-   "feature": "streamer",
-   "value": "caseoh_",
-   "x": 1.93,
-   "n": 3
   },
   {
    "feature": "posted",
    "value": "morning (7-11)",
-   "x": 1.91,
-   "n": 21
+   "x": 2.06,
+   "n": 23
+  },
+  {
+   "feature": "style:cam",
+   "value": "medium",
+   "x": 0.5,
+   "n": 32
+  },
+  {
+   "feature": "streamer",
+   "value": "Kai",
+   "x": 1.98,
+   "n": 3
+  },
+  {
+   "feature": "style:punch",
+   "value": "off",
+   "x": 0.52,
+   "n": 14
+  },
+  {
+   "feature": "streamer",
+   "value": "caseoh_",
+   "x": 1.92,
+   "n": 3
   },
   {
    "feature": "style:box",
@@ -106,77 +112,71 @@
    "n": 9
   },
   {
-   "feature": "style:punch",
-   "value": "off",
-   "x": 0.53,
-   "n": 14
+   "feature": "hook style",
+   "value": "formula",
+   "x": 0.54,
+   "n": 19
   },
   {
    "feature": "question",
    "value": "yes",
-   "x": 1.85,
+   "x": 1.77,
    "n": 6
-  },
-  {
-   "feature": "hook style",
-   "value": "formula",
-   "x": 0.56,
-   "n": 19
-  },
-  {
-   "feature": "streamer",
-   "value": "IShowSpeed",
-   "x": 1.75,
-   "n": 12
   },
   {
    "feature": "CAPS words",
    "value": "0-1",
+   "x": 1.73,
+   "n": 61
+  },
+  {
+   "feature": "streamer",
+   "value": "IShowSpeed",
    "x": 1.7,
-   "n": 59
+   "n": 12
   },
   {
    "feature": "streamer",
    "value": "?",
-   "x": 1.62,
-   "n": 33
+   "x": 1.68,
+   "n": 35
   },
   {
    "feature": "style:cam",
    "value": "small",
-   "x": 0.62,
+   "x": 0.6,
    "n": 13
   }
  ],
  "guidance": [
   "AVOID: emotion word = STUNNED (0.3x views, 6 videos)",
-  "DO: question = yes (1.85x views, 6 videos)",
-  "AVOID: emotion word = SHOCKED (0.78x views, 13 videos)"
+  "DO: question = yes (1.77x views, 6 videos)",
+  "AVOID: emotion word = SHOCKED (0.74x views, 13 videos)"
  ],
  "weights": {
-  "formula": 0.076,
+  "formula": 0.075,
   "news": 0.07,
   "quote": 0.07,
   "question": 0.07,
-  "vibe": 0.643,
+  "vibe": 0.644,
   "lowcaps": 0.072
  },
  "style_weights": {
   "box": {
-   "white": 0.746,
-   "black": 0.254
+   "white": 0.742,
+   "black": 0.258
   },
   "cam": {
-   "small": 0.351,
-   "medium": 0.649
+   "small": 0.352,
+   "medium": 0.648
   },
   "hooklen": {
-   "tiny": 0.172,
-   "story": 0.828
+   "tiny": 0.17,
+   "story": 0.83
   },
   "punch": {
-   "off": 0.379,
-   "on": 0.621
+   "off": 0.378,
+   "on": 0.622
   },
   "pbar": {
    "off": 0.485,
@@ -187,8 +187,8 @@
    "short": 0.539
   },
   "look": {
-   "classic": 0.452,
-   "cinematic": 0.548
+   "classic": 0.448,
+   "cinematic": 0.552
   }
  },
  "top": [
@@ -252,6 +252,11 @@
   }
  },
  "feed": [
+  {
+   "at": "2026-12-04T09:41:22Z",
+   "kind": "data",
+   "text": "judged 103 videos (was 101)"
+  },
   {
    "at": "2026-12-03T11:20:37Z",
    "kind": "data",
@@ -396,11 +401,6 @@
    "at": "2026-11-28T00:32:34Z",
    "kind": "dropped",
    "text": "AVOID: has a number = no (0.76x views, 17 videos)"
-  },
-  {
-   "at": "2026-11-27T16:19:10Z",
-   "kind": "data",
-   "text": "judged 70 videos (was 69)"
   }
  ]
 }

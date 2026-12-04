@@ -1,13 +1,13 @@
 {
  "insights": {
-  "updated": "2026-12-04T07:40:37Z",
-  "videos": 101,
+  "updated": "2026-12-04T09:41:22Z",
+  "videos": 103,
   "v": 5,
   "findings": [
    {
     "feature": "streamer",
     "value": "xQc",
-    "x": 10.65,
+    "x": 10.17,
     "n": 3
    },
    {
@@ -19,13 +19,13 @@
    {
     "feature": "hook style",
     "value": "quote",
-    "x": 0.14,
+    "x": 0.13,
     "n": 5
    },
    {
     "feature": "hook length",
     "value": "long (90+)",
-    "x": 0.19,
+    "x": 0.16,
     "n": 4
    },
    {
@@ -37,7 +37,7 @@
    {
     "feature": "streamer",
     "value": "Clix",
-    "x": 0.3,
+    "x": 0.27,
     "n": 6
    },
    {
@@ -55,50 +55,56 @@
    {
     "feature": "CAPS words",
     "value": "4-6",
-    "x": 0.38,
+    "x": 0.37,
     "n": 6
    },
    {
     "feature": "style:hooklen",
     "value": "tiny",
-    "x": 0.42,
+    "x": 0.41,
     "n": 14
    },
    {
     "feature": "emotion word",
     "value": "LOSES IT",
-    "x": 2.3,
+    "x": 2.29,
     "n": 3
    },
    {
     "feature": "CAPS words",
     "value": "2-3",
-    "x": 0.49,
+    "x": 0.47,
     "n": 36
-   },
-   {
-    "feature": "streamer",
-    "value": "Kai",
-    "x": 1.99,
-    "n": 3
-   },
-   {
-    "feature": "style:cam",
-    "value": "medium",
-    "x": 0.51,
-    "n": 32
-   },
-   {
-    "feature": "streamer",
-    "value": "caseoh_",
-    "x": 1.93,
-    "n": 3
    },
    {
     "feature": "posted",
     "value": "morning (7-11)",
-    "x": 1.91,
-    "n": 21
+    "x": 2.06,
+    "n": 23
+   },
+   {
+    "feature": "style:cam",
+    "value": "medium",
+    "x": 0.5,
+    "n": 32
+   },
+   {
+    "feature": "streamer",
+    "value": "Kai",
+    "x": 1.98,
+    "n": 3
+   },
+   {
+    "feature": "style:punch",
+    "value": "off",
+    "x": 0.52,
+    "n": 14
+   },
+   {
+    "feature": "streamer",
+    "value": "caseoh_",
+    "x": 1.92,
+    "n": 3
    },
    {
     "feature": "style:box",
@@ -107,77 +113,71 @@
     "n": 9
    },
    {
-    "feature": "style:punch",
-    "value": "off",
-    "x": 0.53,
-    "n": 14
+    "feature": "hook style",
+    "value": "formula",
+    "x": 0.54,
+    "n": 19
    },
    {
     "feature": "question",
     "value": "yes",
-    "x": 1.85,
+    "x": 1.77,
     "n": 6
-   },
-   {
-    "feature": "hook style",
-    "value": "formula",
-    "x": 0.56,
-    "n": 19
-   },
-   {
-    "feature": "streamer",
-    "value": "IShowSpeed",
-    "x": 1.75,
-    "n": 12
    },
    {
     "feature": "CAPS words",
     "value": "0-1",
+    "x": 1.73,
+    "n": 61
+   },
+   {
+    "feature": "streamer",
+    "value": "IShowSpeed",
     "x": 1.7,
-    "n": 59
+    "n": 12
    },
    {
     "feature": "streamer",
     "value": "?",
-    "x": 1.62,
-    "n": 33
+    "x": 1.68,
+    "n": 35
    },
    {
     "feature": "style:cam",
     "value": "small",
-    "x": 0.62,
+    "x": 0.6,
     "n": 13
    }
   ],
   "guidance": [
    "AVOID: emotion word = STUNNED (0.3x views, 6 videos)",
-   "DO: question = yes (1.85x views, 6 videos)",
-   "AVOID: emotion word = SHOCKED (0.78x views, 13 videos)"
+   "DO: question = yes (1.77x views, 6 videos)",
+   "AVOID: emotion word = SHOCKED (0.74x views, 13 videos)"
   ],
   "weights": {
-   "formula": 0.076,
+   "formula": 0.075,
    "news": 0.07,
    "quote": 0.07,
    "question": 0.07,
-   "vibe": 0.643,
+   "vibe": 0.644,
    "lowcaps": 0.072
   },
   "style_weights": {
    "box": {
-    "white": 0.746,
-    "black": 0.254
+    "white": 0.742,
+    "black": 0.258
    },
    "cam": {
-    "small": 0.351,
-    "medium": 0.649
+    "small": 0.352,
+    "medium": 0.648
    },
    "hooklen": {
-    "tiny": 0.172,
-    "story": 0.828
+    "tiny": 0.17,
+    "story": 0.83
    },
    "punch": {
-    "off": 0.379,
-    "on": 0.621
+    "off": 0.378,
+    "on": 0.622
    },
    "pbar": {
     "off": 0.485,
@@ -188,8 +188,8 @@
     "short": 0.539
    },
    "look": {
-    "classic": 0.452,
-    "cinematic": 0.548
+    "classic": 0.448,
+    "cinematic": 0.552
    }
   },
   "top": [
@@ -253,6 +253,11 @@
    }
   },
   "feed": [
+   {
+    "at": "2026-12-04T09:41:22Z",
+    "kind": "data",
+    "text": "judged 103 videos (was 101)"
+   },
    {
     "at": "2026-12-03T11:20:37Z",
     "kind": "data",
@@ -397,15 +402,10 @@
     "at": "2026-11-28T00:32:34Z",
     "kind": "dropped",
     "text": "AVOID: has a number = no (0.76x views, 17 videos)"
-   },
-   {
-    "at": "2026-11-27T16:19:10Z",
-    "kind": "data",
-    "text": "judged 70 videos (was 69)"
    }
   ]
  },
- "updated": "2026-12-04T09:36:28Z",
+ "updated": "2026-12-04T09:41:22Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -418,7 +418,7 @@
    "first_seen": "2026-12-03T15:52:35Z",
    "text": "Vice city reaper lives on forever ✌️💀 #gta6 #nickeh30 #gta #gtavicecity ",
    "published": "2026-12-03T15:40:18+00:00",
-   "checked": "2026-12-04T09:31:27Z",
+   "checked": "2026-12-04T09:41:22Z",
    "views": 1189,
    "likes": 17,
    "clip": "",
@@ -431,7 +431,7 @@
    "first_seen": "2026-12-03T15:00:52Z",
    "text": "Vice city reaper will live on  #nickeh30 #gta6 #gta6clips #fyp ",
    "published": "",
-   "checked": "2026-12-04T09:31:27Z",
+   "checked": "2026-12-04T09:41:22Z",
    "views": 89,
    "clip": "",
    "campaign": "",
@@ -443,7 +443,7 @@
    "first_seen": "2026-12-02T16:02:36Z",
    "text": "calm down, everything's gonna be alright\" 💀 nick eh 30 gta 6 #nickeh30 #gta6 #fyp ",
    "published": "2026-12-02T16:00:32+00:00",
-   "checked": "2026-12-04T09:31:27Z",
+   "checked": "2026-12-04T09:41:22Z",
    "views": 1204,
    "likes": 23,
    "clip": "",
@@ -456,7 +456,7 @@
    "first_seen": "2026-12-02T15:26:23Z",
    "text": "nick eh 30 found a new use for the dump truck in gta 6 💀 #nickeh30 #gta6 #gta6clips #fyp ",
    "published": "",
-   "checked": "2026-12-04T09:31:27Z",
+   "checked": "2026-12-04T09:41:22Z",
    "views": 123,
    "clip": "",
    "campaign": "",
@@ -468,7 +468,7 @@
    "first_seen": "2026-12-02T14:41:05Z",
    "text": "Nickeh30 is actually insane  #NickEh30 #GTA6 #GTAVI #fyp",
    "published": "",
-   "checked": "2026-12-04T09:31:27Z",
+   "checked": "2026-12-04T09:41:22Z",
    "views": 88,
    "clip": "",
    "campaign": "",
@@ -480,7 +480,7 @@
    "first_seen": "2026-12-02T04:50:20Z",
    "text": "Nickeh30 situation is getting worse… #nickeh30 #gta6 😂 #GTA6 #GTAVI #gaming ",
    "published": "",
-   "checked": "2026-12-04T09:31:27Z",
+   "checked": "2026-12-04T09:41:22Z",
    "views": 49,
    "clip": "",
    "campaign": "",
@@ -492,7 +492,7 @@
    "first_seen": "2026-12-01T23:16:35Z",
    "text": "NickEh30 showing his demons 💔#gta6 #nickeh30 #gta6edit # 💀 Follow for daily clips GTA 6 highlight #GTA6 #GTAVI  ",
    "published": "",
-   "checked": "2026-12-04T09:31:27Z",
+   "checked": "2026-12-04T09:41:22Z",
    "views": 86,
    "clip": "",
    "campaign": "",
@@ -504,7 +504,7 @@
    "first_seen": "2026-12-01T16:53:00Z",
    "text": "Nick broke the game 💀 #gta6 #grandtheftauto6 #nickeh30 #edit 🤯",
    "published": "",
-   "checked": "2026-12-04T09:31:27Z",
+   "checked": "2026-12-04T09:41:22Z",
    "views": 116,
    "clip": "",
    "campaign": "",
@@ -516,7 +516,7 @@
    "first_seen": "2026-12-01T14:09:57Z",
    "text": "Gng this has to be the worst one yet ✌️💀 #gta6 #nickeh30 #GTAVI #fyp #xyzbca ",
    "published": "",
-   "checked": "2026-12-04T09:31:27Z",
+   "checked": "2026-12-04T09:41:22Z",
    "views": 104,
    "clip": "",
    "campaign": "",
@@ -528,7 +528,7 @@
    "first_seen": "2026-12-01T13:42:17Z",
    "text": "No swear words tho  #gta6 #gtavi #nickeh30 #fyp ",
    "published": "2026-12-01T13:36:27+00:00",
-   "checked": "2026-12-04T09:31:27Z",
+   "checked": "2026-12-04T09:41:22Z",
    "views": 1441,
    "likes": 21,
    "clip": "",
@@ -541,7 +541,7 @@
    "first_seen": "2026-12-01T13:21:00Z",
    "text": "Nick gets saved by dogs in GTA 6 😂💀 #gta6 #nickeh30 #fyp #GTAVI  ",
    "published": "",
-   "checked": "2026-12-04T09:31:27Z",
+   "checked": "2026-12-04T09:41:22Z",
    "views": 53,
    "clip": "",
    "campaign": "",
@@ -553,7 +553,7 @@
    "first_seen": "2026-12-01T02:05:50Z",
    "text": "nick eh 30 finds something creepy in gta 6 😳 Follow for daily Nick Eh 30 clips Nick Eh 30 GTA 6 stream highlight 🎥 @nickeh30 #NickEh30 #GTA6 #GTAVI #gaming #fyp",
    "published": "",
-   "checked": "2026-12-04T09:31:27Z",
+   "checked": "2026-12-04T09:41:22Z",
    "views": 206,
    "clip": "vod2945368698_4493",
    "campaign": "",
@@ -578,7 +578,7 @@
    "first_seen": "2026-11-30T20:10:06Z",
    "text": "Nick going on a legendary run 💀😂 #gta6 #grandtheftauto6 #nickeh30 #GTAVI ",
    "published": "",
-   "checked": "2026-12-04T09:31:27Z",
+   "checked": "2026-12-04T09:41:22Z",
    "views": 125,
    "clip": "",
    "campaign": "",
@@ -651,7 +651,7 @@
    "first_seen": "2026-11-30T15:26:16Z",
    "text": "Nick eh 30 records guy getting eaten by a bear in GTA 6 #nickeh30 #gtaworld #gtamemes #gta6 ",
    "published": "2026-11-30T15:23:47+00:00",
-   "checked": "2026-12-04T09:31:27Z",
+   "checked": "2026-12-04T09:41:22Z",
    "views": 3030,
    "likes": 40,
    "clip": "",
@@ -811,7 +811,7 @@
    "first_seen": "2026-11-27T06:18:15Z",
    "text": "It’s just evil at this point @Jynxzi #Jynxzi #GTA6 #GTAVI #gaming #fyp #nickeh30 ",
    "published": "2026-11-27T05:42:43+00:00",
-   "checked": "2026-12-04T09:31:27Z",
+   "checked": "2026-12-04T09:41:22Z",
    "views": 633,
    "likes": 5,
    "clip": "",
@@ -933,7 +933,7 @@
    "first_seen": "2026-11-25T18:43:01Z",
    "text": "What do you think about Nick not being family freindly? @Jynxzi #Jynxzi #GTA6 #GTAVI #gaming #fyp ",
    "published": "2026-11-25T18:35:15+00:00",
-   "checked": "2026-12-04T09:31:27Z",
+   "checked": "2026-12-04T09:41:22Z",
    "views": 958,
    "likes": 20,
    "clip": "",
@@ -1066,7 +1066,7 @@
    "first_seen": "2026-11-24T13:45:48Z",
    "text": "IShowSpeed lost it after staying awake for 3 days playing GTA 6 @IShowSpeed  #GTA6 #GTAVI #gaming ",
    "published": "2026-11-24T13:31:02+00:00",
-   "checked": "2026-12-04T09:31:27Z",
+   "checked": "2026-12-04T09:41:22Z",
    "views": 2575,
    "likes": 29,
    "clip": "SpookyHorribleMuleBabyRage-0yBY5UZSn_pb8r8-",
@@ -1191,7 +1191,7 @@
    "first_seen": "2026-11-23T14:30:14Z",
    "text": "xQc was shocked saying GTA 6 is a 7.8 without Verya on pc #xQc #GTA6 #GTAV #gaming #fyp ",
    "published": "2026-11-23T14:08:51+00:00",
-   "checked": "2026-12-04T09:31:27Z",
+   "checked": "2026-12-04T09:41:22Z",
    "views": 1497,
    "likes": 11,
    "clip": "DullPrettyCaterpillarKappaWealth-_PBk2Ut1sJ0GUkqc",
@@ -1338,7 +1338,7 @@
    "first_seen": "2026-11-22T04:41:02Z",
    "text": "Kai Cenat shocked seeing ufo in GTA 6 @kaicenat#KaiCenat #GTA6 #GTAVI #gaming #fyp ",
    "published": "2026-11-22T04:36:29+00:00",
-   "checked": "2026-12-04T09:31:27Z",
+   "checked": "2026-12-04T09:41:22Z",
    "views": 1254,
    "likes": 19,
    "clip": "vod2936683310_11535",
@@ -1394,7 +1394,7 @@
    "streamer": "Lacy"
   }
  ],
- "videos_checked": "2026-12-04T09:31:27Z",
+ "videos_checked": "2026-12-04T09:41:22Z",
  "buffer_ok": true,
  "buffer_error": "",
  "buffer_off": false,
@@ -1435,7 +1435,7 @@
  "ai_off": false,
  "follow_voice": "am_puck",
  "channel_check": {
-  "at": "2026-12-04T09:31:27Z",
+  "at": "2026-12-04T09:41:22Z",
   "youtube": "ok",
   "tiktok": "ok"
  },
@@ -4832,6 +4832,8 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-12-04T09:36:28Z",
- "log": []
+ "stats_updated": "2026-12-04T09:41:22Z",
+ "log": [
+  "[09:41:24Z] hook learner: 103 videos, 3 lessons"
+ ]
 }
