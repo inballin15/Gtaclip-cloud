@@ -4,19 +4,21 @@ big captions, zoom-blur whip into every shot, shake on reactions, flashes on the
 Inputs: /tmp/tr/trailer.mp4 (hand-edits branch: inputs/gta6_trailer1.mp4) + /tmp/tr/c/<login>_clip_NN.mp4
 (raw-footage release; Actions "best clips" window 2026-11-18:2026-11-20).
 SAFETY: the gameplay behind Kai / ohnePixel / Clix / IShowSpeed had nudity -> FACE-ONLY shots. Never show it.
-Run: python3 edits/launch_edit_v2.py -> /tmp/tr/GTA6_launch_day_edit_v2.mp4 (under 100 MB)
+Run: python3 edits/launch_edit_v2.py -> /tmp/tr/GTA6_launch_day_edit_916.mp4 (under 100 MB)
 """
 import subprocess
 from pathlib import Path
 
 T = Path("/tmp/tr"); C = T / "c"; W = T / "w2"; W.mkdir(exist_ok=True)
 FONT = str(Path(__file__).resolve().parent.parent / "fonts" / "Inter-Bold.otf")
-FPS, BW, BH = 30, 1080, 810
-BY = 560                                   # band top (bottom at 1370; captions under it, hook above it)
+FPS, BW, BH = 30, 1080, 1920                # Dec 4: full screen 9:16 (no bars)
+BY = 0
+CAPY, LOGOY = 1470, 150                     # caption line / the fading logo (inside TikTok's safe area)
 TR = T / "trailer.mp4"
 HOOK = []   # Dec 4: no top line - the GTA VI logo sits there instead and fades away (see logo_png)
 
-CAM = {"kaicenat_clip_00": (0.0023, 0.4056, 0.1977, 0.3123), "clix_clip_00": (0.0508, 0.0880, 0.1531, 0.2420),
+CAM = {"lacy_clip_00": (0.0702, 0.0855, 0.1487, 0.2351), "jynxzi_clip_03": (0.0058, 0.5368, 0.2931, 0.4632),
+       "kaicenat_clip_00": (0.0023, 0.4056, 0.1977, 0.3123), "clix_clip_00": (0.0508, 0.0880, 0.1531, 0.2420),
        "ishowspeed_clip_01": (0.0280, 0.4141, 0.1487, 0.2351), "ishowspeed_clip_00": (0.0, 0.43, 0.20, 0.235)}
 
 # (kind, source, start, dur, caption)  T trailer / S streamer frame (safe screens only) / F face only
@@ -27,10 +29,10 @@ COLD = [("F", "ishowspeed_clip_01", 0.0, 0.9, "AAAH!")]
 A = [("T", None, 3.24, 7 * PA, ""), ("S", "lacy_clip_00", 3.9, 6 * PA, "OH MY GOD"), ("T", None, 11.0, 3 * PA, ""),   # Lacy fills the trailer's own pause (9.45-9.8); cut + flash on the drop
      ("S", "jynxzi_clip_03", 4.9, 5 * PA, "GTA 6, COME ON!"), ("T", None, 13.2, 3 * PA, ""),
      ("F", "kaicenat_clip_00", 1.6, 3 * PA, "WHAT THE?!"), ("F", "ishowspeed_clip_00", 3.7, 3 * PA, "NOBODY GET TO SEE MY WIFE"),
-     ("T", None, 17.9, 3 * PA, "")]
+     ("W", None, 17.9, 3 * PA, "")]   # W = whole width (its "Rockstar Games presents" text)
 B = [("T", None, 70.21, 4 * PB, ""), ("F", "clix_clip_00", 3.0, 4 * PB, "WHAT DID I JUST GET MYSELF INTO"),
      ("T", None, 61.0, 4 * PB, ""), ("F", "ishowspeed_clip_01", 9.7, 2 * PB, "AAAH!"), ("T", None, 66.0, 3 * PB, ""),
-     ("T", None, 77.0, 3 * PB, ""), ("T", None, 80.13, 8 * PB, "")]   # ends 84.31 - "COMING 2025" shows from ~84.6
+     ("T", None, 77.0, 3 * PB, ""), ("L", None, 80.13, 8 * PB, "")]   # ends 84.31 - "COMING 2025" shows from ~84.6
 NAMES = {"lacy": "LACY", "jynxzi": "JYNXZI", "kaicenat": "KAI CENAT", "clix": "CLIX", "ishowspeed": "ISHOWSPEED"}
 
 
@@ -65,7 +67,7 @@ def shot(i, kind, name, ss, d, cap, hook=True, shake=False):
     out = W / f"v{i:02d}.mp4"
     n = int(round(d * FPS))
     # zoom-blur whip in (first 4 frames 1.22 -> 1.0) then a slow push (trailer) or settle (streamers)
-    push = "0.05*n/%d" % n if kind == "T" else "0"
+    push = "0.05*n/%d" % n if kind in ("T", "W", "L") else "0"
     z = f"(1+0.22*pow(max(0,1-n/4),2)+{push})"
     zoom = f"scale=w='trunc({BW}*{z}/2)*2+16':h='trunc({BH}*{z}/2)*2+16':eval=frame"
     sx = "8*sin(n*2.3)*max(0,1-n/10)" if shake else "0"
@@ -74,11 +76,24 @@ def shot(i, kind, name, ss, d, cap, hook=True, shake=False):
     blur = "gblur=sigma=14:enable='lt(n,2)',gblur=sigma=5:enable='between(n,2,3)'"
     if kind == "T":
         inp = ["-ss", f"{ss}", "-t", f"{d}", "-i", str(TR)]
-        f = f"[0:v]fps={FPS},scale=1440:810:flags=lanczos,crop={BW}:{BH},unsharp=5:5:0.7,{zoom},{cropz},{blur},setsar=1[b]"
-    elif kind == "S":   # the streamer's screen, left part (their webcam sits left), scaled to the band
+        f = (f"[0:v]fps={FPS},crop=ih*9/16:ih,scale={BW}:{BH}:flags=lanczos,hqdn3d=2:2:4:4,unsharp=7:7:1.0:5:5:0.4,"
+             f"{zoom},{cropz},{blur},setsar=1[b]")
+    elif kind in ("W", "L"):   # whole trailer width: centred text / the logo (L: logo big on black)
+        inp = ["-ss", f"{ss}", "-t", f"{d}", "-i", str(TR)]
+        if kind == "L":
+            f = (f"[0:v]fps={FPS},scale=1920:1080:flags=lanczos,crop={BW}:1080,unsharp=5:5:0.6[lg];"
+                 f"color=black:s={BW}x{BH}:r={FPS}:d={d}[k];[k][lg]overlay=0:(H-h)/2:shortest=1,{zoom},{cropz},setsar=1[b]")
+        else:
+            f = (f"[0:v]fps={FPS},split[w1][w2];[w1]crop=ih*9/16:ih,scale={BW}:{BH},boxblur=30:2,eq=brightness=-0.3[bg];"
+                 f"[w2]scale={BW}:-2:flags=lanczos,unsharp=5:5:0.7[fg];[bg][fg]overlay=0:(H-h)/2,{zoom},{cropz},{blur},setsar=1[b]")
+    elif kind == "S":   # their screen on top (safe start screens only), their face big underneath
+        x, y, w, h = CAM[name]
         inp = ["-ss", f"{ss}", "-t", f"{d}", "-i", src(name)]
-        f = (f"[0:v]fps={FPS},scale=1440:810:flags=lanczos,crop={BW}:{BH}:0:0,unsharp=5:5:0.6,"
-             f"colorbalance=rs=0.04:bs=-0.03:rh=0.03:bh=-0.04,{zoom},{cropz},{blur},setsar=1[b]")
+        f = (f"[0:v]fps={FPS},split=3[s1][s2][s3];[s1]scale=-2:{BH},crop={BW}:{BH},boxblur=30:2,eq=brightness=-0.25[bg];"
+             f"[s2]scale={BW}:608:flags=lanczos,unsharp=5:5:0.6[top];"
+             f"[s3]crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},hqdn3d=1.5:1.5:3:3,scale={BW}:-2:flags=lanczos,unsharp=5:5:0.9:3:3:0.4,"
+             f"colorbalance=rs=0.04:bs=-0.03:rh=0.03:bh=-0.04,crop={BW}:'min(ih,1060)'[face];"
+             f"[bg][top]overlay=0:250[t1];[t1][face]overlay=0:880,{zoom},{cropz},{blur},setsar=1[b]")
     else:               # face only, as big as fits, on a blurred copy of itself
         x, y, w, h = CAM[name]
         px, py = w * 0.08, h * 0.08            # Dec 4: a little room around the webcam (heads weren't cut tight)
@@ -86,9 +101,9 @@ def shot(i, kind, name, ss, d, cap, hook=True, shake=False):
         w, h = min(1 - x, w + 2 * px), min(1 - y, h + 2 * py)
         inp = ["-ss", f"{ss}", "-t", f"{d}", "-i", src(name)]
         f = (f"[0:v]fps={FPS},crop=iw*{w:.4f}:ih*{h:.4f}:iw*{x:.4f}:ih*{y:.4f},hqdn3d=1.5:1.5:3:3,split[c1][c2];"
-             f"[c1]scale={BW}:{BH},boxblur=26:2,eq=brightness=-0.18:saturation=0.8[bg];"
-             f"[c2]scale=-2:{BH}:flags=lanczos,unsharp=5:5:0.9:3:3:0.4,"
-             f"colorbalance=rs=0.04:bs=-0.03:rh=0.03:bh=-0.04,eq=contrast=1.06:gamma=0.97[fg];[bg][fg]overlay=(W-w)/2:0,"
+             f"[c1]scale=-2:{BH},crop={BW}:{BH},boxblur=30:2,eq=brightness=-0.22:saturation=0.8[bg];"
+             f"[c2]scale={BW}:-2:flags=lanczos,unsharp=5:5:0.9:3:3:0.4,"
+             f"colorbalance=rs=0.04:bs=-0.03:rh=0.03:bh=-0.04,eq=contrast=1.06:gamma=0.97[fg];[bg][fg]overlay=0:(H-h)/2,"
              f"{zoom},{cropz},{blur},setsar=1[b]")
     f += (f";[b]eq=contrast=1.07:saturation=1.1,vignette=PI/5,noise=alls=5:allf=t[b2];"
           f"color=black:s=1080x1920:r={FPS}:d={d}[bk];[bk][b2]overlay=0:{BY}:shortest=1")
@@ -99,7 +114,7 @@ def shot(i, kind, name, ss, d, cap, hook=True, shake=False):
     if cap:    # big caption under the picture; pops in
         size = 74 if len(cap) <= 16 else 58
         f += (f",drawtext=fontfile={FONT}:text='{esc(cap)}':fontsize={size}:fontcolor=white:borderw=6:bordercolor=black"
-              f":x=(w-text_w)/2:y={BY + BH + 50}:alpha='min(1,t/0.08)'")
+              f":x=(w-text_w)/2:y={CAPY}:alpha='min(1,t/0.08)'")
     f += ",format=yuv420p[v]"
     run(*inp, "-filter_complex", f, "-map", "[v]", "-frames:v", str(n), "-r", str(FPS),
         "-c:v", "libx264", "-preset", "medium", "-crf", "15", str(out))
@@ -117,7 +132,7 @@ def main():
         s = (s[0], s[1], s[2], nfr / FPS, s[4])
         p, d = shot(i, *s, shake=(s[0] == "F"))
         shots.append(p); starts.append(t)
-        if s[0] != "T":
+        if s[0] not in ("T", "W", "L"):
             ev.append((t, s[1], s[2], d))
         t += d
     total = t
@@ -129,7 +144,7 @@ def main():
     # the VI logo above the picture from the first frame, fading out until the big logo returns at the end
     lg = logo_png(); ls_ = total - B[-1][3]
     run("-i", str(W / "cat.mp4"), "-loop", "1", "-framerate", str(FPS), "-i", str(lg), "-filter_complex",
-        f"[1:v]format=rgba,fade=t=out:st=0.6:d={ls_ - 0.6:.2f}:alpha=1[lg];[0:v][lg]overlay=(W-w)/2:{BY - 315}:shortest=1,"
+        f"[1:v]format=rgba,fade=t=out:st=0.6:d={ls_ - 0.6:.2f}:alpha=1[lg];[0:v][lg]overlay=(W-w)/2:{LOGOY}:shortest=1,"
         + fl + ",format=yuv420p[v]", "-map", "[v]", "-c:v", "libx264", "-preset", "medium", "-crf", "15",
         "-r", str(FPS), str(W / "video.mp4"))
     # sound: cold-open scream alone, then the trailer song (two parts joined on a beat), dipped under every streamer
@@ -152,7 +167,7 @@ def main():
     flt += (f"{''.join(mix)}amix=inputs={len(mix)}:duration=longest:normalize=0,alimiter=limit=0.95,"
             f"aresample=48000,asetpts=N/SR/TB,atrim=0:{total:.3f},afade=t=out:st={total - 0.7:.3f}:d=0.7[a]")
     run(*ins, "-filter_complex", flt, "-map", "[a]", "-t", f"{total:.3f}", str(W / "audio.wav"))
-    out = T / "GTA6_launch_day_edit_v2.mp4"
+    out = T / "GTA6_launch_day_edit_916.mp4"
     run("-i", str(W / "video.mp4"), "-i", str(W / "audio.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264",
         "-preset", "slow", "-b:v", "17M", "-maxrate", "21M", "-bufsize", "34M", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "256k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(out))
