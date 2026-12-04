@@ -10,7 +10,7 @@ mkdir -p $T/{v10/b,best,g,n,ref,sep}
 dl() { rid=$(gh api repos/$R/releases/tags/$1 -q .id)
        set -- $(gh api --paginate "repos/$R/releases/$rid/assets?per_page=100" -q ".[]|select(.name|test(\"$2\"))|\"\(.id) \(.name)\"" | head -1) "$3"
        [ -s "$3/$2" ] || gh api -H "Accept: application/octet-stream" repos/$R/releases/assets/$1 > "$3/$2"; }
-for p in '^clip_02_' '^clip_04_' '^clip_09_' '^clip_14_' '^clip_18_' '^pick_PlainVainBison'; do dl raw-footage "$p" $T/best; done
+for p in '^clip_02_ModernPrettySalmonFloof\-NOA94s2iCBKUu7Kb\.mp4$' '^clip_04_BlindingNeighborlyOxChocolateRain\-ALweat\.mp4$' '^clip_09_InventivePreciousYamCharlieBitMe\-yk4n_Qb\.mp4$' '^clip_14_SolidRelatedLegImGlitch\-NO\-B69FhGvetGvA4\.mp4$' '^clip_18_ObedientMushyHawkLitty\-xYK3Biiuknh7Y3Oi\.mp4$' '^pick_PlainVainBisonCopyThis\-yjsGF\-3aQPwyeMa7\.mp4$'; do dl raw-footage "$p" $T/best; done   # exact names (other streamers' downloads reuse clip_NN_)
 dl raw-footage '^vod2945368698_6585_6615' $T/g
 [ -s $T/n/granny.mp4 ] || { dl site-big 'ScrumptiousSplendidChickenBudBlast-lpIFNJZqzLXTVkCJ_ab72203e' $T/n; mv $T/n/v__ed__Scrump*.mp4 $T/n/granny.mp4; }
 git fetch -q --depth=1 origin edit-audio
