@@ -16,7 +16,8 @@ BY = 560                                   # band top (bottom at 1370; captions 
 TR = T / "trailer.mp4"
 HOOK = []   # Dec 4: no top line - the GTA VI logo sits there instead and fades away (see logo_png)
 
-CAM = {"kaicenat_clip_00": (0.0023, 0.4056, 0.1977, 0.3123), "clix_clip_00": (0.0508, 0.0880, 0.1531, 0.2420),
+CAM = {"xqc_clip_05": (0.0, 0.0, 0.17, 0.225),
+       "kaicenat_clip_00": (0.0023, 0.4056, 0.1977, 0.3123), "clix_clip_00": (0.0508, 0.0880, 0.1531, 0.2420),
        "ishowspeed_clip_01": (0.0280, 0.4141, 0.1487, 0.2351), "ishowspeed_clip_00": (0.0, 0.43, 0.20, 0.235)}
 
 # (kind, source, start, dur, caption)  T trailer / S streamer frame (safe screens only) / F face only
@@ -28,7 +29,7 @@ A = [("T", None, 3.24, 7 * PA, ""), ("S", "lacy_clip_00", 3.9, 6 * PA, "OH MY GO
      ("S", "jynxzi_clip_03", 4.9, 5 * PA, "GTA 6, COME ON!"), ("T", None, 13.2, 3 * PA, ""),
      ("F", "kaicenat_clip_00", 1.6, 3 * PA, "WHAT THE?!"), ("F", "ishowspeed_clip_00", 3.7, 3 * PA, "NOBODY GET TO SEE MY WIFE"),
      ("T", None, 17.9, 3 * PA, "")]
-B = [("T", None, 70.21, 4 * PB, ""), ("F", "clix_clip_00", 3.0, 4 * PB, "WHAT DID I JUST GET MYSELF INTO"),
+B = [("T", None, 70.21, 4 * PB, ""), ("F", "xqc_clip_05", 4.6, 4 * PB, "THE GAME IS A MASTERPIECE"),   # Dec 4: xQc in for Clix,
      ("T", None, 61.0, 4 * PB, ""), ("F", "ishowspeed_clip_01", 9.7, 2 * PB, "AAAH!"), ("T", None, 66.0, 3 * PB, ""),
      ("T", None, 77.0, 3 * PB, ""), ("T", None, 80.13, 8 * PB, "")]   # ends 84.31 - "COMING 2025" shows from ~84.6
 NAMES = {"lacy": "LACY", "jynxzi": "JYNXZI", "kaicenat": "KAI CENAT", "clix": "CLIX", "ishowspeed": "ISHOWSPEED"}
