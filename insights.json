@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-05T00:02:57Z",
+ "updated": "2026-12-05T02:07:01Z",
  "videos": 103,
  "v": 5,
  "findings": [
   {
    "feature": "streamer",
    "value": "xQc",
-   "x": 10.16,
+   "x": 10.15,
    "n": 3
   },
   {
@@ -194,7 +194,7 @@
  "top": [
   {
    "hook": "Nick eh 30 records guy getting eaten by a bear in GTA 6",
-   "views": 3034
+   "views": 3036
   },
   {
    "hook": "IShowSpeed lost it after staying awake for 3 days playing GTA 6",
