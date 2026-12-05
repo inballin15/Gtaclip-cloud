@@ -1,3 +1,4 @@
+import os
 """Best-of footage for hand-made edits (Dec 3): a streamer's most-watched GTA 6 Twitch clips of ALL time (not just
 recent ones), downloaded at full quality, with word timings for captions.
 Usage: python best_clips.py <login> <how many to download> [extra audio file to transcribe]
@@ -35,7 +36,12 @@ for _ in range(10):   # Twitch gives the most-viewed first; read a few pages to 
     cur = (r.get("pagination") or {}).get("cursor")
     if not cur:
         break
-gta = [c for c in clips if str(c.get("game_id")) == game]
+MATCH = os.environ.get("MATCH", "").strip()   # Dec 5: e.g. "captain x|drake|fortnite" -> any game, titles matching
+if MATCH:
+    import re as _re
+    gta = [c for c in clips if _re.search(MATCH, c.get("title", ""), _re.I)]
+else:
+    gta = [c for c in clips if str(c.get("game_id")) == game]
 if IDS:   # specific clips (e.g. a store robbery for an edit), in the order given
     gta = [c for i in IDS for c in (fc.helix(h, "clips", id=i).get("data") or [])]
 gta.sort(key=lambda c: -c.get("view_count", 0))
