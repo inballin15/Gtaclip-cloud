@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T14:13:19Z",
+ "updated": "2026-12-05T16:16:53Z",
  "videos": 105,
  "v": 5,
  "findings": [
@@ -12,7 +12,7 @@
   {
    "feature": "streamer",
    "value": "xQc",
-   "x": 9.64,
+   "x": 9.63,
    "n": 3
   },
   {
@@ -66,7 +66,7 @@
   {
    "feature": "style:hooklen",
    "value": "tiny",
-   "x": 0.41,
+   "x": 0.42,
    "n": 14
   },
   {
@@ -78,7 +78,7 @@
   {
    "feature": "emotion word",
    "value": "LOSES IT",
-   "x": 2.25,
+   "x": 2.24,
    "n": 3
   },
   {
@@ -114,13 +114,13 @@
   {
    "feature": "streamer",
    "value": "caseoh_",
-   "x": 1.89,
+   "x": 1.88,
    "n": 3
   },
   {
    "feature": "style:punch",
    "value": "off",
-   "x": 0.53,
+   "x": 0.54,
    "n": 14
   },
   {
@@ -158,7 +158,7 @@
   "news": 0.069,
   "quote": 0.069,
   "question": 0.069,
-  "vibe": 0.652,
+  "vibe": 0.653,
   "lowcaps": 0.069
  },
  "style_weights": {
@@ -171,24 +171,24 @@
    "medium": 0.652
   },
   "hooklen": {
-   "tiny": 0.174,
-   "story": 0.826
+   "tiny": 0.175,
+   "story": 0.825
   },
   "punch": {
-   "off": 0.387,
-   "on": 0.613
+   "off": 0.388,
+   "on": 0.612
   },
   "pbar": {
-   "off": 0.471,
-   "on": 0.529
+   "off": 0.47,
+   "on": 0.53
   },
   "cap": {
    "plain": 0.462,
    "short": 0.538
   },
   "look": {
-   "classic": 0.468,
-   "cinematic": 0.532
+   "classic": 0.469,
+   "cinematic": 0.531
   }
  },
  "top": [
