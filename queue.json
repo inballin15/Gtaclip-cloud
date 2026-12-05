@@ -1,0 +1,2948 @@
+{
+ "site_build": "230a813ce3",
+ "updated": "2026-12-05T22:52:24Z",
+ "paused": true,
+ "posting_on": false,
+ "ready": [
+  {
+   "id": "vod2949876699_21093",
+   "status": "new",
+   "source": "vod",
+   "streamer": "Clix",
+   "login": "clix",
+   "tag": "#Clix",
+   "campaign": "Clix",
+   "title": "🎄  (GOLD SKIN DROPS) FORTNITE LIVE EVENT & NEW INFINITE SEASON! 🎄 CLIXMAS DAY 4  @ 5:51:33",
+   "views": 0,
+   "created": "2026-12-05T19:22:22Z",
+   "found": "2026-12-05T20:20:41Z",
+   "twitch": "https://www.twitch.tv/videos/2949876699?t=5h51m33s",
+   "transcript": "Oh my gosh. It's in the map. Oh my god, it's in the map. It's in the map. It's in the map. Oh my god. My gosh. It's so beautiful.",
+   "seconds": 27,
+   "moment": {
+    "score": 8.75,
+    "reasons": [
+     "big reaction",
+     "fast talking"
+    ],
+    "ai_score": 9.0
+   },
+   "cam_v": 6,
+   "cam": "0.0938,0.2000,0.1477,0.2333",
+   "cam_q": "edge",
+   "hook": "clix loses it over the new map",
+   "hook_kind": "ai",
+   "viral": 90,
+   "viral_verdict": "post",
+   "viral_why": "big reaction, fast talking",
+   "src_h": 1080,
+   "style": {
+    "box": "white",
+    "cam": "medium",
+    "hooklen": "tiny",
+    "punch": "on",
+    "pbar": "on",
+    "cap": "short",
+    "look": "cinematic"
+   },
+   "trim": [
+    11.0,
+    27.0
+   ],
+   "span": [
+    11.0,
+    27.0
+   ],
+   "avail": [
+    0.0,
+    27.17
+   ],
+   "avail_max": [
+    0.0,
+    27.17
+   ],
+   "pic_ok": true,
+   "cap_q": "Have you seen the new map yet or are you still exploring?",
+   "in_game": false,
+   "hook_variant": "vibe",
+   "irl_x": -1,
+   "cine": {
+    "text": "Oh my gosh, it's so beautiful",
+    "a": 3.81,
+    "b": 15.26
+   },
+   "cine_v": 1,
+   "cam_used": "0.0938,0.2000,0.1477,0.2333",
+   "layout_used": "full",
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "fab09383cc",
+   "final_s": 16,
+   "clean_v": "4956388fb1",
+   "rendered": 1796502390,
+   "wide": {
+    "k": "q2-0.00-27.2-73344882",
+    "t0": 0.0,
+    "t1": 27.17
+   },
+   "ed": {
+    "k": "0fc7231b",
+    "t0": 0.0,
+    "t1": 27.17,
+    "path": "v/ed/vod2949876699_21093_0fc7231b.mp4"
+   },
+   "video": "v/vod2949876699_21093_final.mp4",
+   "poster": "v/vod2949876699_21093.jpg",
+   "final": "v/vod2949876699_21093_final.mp4?v=fab09383cc&r=1796502390",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/vod2949876699_21093_final.mp4?v=fab09383cc&r=1796502390",
+   "clean": "v/vod2949876699_21093_clean.mp4?v=4956388fb1&r=1796502390",
+   "cap_tt": "clix loses it over the new map 💀\n\n#Clix #gaming #streamer #fyp",
+   "yt_title": "clix loses it over the new map #Shorts #Clix",
+   "src": "v/vod2949876699_21093_src.jpg",
+   "wide_src": "v/vod2949876699_21093_wide.mp4?k=q2-0.00-27.2-73344882",
+   "vposter": "v/vod2949876699_21093_p.jpg?r=1796502390",
+   "ed_src": "v/ed/vod2949876699_21093_0fc7231b.mp4",
+   "clipped": "2026-12-05T19:22:22Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "vod2949909516_24269",
+   "status": "new",
+   "source": "vod",
+   "streamer": "Nick Eh 30",
+   "login": "nickeh30",
+   "tag": "#NickEh30",
+   "campaign": "",
+   "title": "FREE GOLD SKIN DROPS - FORTNITE LIVE EVENT + NEW SEASON | use code NickEh30 #Epi @ 6:44:29",
+   "views": 0,
+   "created": "2026-12-05T21:00:20Z",
+   "found": "2026-12-05T21:48:35Z",
+   "twitch": "https://www.twitch.tv/videos/2949909516?t=6h44m29s",
+   "transcript": "He just fell to his dead What It must've been an AI Wait, that's crazy That's Actually crazy You guys are enjoying the stream with that ball of turn on occasion. Let's go Nick. Hey start it. Oh, it's faces",
+   "seconds": 29,
+   "moment": {
+    "score": 7.04,
+    "reasons": [
+     "hype words",
+     "fast talking"
+    ],
+    "ai_score": 9.0
+   },
+   "cam_v": 6,
+   "cam": "0,0.15,0.23,0.46",
+   "cam_q": "learned",
+   "hook": "Nick Eh 30 LOST IT after securing a Victory Royale in Fortnite",
+   "hook_kind": "ai",
+   "viral": 90,
+   "viral_verdict": "post",
+   "viral_why": "hype words, fast talking",
+   "src_h": 1080,
+   "style": {
+    "box": "white",
+    "cam": "medium",
+    "hooklen": "story",
+    "punch": "on",
+    "pbar": "off",
+    "cap": "short",
+    "look": "cinematic"
+   },
+   "trim": [
+    8.0,
+    26.0
+   ],
+   "span": [
+    8.0,
+    26.0
+   ],
+   "avail": [
+    0.0,
+    28.62
+   ],
+   "avail_max": [
+    0.0,
+    28.62
+   ],
+   "pic_ok": true,
+   "cap_q": "How many Victory Royales have you managed to get this season?",
+   "in_game": false,
+   "hook_variant": "quote",
+   "irl_x": -1,
+   "cine": {
+    "text": "He just belted his dead",
+    "a": 1.96,
+    "b": 5.17
+   },
+   "cine_v": 1,
+   "cam_used": "0.0000,0.1500,0.2300,0.4024",
+   "layout_used": "full",
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "d162002019",
+   "final_s": 18,
+   "clean_v": "9ca8aa9e12",
+   "rendered": 1796507831,
+   "wide": {
+    "k": "q2-0.00-28.6-75013710",
+    "t0": 0.0,
+    "t1": 28.62
+   },
+   "ed": {
+    "k": "dd77c271",
+    "t0": 0.0,
+    "t1": 28.62,
+    "path": "v/ed/vod2949909516_24269_dd77c271.mp4"
+   },
+   "video": "v/vod2949909516_24269_final.mp4",
+   "poster": "v/vod2949909516_24269.jpg",
+   "final": "v/vod2949909516_24269_final.mp4?v=d162002019&r=1796507831",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/vod2949909516_24269_final.mp4?v=d162002019&r=1796507831",
+   "clean": "v/vod2949909516_24269_clean.mp4?v=9ca8aa9e12&r=1796507831",
+   "cap_tt": "Nick Eh 30 lost it after securing a Victory Royale in Fortnite 😂\n\n#NickEh30 #gaming #streamer #fyp",
+   "yt_title": "Nick Eh 30 lost it after securing a Victory Royale in Fortnite #Shorts #NickEh30",
+   "src": "v/vod2949909516_24269_src.jpg",
+   "wide_src": "v/vod2949909516_24269_wide.mp4?k=q2-0.00-28.6-75013710",
+   "vposter": "v/vod2949909516_24269_p.jpg?r=1796507831",
+   "ed_src": "v/ed/vod2949909516_24269_dd77c271.mp4",
+   "clipped": "2026-12-05T21:00:20Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "SmokyNaiveSalmonRuleFive-ynbzmGeHby9DpQqU",
+   "status": "new",
+   "streamer": "IShowSpeed",
+   "login": "ishowspeed",
+   "tag": "#IShowSpeed",
+   "campaign": "",
+   "title": "speed reaction to finding his look alike in a grocer store is insane",
+   "views": 30,
+   "created": "2026-12-04T14:58:06Z",
+   "found": "2026-12-05T11:21:45Z",
+   "twitch": "https://www.twitch.tv/ishowspeed/clip/SmokyNaiveSalmonRuleFive-ynbzmGeHby9DpQqU",
+   "transcript": "Said dog put money my family savings Yes Go back that's you Go back that's you That's me So now say this person look like me Now saying this person look like me by stop playing with me, bro. It's too early in the morning for y'all to be playing bro",
+   "seconds": 60,
+   "topic": "GTA 6",
+   "topic_tags": "#GTA6 #GTAVI #gaming",
+   "cam": "0.004,0.432,0.194,0.214",
+   "cam_q": "learned",
+   "cam_v": 6,
+   "hook": "IShowSpeed lost it when he found his exact lookalike in a grocery store",
+   "hook_kind": "ai",
+   "style": {
+    "box": "black",
+    "cam": "small",
+    "hooklen": "story",
+    "punch": "on",
+    "pbar": "off",
+    "cap": "short",
+    "look": "classic"
+   },
+   "trim": [
+    46.0,
+    60.0
+   ],
+   "span": [
+    46.0,
+    60.0
+   ],
+   "avail": [
+    0.0,
+    59.98
+   ],
+   "avail_max": [
+    0.0,
+    59.98
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cap_q": "Do you think this NPC actually looks like IShowSpeed?",
+   "hook_variant": "vibe",
+   "irl_x": -1,
+   "hd_cam": "0.004,0.432,0.194,0.214",
+   "cap_cut": 0.097,
+   "cam_used": "0.004,0.432,0.194,0.214",
+   "layout_used": "split",
+   "peak_at": 7.0,
+   "peak_src": 53.0,
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "5150c1a787",
+   "final_s": 14,
+   "clean_v": "6e336a54f1",
+   "rendered": 1796471610,
+   "wide": {
+    "k": "q2-0.00-60.0-21214337",
+    "t0": 0.0,
+    "t1": 59.98
+   },
+   "ed": {
+    "k": "4cb0d239",
+    "t0": 0.0,
+    "t1": 59.98,
+    "path": "v/ed/SmokyNaiveSalmonRuleFive-ynbzmGeHby9DpQqU_4cb0d239.mp4"
+   },
+   "hd": true,
+   "viral": 88,
+   "viral_why": "High energy reaction to a lookalike creates immediate viewer engagement",
+   "viral_verdict": "post",
+   "video": "v/SmokyNaiveSalmonRuleFive-ynbzmGeHby9DpQqU_final.mp4",
+   "poster": "v/SmokyNaiveSalmonRuleFive-ynbzmGeHby9DpQqU.jpg",
+   "final": "v/SmokyNaiveSalmonRuleFive-ynbzmGeHby9DpQqU_final.mp4?v=5150c1a787&r=1796471610",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/SmokyNaiveSalmonRuleFive-ynbzmGeHby9DpQqU_final.mp4?v=5150c1a787&r=1796471610",
+   "clean": "v/SmokyNaiveSalmonRuleFive-ynbzmGeHby9DpQqU_clean.mp4?v=6e336a54f1&r=1796471610",
+   "cap_tt": "IShowSpeed lost it when he found his exact lookalike in a grocery store 🔥\n\n#IShowSpeed #GTA6 #GTAVI #fyp",
+   "yt_title": "IShowSpeed lost it when he found his exact lookalike in a grocery store… #Shorts #IShowSpeed",
+   "src": "v/SmokyNaiveSalmonRuleFive-ynbzmGeHby9DpQqU_src.jpg",
+   "wide_src": "v/SmokyNaiveSalmonRuleFive-ynbzmGeHby9DpQqU_wide.mp4?k=q2-0.00-60.0-21214337",
+   "vposter": "v/SmokyNaiveSalmonRuleFive-ynbzmGeHby9DpQqU_p.jpg?r=1796471610",
+   "ed_src": "v/ed/SmokyNaiveSalmonRuleFive-ynbzmGeHby9DpQqU_4cb0d239.mp4",
+   "clipped": "2026-12-04T14:58:06Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "vod2950170688_3820",
+   "status": "new",
+   "source": "vod",
+   "streamer": "Lacy",
+   "login": "lacy",
+   "tag": "#Lacy",
+   "campaign": "Lacy",
+   "title": "⭐ (GOLD SKIN DROPS) DRAKE CONCERT FORTNITE LIVE EVENT ⭐ NEW INFINITE SEASON! ⭐ M @ 1:03:40",
+   "views": 0,
+   "created": "2026-12-05T19:25:01Z",
+   "found": "2026-12-05T20:48:16Z",
+   "twitch": "https://www.twitch.tv/videos/2950170688?t=1h3m40s",
+   "transcript": "For that first person We First person for night building in first person. Oh my god",
+   "seconds": 25,
+   "moment": {
+    "score": 8.8,
+    "reasons": [
+     "big reaction",
+     "fast talking"
+    ],
+    "ai_score": 8.0
+   },
+   "cam_v": 6,
+   "cam": "0.0518,0.0042,0.1723,0.2722",
+   "cam_q": "edge",
+   "hook": "lacy lost it watching this insane fortnite event",
+   "hook_kind": "ai",
+   "viral": 80,
+   "viral_verdict": "post",
+   "viral_why": "big reaction, fast talking",
+   "src_h": 1080,
+   "style": {
+    "box": "white",
+    "cam": "medium",
+    "hooklen": "story",
+    "punch": "on",
+    "pbar": "off",
+    "cap": "short",
+    "look": "classic"
+   },
+   "trim": [
+    0.0,
+    16.0
+   ],
+   "span": [
+    0.0,
+    16.0
+   ],
+   "avail": [
+    0.0,
+    25.48
+   ],
+   "avail_max": [
+    0.0,
+    25.48
+   ],
+   "pic_ok": true,
+   "cap_q": "Have you ever seen a live event drop like this before?",
+   "in_game": false,
+   "layout": "react",
+   "react": true,
+   "watching": "Fortnite",
+   "react_view": "",
+   "hook_variant": "vibe",
+   "cam_used": "0.0518,0.0042,0.1723,0.2722",
+   "layout_used": "react",
+   "peak_at": 11.0,
+   "peak_src": 11.0,
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "8f775c7a46",
+   "final_s": 16,
+   "clean_v": "a1c43b4504",
+   "rendered": 1796504406,
+   "wide": {
+    "k": "q2-0.00-25.5-77186468",
+    "t0": 0.0,
+    "t1": 25.48
+   },
+   "ed": {
+    "k": "9476f7c7",
+    "t0": 0.0,
+    "t1": 25.48,
+    "path": "v/ed/vod2950170688_3820_9476f7c7.mp4"
+   },
+   "video": "v/vod2950170688_3820_final.mp4",
+   "poster": "v/vod2950170688_3820.jpg",
+   "final": "v/vod2950170688_3820_final.mp4?v=8f775c7a46&r=1796504406",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/vod2950170688_3820_final.mp4?v=8f775c7a46&r=1796504406",
+   "clean": "v/vod2950170688_3820_clean.mp4?v=a1c43b4504&r=1796504406",
+   "cap_tt": "lacy lost it watching this insane fortnite event 🤯\n\n#Lacy #gaming #streamer #fyp",
+   "yt_title": "lacy lost it watching this insane fortnite event #Shorts #Lacy",
+   "src": "v/vod2950170688_3820_src.jpg",
+   "wide_src": "v/vod2950170688_3820_wide.mp4?k=q2-0.00-25.5-77186468",
+   "vposter": "v/vod2950170688_3820_p.jpg?r=1796504406",
+   "ed_src": "v/ed/vod2950170688_3820_9476f7c7.mp4",
+   "clipped": "2026-12-05T19:25:01Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "DeliciousDeafArmadilloPanicBasket-wXWq5j93exE8gOOr",
+   "status": "new",
+   "streamer": "ohnePixel",
+   "login": "ohnepixel",
+   "tag": "#ohnePixel",
+   "campaign": "",
+   "title": "gta6",
+   "views": 33,
+   "created": "2026-12-05T07:25:08Z",
+   "found": "2026-12-05T19:57:16Z",
+   "twitch": "https://www.twitch.tv/ohnepixel/clip/DeliciousDeafArmadilloPanicBasket-wXWq5j93exE8gOOr",
+   "transcript": "What's this? It's a mermaid. What are you even doing? Get down! These helmet assholes are doing more bullshit over here! Oh, from below. Come out! We get this shot and people will be selling their organs to buy some death and he coins. Get the angle! Fight it! Shit! So is you really Black Dragon Billy? Right. Fight it! What the fuck? Ha! Ha! Ha! You! No! It's over there! No, you, you, you!",
+   "seconds": 60,
+   "topic": "GTA 6",
+   "topic_tags": "#GTA6 #GTAVI #gaming",
+   "cam": "0.05,0.64,0.24,0.36",
+   "cam_q": "learned",
+   "cam_v": 6,
+   "hook": "ohnePixel lost it while encountering a strange mermaid character in GTA 6",
+   "hook_kind": "ai",
+   "style": {
+    "box": "white",
+    "cam": "medium",
+    "hooklen": "story",
+    "punch": "on",
+    "pbar": "off",
+    "cap": "plain",
+    "look": "classic"
+   },
+   "trim": [
+    32.0,
+    48.0
+   ],
+   "span": [
+    32.0,
+    48.0
+   ],
+   "avail": [
+    0.0,
+    60.0
+   ],
+   "avail_max": [
+    0.0,
+    60.0
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cap_q": "Would you have survived that fight or nah?",
+   "hook_variant": "vibe",
+   "irl_x": -1,
+   "hd_cam": "0.05,0.64,0.24,0.36",
+   "cap_cut": 0.0,
+   "cam_used": "0.05,0.64,0.24,0.36",
+   "layout_used": "split",
+   "peak_at": 4.0,
+   "peak_src": 36.0,
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "add5e5ead4",
+   "final_s": 16,
+   "clean_v": "5073a7a5e9",
+   "rendered": 1796504272,
+   "wide": {
+    "k": "q2-0.00-60.0-24031773",
+    "t0": 0.0,
+    "t1": 60.0
+   },
+   "ed": {
+    "k": "64c914ed",
+    "t0": 0.0,
+    "t1": 60.0,
+    "path": "v/ed/DeliciousDeafArmadilloPanicBasket-wXWq5j93exE8gOOr_64c914ed.mp4"
+   },
+   "viral": 35,
+   "viral_why": "Chaotic gameplay lacks clear narrative or viral payoff for viewers",
+   "viral_verdict": "skip",
+   "hd": true,
+   "video": "v/DeliciousDeafArmadilloPanicBasket-wXWq5j93exE8gOOr_final.mp4",
+   "poster": "v/DeliciousDeafArmadilloPanicBasket-wXWq5j93exE8gOOr.jpg",
+   "final": "v/DeliciousDeafArmadilloPanicBasket-wXWq5j93exE8gOOr_final.mp4?v=add5e5ead4&r=1796504272",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/DeliciousDeafArmadilloPanicBasket-wXWq5j93exE8gOOr_final.mp4?v=add5e5ead4&r=1796504272",
+   "clean": "v/DeliciousDeafArmadilloPanicBasket-wXWq5j93exE8gOOr_clean.mp4?v=5073a7a5e9&r=1796504272",
+   "cap_tt": "ohnePixel lost it while encountering a strange mermaid character in GTA 6 😂\nFollow for daily ohnePixel clips\n\nohnePixel GTA 6 stream highlight 🎥 @ohnepixel\n\n#ohnePixel #GTA6 #GTAVI #gaming #fyp",
+   "yt_title": "ohnePixel lost it while encountering a strange mermaid character in GTA 6 #Shorts #ohnePixel",
+   "src": "v/DeliciousDeafArmadilloPanicBasket-wXWq5j93exE8gOOr_src.jpg",
+   "wide_src": "v/DeliciousDeafArmadilloPanicBasket-wXWq5j93exE8gOOr_wide.mp4?k=q2-0.00-60.0-24031773",
+   "vposter": "v/DeliciousDeafArmadilloPanicBasket-wXWq5j93exE8gOOr_p.jpg?r=1796504272",
+   "ed_src": "v/ed/DeliciousDeafArmadilloPanicBasket-wXWq5j93exE8gOOr_64c914ed.mp4",
+   "clipped": "2026-12-05T07:25:08Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "BreakableResilientCatNerfRedBlaster-3GdL_noedDHS15Ff",
+   "status": "new",
+   "streamer": "Marlon",
+   "login": "marlon",
+   "tag": "#Marlon",
+   "campaign": "",
+   "title": "kidnapping doctor bill for the pills gta6",
+   "views": 30,
+   "created": "2026-12-04T23:34:09Z",
+   "found": "2026-12-05T22:19:56Z",
+   "twitch": "https://www.twitch.tv/marlon/clip/BreakableResilientCatNerfRedBlaster-3GdL_noedDHS15Ff",
+   "transcript": "okay you just kick back and let the dunk master work his magic hey hey look that's his dog look casual I'll sort this whole thing out is this guy expecting a yo jesus it's me remember I don't have any change that's good with the pill is this for real doctor bill it's dunk how many scripts you write for me man I I don't know you man when you was running the clinic I was in and out like two times a day come on man keep your voice down I think I can help um we don't need your cash it's pills were after 60s 30s 15s the ones you used to hand out like and what are you talking about you know you got them you're a dirty doc come on have to stuff out on the street is poison right now I don't do that anymore no one does hey um I forgot my wallet home",
+   "seconds": 60,
+   "topic": "GTA 6",
+   "topic_tags": "#GTA6 #GTAVI #gaming",
+   "cam": "0.1095,0.0042,0.1776,0.2806",
+   "cam_q": "learned",
+   "cam_v": 6,
+   "hook": "Marlon lost it when demanding specific pills from Doctor Bill in GTA 6",
+   "hook_kind": "ai",
+   "style": {
+    "box": "black",
+    "cam": "medium",
+    "hooklen": "story",
+    "punch": "off",
+    "pbar": "off",
+    "cap": "short",
+    "look": "cinematic"
+   },
+   "trim": [
+    20.0,
+    37.0
+   ],
+   "span": [
+    20.0,
+    37.0
+   ],
+   "avail": [
+    0.0,
+    59.98
+   ],
+   "avail_max": [
+    0.0,
+    59.98
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cap_q": "Have you ever seen an NPC interaction this detailed in a game before?",
+   "hook_variant": "vibe",
+   "irl_x": -1,
+   "cine": {
+    "text": "You was running the clinic. I was in an outlet",
+    "a": 14.51,
+    "b": 17.0
+   },
+   "cine_v": 1,
+   "cam_used": "0.1095,0.0042,0.1776,0.2806",
+   "layout_used": "full",
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "3144a14025",
+   "final_s": 17,
+   "clean_v": "8f8b855a9f",
+   "rendered": 1796511319,
+   "wide": {
+    "k": "q2-0.00-60.0-22772333",
+    "t0": 0.0,
+    "t1": 59.98
+   },
+   "ed": {
+    "k": "cd7e92de",
+    "t0": 0.0,
+    "t1": 59.98,
+    "path": "v/ed/BreakableResilientCatNerfRedBlaster-3GdL_noedDHS15Ff_cd7e92de.mp4"
+   },
+   "viral": 35,
+   "viral_why": "Confusing dialogue and lack of clear payoff limits viral potential",
+   "viral_verdict": "skip",
+   "video": "v/BreakableResilientCatNerfRedBlaster-3GdL_noedDHS15Ff_final.mp4",
+   "poster": "v/BreakableResilientCatNerfRedBlaster-3GdL_noedDHS15Ff.jpg",
+   "final": "v/BreakableResilientCatNerfRedBlaster-3GdL_noedDHS15Ff_final.mp4?v=3144a14025&r=1796511319",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/BreakableResilientCatNerfRedBlaster-3GdL_noedDHS15Ff_final.mp4?v=3144a14025&r=1796511319",
+   "clean": "v/BreakableResilientCatNerfRedBlaster-3GdL_noedDHS15Ff_clean.mp4?v=8f8b855a9f&r=1796511319",
+   "cap_tt": "Marlon lost it when demanding specific pills from Doctor Bill in GTA 6 😂\n\n#Marlon #GTA6 #GTAVI #fyp",
+   "yt_title": "Marlon lost it when demanding specific pills from Doctor Bill in GTA 6 #Shorts #Marlon",
+   "src": "v/BreakableResilientCatNerfRedBlaster-3GdL_noedDHS15Ff_src.jpg",
+   "wide_src": "v/BreakableResilientCatNerfRedBlaster-3GdL_noedDHS15Ff_wide.mp4?k=q2-0.00-60.0-22772333",
+   "vposter": "v/BreakableResilientCatNerfRedBlaster-3GdL_noedDHS15Ff_p.jpg?r=1796511319",
+   "ed_src": "v/ed/BreakableResilientCatNerfRedBlaster-3GdL_noedDHS15Ff_cd7e92de.mp4",
+   "clipped": "2026-12-04T23:34:09Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "BadSleepyAirGuitarNononoCat-703jSt_g6kXHc_g3",
+   "status": "new",
+   "streamer": "Kai Cenat",
+   "login": "kaicenat",
+   "tag": "#KaiCenat",
+   "campaign": "Kai",
+   "title": "crazy drive leads to crash",
+   "views": 30,
+   "created": "2026-12-04T18:32:11Z",
+   "found": "2026-12-05T13:23:18Z",
+   "twitch": "https://www.twitch.tv/kaicenat/clip/BadSleepyAirGuitarNononoCat-703jSt_g6kXHc_g3",
+   "transcript": "",
+   "seconds": 29,
+   "topic": "GTA 6",
+   "topic_tags": "#GTA6 #GTAVI #gaming",
+   "cam": "0.0375,0.4056,0.0836,0.1321",
+   "cam_q": "learned",
+   "cam_v": 6,
+   "hook": "Kai Cenat LOST IT after crashing during a crazy drive in GTA 6",
+   "hook_kind": "ai",
+   "style": {
+    "box": "white",
+    "cam": "medium",
+    "hooklen": "story",
+    "punch": "off",
+    "pbar": "on",
+    "cap": "short",
+    "look": "classic"
+   },
+   "trim": [
+    14.0,
+    28.0
+   ],
+   "span": [
+    14.0,
+    28.0
+   ],
+   "avail": [
+    0.0,
+    28.55
+   ],
+   "avail_max": [
+    0.0,
+    28.55
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cap_q": "Would you have survived that crash or nah?",
+   "hook_variant": "vibe",
+   "irl_x": -1,
+   "hd_cam": "0.0375,0.4056,0.0836,0.1321",
+   "cap_cut": 0.0,
+   "cam_used": "0.0375,0.4056,0.0836,0.1321",
+   "layout_used": "split",
+   "peak_at": 3.0,
+   "peak_src": 17.0,
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "fec66c0118",
+   "final_s": 14,
+   "clean_v": "e06401175c",
+   "rendered": 1796478934,
+   "wide": {
+    "k": "q2-0.00-28.6-15309558",
+    "t0": 0.0,
+    "t1": 28.55
+   },
+   "ed": {
+    "k": "9c824d95",
+    "t0": 0.0,
+    "t1": 28.55,
+    "path": "v/ed/BadSleepyAirGuitarNononoCat-703jSt_g6kXHc_g3_9c824d95.mp4"
+   },
+   "hd": true,
+   "viral": 68,
+   "viral_why": "Good streamer appeal but empty transcript limits the precise payoff details",
+   "viral_verdict": "maybe",
+   "video": "v/BadSleepyAirGuitarNononoCat-703jSt_g6kXHc_g3_final.mp4",
+   "poster": "v/BadSleepyAirGuitarNononoCat-703jSt_g6kXHc_g3.jpg",
+   "final": "v/BadSleepyAirGuitarNononoCat-703jSt_g6kXHc_g3_final.mp4?v=fec66c0118&r=1796478934",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/BadSleepyAirGuitarNononoCat-703jSt_g6kXHc_g3_final.mp4?v=fec66c0118&r=1796478934",
+   "clean": "v/BadSleepyAirGuitarNononoCat-703jSt_g6kXHc_g3_clean.mp4?v=e06401175c&r=1796478934",
+   "cap_tt": "Kai Cenat lost it after crashing during a crazy drive in GTA 6 🤯\n\n#KaiCenat #GTA6 #GTAVI #fyp",
+   "yt_title": "Kai Cenat lost it after crashing during a crazy drive in GTA 6 #Shorts #KaiCenat",
+   "src": "v/BadSleepyAirGuitarNononoCat-703jSt_g6kXHc_g3_src.jpg",
+   "wide_src": "v/BadSleepyAirGuitarNononoCat-703jSt_g6kXHc_g3_wide.mp4?k=q2-0.00-28.6-15309558",
+   "vposter": "v/BadSleepyAirGuitarNononoCat-703jSt_g6kXHc_g3_p.jpg?r=1796478934",
+   "ed_src": "v/ed/BadSleepyAirGuitarNononoCat-703jSt_g6kXHc_g3_9c824d95.mp4",
+   "clipped": "2026-12-04T18:32:11Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "vod2949909516_3606",
+   "status": "new",
+   "source": "vod",
+   "streamer": "Nick Eh 30",
+   "login": "nickeh30",
+   "tag": "#NickEh30",
+   "campaign": "",
+   "title": "FREE GOLD SKIN DROPS - FORTNITE LIVE EVENT + NEW SEASON | use code NickEh30 #Epi @ 1:00:06",
+   "views": 0,
+   "created": "2026-12-05T15:15:57Z",
+   "found": "2026-12-05T15:44:58Z",
+   "twitch": "https://www.twitch.tv/videos/2949909516?t=1h0m6s",
+   "transcript": "To come back here, and I wouldn't have came back here and got the pirate shop token assuming we get it had it not been for the homie Let's see. Oh my god. Oh my god wait. He might be on something. Oh My get that was a good troll epic, but we got one more chest Ah That was a crazy troll by epic games That was actually Insane",
+   "seconds": 29,
+   "moment": {
+    "score": 6.61,
+    "reasons": [
+     "fast talking"
+    ],
+    "ai_score": 9.0
+   },
+   "cam_v": 6,
+   "cam": "0,0.15,0.23,0.46",
+   "cam_q": "learned",
+   "hook": "nick eh 30 lost it after this epic loot drop",
+   "hook_kind": "ai",
+   "viral": 90,
+   "viral_verdict": "post",
+   "viral_why": "fast talking",
+   "src_h": 1080,
+   "style": {
+    "box": "black",
+    "cam": "small",
+    "hooklen": "story",
+    "punch": "on",
+    "pbar": "off",
+    "cap": "plain",
+    "look": "classic"
+   },
+   "trim": [
+    10.0,
+    24.5
+   ],
+   "span": [
+    10.0,
+    24.5
+   ],
+   "avail": [
+    0.0,
+    29.48
+   ],
+   "avail_max": [
+    0.0,
+    29.48
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cap_q": "Have you ever found this much loot in a single chest before?",
+   "hook_variant": "vibe",
+   "irl_x": -1,
+   "hd_cam": "0.0000,0.1500,0.2300,0.3912",
+   "cap_cut": 0.0,
+   "cam_used": "0.0000,0.1500,0.2300,0.3912",
+   "layout_used": "split",
+   "peak_at": 5.0,
+   "peak_src": 15.0,
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "8cfc56b5e1",
+   "final_s": 14,
+   "clean_v": "9ca8aa9e12",
+   "rendered": 1796488768,
+   "wide": {
+    "k": "q2-0.00-29.5-82303253",
+    "t0": 0.0,
+    "t1": 29.48
+   },
+   "ed": {
+    "k": "2833b300",
+    "t0": 0.0,
+    "t1": 29.48,
+    "path": "v/ed/vod2949909516_3606_2833b300.mp4"
+   },
+   "hd": true,
+   "video": "v/vod2949909516_3606_final.mp4",
+   "poster": "v/vod2949909516_3606.jpg",
+   "final": "v/vod2949909516_3606_final.mp4?v=8cfc56b5e1&r=1796488768",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/vod2949909516_3606_final.mp4?v=8cfc56b5e1&r=1796488768",
+   "clean": "v/vod2949909516_3606_clean.mp4?v=9ca8aa9e12&r=1796488768",
+   "cap_tt": "nick eh 30 lost it after this epic loot drop 😳\nFollow for daily Nick Eh 30 clips\n\nNick Eh 30 GTA 6 stream highlight 🎥 @nickeh30\n\n#NickEh30 #GTA6 #GTAVI #gaming #fyp",
+   "yt_title": "nick eh 30 lost it after this epic loot drop | Nick Eh 30 GTA 6 #Shorts #NickEh30",
+   "src": "v/vod2949909516_3606_src.jpg",
+   "wide_src": "v/vod2949909516_3606_wide.mp4?k=q2-0.00-29.5-82303253",
+   "vposter": "v/vod2949909516_3606_p.jpg?r=1796488768",
+   "ed_src": "v/ed/vod2949909516_3606_2833b300.mp4",
+   "clipped": "2026-12-05T15:15:57Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "JoyousCreativeCheesePJSugar-eLrhcHhYQlPHG-mf",
+   "status": "new",
+   "streamer": "IShowSpeed",
+   "login": "ishowspeed",
+   "tag": "#IShowSpeed",
+   "campaign": "",
+   "title": "speed",
+   "views": 30,
+   "created": "2026-12-05T04:58:51Z",
+   "found": "2026-12-05T20:48:16Z",
+   "twitch": "https://www.twitch.tv/ishowspeed/clip/JoyousCreativeCheesePJSugar-eLrhcHhYQlPHG-mf",
+   "transcript": "Bro, I did not press that, what is this game doing? Bro, walk through a locula like Lemium Hall bro. Bro, walk bro, walk through a locula like Lemium Hall. Am I tweaking? Come on Jason, let's dance.",
+   "seconds": 30,
+   "topic": "GTA 6",
+   "topic_tags": "#GTA6 #GTAVI #gaming",
+   "cam": "0.004,0.432,0.194,0.214",
+   "cam_q": "learned",
+   "cam_v": 6,
+   "viral": 42,
+   "viral_why": "Clear reaction to game glitch, relatable frustration, decent viral potential",
+   "viral_verdict": "skip",
+   "hook": "speed lost it watching jason dance in the club",
+   "hook_kind": "ai",
+   "style": {
+    "box": "white",
+    "cam": "small",
+    "hooklen": "story",
+    "punch": "off",
+    "pbar": "on",
+    "cap": "plain",
+    "look": "cinematic"
+   },
+   "trim": [
+    9.0,
+    25.0
+   ],
+   "span": [
+    9.0,
+    25.0
+   ],
+   "avail": [
+    0.0,
+    30.0
+   ],
+   "avail_max": [
+    0.0,
+    30.0
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cap_q": "Would you have been able to keep your cool in this club?",
+   "hook_variant": "vibe",
+   "irl_x": -1,
+   "cine": {
+    "text": "Bro, what the look you look like let me am all bro",
+    "a": 0.0,
+    "b": 4.28
+   },
+   "cine_v": 1,
+   "cam_used": "0.004,0.432,0.194,0.214",
+   "layout_used": "full",
+   "view_ok": false,
+   "view_why": "the picture is black / too dark",
+   "final_v": "08c759545a",
+   "final_s": 16,
+   "clean_v": "6e336a54f1",
+   "rendered": 1796504487,
+   "wide": {
+    "k": "q2-0.00-30.0-15034859",
+    "t0": 0.0,
+    "t1": 30.0
+   },
+   "ed": {
+    "k": "e4451fe5",
+    "t0": 0.0,
+    "t1": 30.0,
+    "path": "v/ed/JoyousCreativeCheesePJSugar-eLrhcHhYQlPHG-mf_e4451fe5.mp4"
+   },
+   "video": "v/JoyousCreativeCheesePJSugar-eLrhcHhYQlPHG-mf_final.mp4",
+   "poster": "v/JoyousCreativeCheesePJSugar-eLrhcHhYQlPHG-mf.jpg",
+   "final": "v/JoyousCreativeCheesePJSugar-eLrhcHhYQlPHG-mf_final.mp4?v=08c759545a&r=1796504487",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/JoyousCreativeCheesePJSugar-eLrhcHhYQlPHG-mf_final.mp4?v=08c759545a&r=1796504487",
+   "clean": "v/JoyousCreativeCheesePJSugar-eLrhcHhYQlPHG-mf_clean.mp4?v=6e336a54f1&r=1796504487",
+   "cap_tt": "speed lost it watching jason dance in the club 😳\nFollow for daily IShowSpeed clips\n\nIShowSpeed GTA 6 stream highlight 🎥 @ishowspeed\n\n#IShowSpeed #GTA6 #GTAVI #gaming #fyp",
+   "yt_title": "speed lost it watching jason dance in the club | IShowSpeed GTA 6 #Shorts #IShowSpeed",
+   "src": "v/JoyousCreativeCheesePJSugar-eLrhcHhYQlPHG-mf_src.jpg",
+   "wide_src": "v/JoyousCreativeCheesePJSugar-eLrhcHhYQlPHG-mf_wide.mp4?k=q2-0.00-30.0-15034859",
+   "vposter": "v/JoyousCreativeCheesePJSugar-eLrhcHhYQlPHG-mf_p.jpg?r=1796504487",
+   "ed_src": "v/ed/JoyousCreativeCheesePJSugar-eLrhcHhYQlPHG-mf_e4451fe5.mp4",
+   "clipped": "2026-12-05T04:58:51Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "vod2949876699_18289",
+   "status": "new",
+   "source": "vod",
+   "streamer": "Clix",
+   "login": "clix",
+   "tag": "#Clix",
+   "campaign": "Clix",
+   "title": "🎄  (GOLD SKIN DROPS) FORTNITE LIVE EVENT & NEW INFINITE SEASON! 🎄 CLIXMAS DAY 4  @ 5:04:49",
+   "views": 0,
+   "created": "2026-12-05T18:35:38Z",
+   "found": "2026-12-05T19:17:43Z",
+   "twitch": "https://www.twitch.tv/videos/2949876699?t=5h4m49s",
+   "transcript": "Okay, okay. All of a sudden mid-scan Miss where you're using giveaways and fake PCs for tax fraud. All of a sudden you get the pirate token and now you're taking the pirate token away from little kids who have spent hundreds of hours trying to get it. You're a terrible user. Yep, yep. Hey, who are you, Lazy? Hey, screw you, Lazy.",
+   "seconds": 26,
+   "moment": {
+    "score": 8.16,
+    "reasons": [
+     "hype words"
+    ],
+    "ai_score": 9.0
+   },
+   "cam_v": 6,
+   "cam": "0.0863,0.2000,0.1477,0.2333",
+   "cam_q": "edge",
+   "hook": "clix roasted lazy for scamming kids in this wild rant",
+   "hook_kind": "ai",
+   "viral": 90,
+   "viral_verdict": "post",
+   "viral_why": "hype words",
+   "src_h": 1080,
+   "style": {
+    "box": "white",
+    "cam": "medium",
+    "hooklen": "story",
+    "punch": "on",
+    "pbar": "off",
+    "cap": "plain",
+    "look": "cinematic"
+   },
+   "trim": [
+    0.0,
+    16.0
+   ],
+   "span": [
+    0.0,
+    16.0
+   ],
+   "avail": [
+    0.0,
+    25.85
+   ],
+   "avail_max": [
+    0.0,
+    25.85
+   ],
+   "pic_ok": true,
+   "cap_q": "Do you think Clix was right to call out Lazy like that?",
+   "in_game": false,
+   "layout": "react",
+   "react": true,
+   "watching": "Kai Cenat",
+   "react_view": "",
+   "hook_variant": "vibe",
+   "cine": {
+    "text": "Okay, okay",
+    "a": 0.0,
+    "b": 3.1
+   },
+   "cine_v": 1,
+   "cam_used": "0.0863,0.2000,0.1477,0.2333",
+   "layout_used": "full",
+   "view_ok": false,
+   "view_why": "the picture is black / too dark",
+   "final_v": "763e086e54",
+   "final_s": 16,
+   "clean_v": "1b2a55dce9",
+   "rendered": 1796498799,
+   "wide": {
+    "k": "q2-0.00-25.9-44008039",
+    "t0": 0.0,
+    "t1": 25.85
+   },
+   "ed": {
+    "k": "a340ce2c",
+    "t0": 0.0,
+    "t1": 25.85,
+    "path": "v/ed/vod2949876699_18289_a340ce2c.mp4"
+   },
+   "video": "v/vod2949876699_18289_final.mp4",
+   "poster": "v/vod2949876699_18289.jpg",
+   "final": "v/vod2949876699_18289_final.mp4?v=763e086e54&r=1796498799",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/vod2949876699_18289_final.mp4?v=763e086e54&r=1796498799",
+   "clean": "v/vod2949876699_18289_clean.mp4?v=1b2a55dce9&r=1796498799",
+   "cap_tt": "clix roasted lazy for scamming kids in this wild rant 🤯\nFollow for daily Clix clips\n\nClix stream highlight 🎥 @clix\n\n#Clix #gaming #streamer #fyp",
+   "yt_title": "clix roasted lazy for scamming kids in this wild rant #Shorts #Clix",
+   "src": "v/vod2949876699_18289_src.jpg",
+   "wide_src": "v/vod2949876699_18289_wide.mp4?k=q2-0.00-25.9-44008039",
+   "vposter": "v/vod2949876699_18289_p.jpg?r=1796498799",
+   "ed_src": "v/ed/vod2949876699_18289_a340ce2c.mp4",
+   "clipped": "2026-12-05T18:35:38Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "vod2949909516_22671",
+   "status": "new",
+   "source": "vod",
+   "streamer": "Nick Eh 30",
+   "login": "nickeh30",
+   "tag": "#NickEh30",
+   "campaign": "",
+   "title": "FREE GOLD SKIN DROPS - FORTNITE LIVE EVENT + NEW SEASON | use code NickEh30 #Epi @ 6:17:51",
+   "views": 0,
+   "created": "2026-12-05T20:33:42Z",
+   "found": "2026-12-05T21:18:02Z",
+   "twitch": "https://www.twitch.tv/videos/2949909516?t=6h17m51s",
+   "transcript": "How is nobody picking up gum gum fruit crazy stuff? Wait, did you take fall damage now from the flint knock or like or do they remove it? I mean, oh they did remove it",
+   "seconds": 27,
+   "moment": {
+    "score": 8.32,
+    "reasons": [
+     "fast talking",
+     "strong opening line"
+    ],
+    "ai_score": 8.0
+   },
+   "cam_v": 6,
+   "cam": "0,0.15,0.23,0.46",
+   "cam_q": "learned",
+   "hook": "nobody is picking up this item",
+   "hook_kind": "ai",
+   "viral": 80,
+   "viral_verdict": "post",
+   "viral_why": "fast talking, strong opening line",
+   "src_h": 1080,
+   "style": {
+    "box": "white",
+    "cam": "small",
+    "hooklen": "story",
+    "punch": "on",
+    "pbar": "off",
+    "cap": "short",
+    "look": "classic"
+   },
+   "trim": [
+    1.0,
+    15.5
+   ],
+   "span": [
+    1.0,
+    15.5
+   ],
+   "avail": [
+    0.0,
+    27.3
+   ],
+   "avail_max": [
+    0.0,
+    27.3
+   ],
+   "pic_ok": true,
+   "cap_q": "Have you ever seen anyone actually use the gum gum fruit in a match?",
+   "in_game": false,
+   "hook_variant": "vibe",
+   "irl_x": -1,
+   "hd_cam": "0.0000,0.1500,0.2300,0.3996",
+   "cap_cut": 0.0,
+   "cam_used": "0.0000,0.1500,0.2300,0.3996",
+   "layout_used": "split",
+   "peak_at": 8.0,
+   "peak_src": 9.0,
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "2e3d548626",
+   "final_s": 14,
+   "clean_v": "9ca8aa9e12",
+   "rendered": 1796508724,
+   "wide": {
+    "k": "q2-0.00-27.3-71542569",
+    "t0": 0.0,
+    "t1": 27.3
+   },
+   "ed": {
+    "k": "e1be4e44",
+    "t0": 0.0,
+    "t1": 27.3,
+    "path": "v/ed/vod2949909516_22671_e1be4e44.mp4"
+   },
+   "hd": true,
+   "video": "v/vod2949909516_22671_final.mp4",
+   "poster": "v/vod2949909516_22671.jpg",
+   "final": "v/vod2949909516_22671_final.mp4?v=2e3d548626&r=1796508724",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/vod2949909516_22671_final.mp4?v=2e3d548626&r=1796508724",
+   "clean": "v/vod2949909516_22671_clean.mp4?v=9ca8aa9e12&r=1796508724",
+   "cap_tt": "nobody is picking up this item 😂\n\n#NickEh30 #gaming #streamer #fyp",
+   "yt_title": "nobody is picking up this item #Shorts #NickEh30",
+   "src": "v/vod2949909516_22671_src.jpg",
+   "wide_src": "v/vod2949909516_22671_wide.mp4?k=q2-0.00-27.3-71542569",
+   "vposter": "v/vod2949909516_22671_p.jpg?r=1796508724",
+   "ed_src": "v/ed/vod2949909516_22671_e1be4e44.mp4",
+   "clipped": "2026-12-05T20:33:42Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "vod2949909516_16834",
+   "status": "new",
+   "source": "vod",
+   "streamer": "Nick Eh 30",
+   "login": "nickeh30",
+   "tag": "#NickEh30",
+   "campaign": "",
+   "title": "FREE GOLD SKIN DROPS - FORTNITE LIVE EVENT + NEW SEASON | use code NickEh30 #Epi @ 4:40:34",
+   "views": 0,
+   "created": "2026-12-05T18:56:25Z",
+   "found": "2026-12-05T20:20:41Z",
+   "twitch": "https://www.twitch.tv/videos/2949909516?t=4h40m34s",
+   "transcript": "Oh my gosh, oh my gosh your servers actually work wait are people not able to get on wait What's the player count right now? Oh my god? It's it was at 18 million What oh what was that? Oh That's not she's being activated looks like a little dino. Oh dinosaur",
+   "seconds": 32,
+   "moment": {
+    "score": 7.8,
+    "reasons": [
+     "hype words",
+     "fast talking"
+    ],
+    "ai_score": 8.0
+   },
+   "cam_v": 6,
+   "cam": "0,0.15,0.23,0.46",
+   "cam_q": "learned",
+   "hook": "nick eh 30 reacts to the dinosaur event",
+   "hook_kind": "ai",
+   "viral": 80,
+   "viral_verdict": "post",
+   "viral_why": "hype words, fast talking",
+   "src_h": 1080,
+   "style": {
+    "box": "white",
+    "cam": "medium",
+    "hooklen": "story",
+    "punch": "on",
+    "pbar": "on",
+    "cap": "short",
+    "look": "classic"
+   },
+   "trim": [
+    9.0,
+    27.0
+   ],
+   "span": [
+    9.0,
+    27.0
+   ],
+   "avail": [
+    0.0,
+    31.6
+   ],
+   "avail_max": [
+    0.0,
+    31.6
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cap_q": "Did you see the dinosaur event or were you busy playing?",
+   "hook_variant": "vibe",
+   "irl_x": -1,
+   "hd_cam": "0.0000,0.1500,0.2300,0.4010",
+   "cap_cut": 0.0,
+   "cam_used": "0.0000,0.1500,0.2300,0.4010",
+   "layout_used": "split",
+   "peak_at": 9.0,
+   "peak_src": 18.0,
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "fbf13fb4b8",
+   "final_s": 18,
+   "clean_v": "9ca8aa9e12",
+   "rendered": 1796506275,
+   "wide": {
+    "k": "q2-0.00-31.6-78509187",
+    "t0": 0.0,
+    "t1": 31.6
+   },
+   "ed": {
+    "k": "e943b99c",
+    "t0": 0.0,
+    "t1": 31.6,
+    "path": "v/ed/vod2949909516_16834_e943b99c.mp4"
+   },
+   "hd": true,
+   "video": "v/vod2949909516_16834_final.mp4",
+   "poster": "v/vod2949909516_16834.jpg",
+   "final": "v/vod2949909516_16834_final.mp4?v=fbf13fb4b8&r=1796506275",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/vod2949909516_16834_final.mp4?v=fbf13fb4b8&r=1796506275",
+   "clean": "v/vod2949909516_16834_clean.mp4?v=9ca8aa9e12&r=1796506275",
+   "cap_tt": "nick eh 30 reacts to the dinosaur event 🤯\n\n#NickEh30 #GTA6 #GTAVI #fyp",
+   "yt_title": "nick eh 30 reacts to the dinosaur event | Nick Eh 30 GTA 6 #Shorts #NickEh30",
+   "src": "v/vod2949909516_16834_src.jpg",
+   "wide_src": "v/vod2949909516_16834_wide.mp4?k=q2-0.00-31.6-78509187",
+   "vposter": "v/vod2949909516_16834_p.jpg?r=1796506275",
+   "ed_src": "v/ed/vod2949909516_16834_e943b99c.mp4",
+   "clipped": "2026-12-05T18:56:25Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "vod2950170688_4360",
+   "status": "new",
+   "source": "vod",
+   "streamer": "Lacy",
+   "login": "lacy",
+   "tag": "#Lacy",
+   "campaign": "Lacy",
+   "title": "⭐ (GOLD SKIN DROPS) DRAKE CONCERT FORTNITE LIVE EVENT ⭐ NEW INFINITE SEASON! ⭐ M @ 1:12:40",
+   "views": 0,
+   "created": "2026-12-05T19:34:01Z",
+   "found": "2026-12-05T20:48:16Z",
+   "twitch": "https://www.twitch.tv/videos/2950170688?t=1h12m40s",
+   "transcript": "Not a dope You call me a torch You're so annoying Like why do you guys get me excited that Drake posted me and then just like laugh at me. It's actually weird",
+   "seconds": 26,
+   "moment": {
+    "score": 7.67,
+    "reasons": [
+     "hype words",
+     "fast talking"
+    ],
+    "ai_score": 7.0
+   },
+   "cam_v": 6,
+   "cam": "0.6443,0.0042,0.3287,0.5194",
+   "cam_q": "learned",
+   "hook": "lacy got annoyed after fans lied about drake posting him",
+   "hook_kind": "ai",
+   "viral": 70,
+   "viral_verdict": "post",
+   "viral_why": "hype words, fast talking",
+   "src_h": 1080,
+   "style": {
+    "box": "white",
+    "cam": "small",
+    "hooklen": "story",
+    "punch": "on",
+    "pbar": "on",
+    "cap": "short",
+    "look": "cinematic"
+   },
+   "trim": [
+    9.0,
+    25.0
+   ],
+   "span": [
+    9.0,
+    25.0
+   ],
+   "avail": [
+    0.0,
+    25.6
+   ],
+   "avail_max": [
+    0.0,
+    25.6
+   ],
+   "pic_ok": true,
+   "cap_q": "Have you ever been trolled by your own chat like this?",
+   "in_game": false,
+   "hook_variant": "vibe",
+   "irl_x": 0.5025679647922516,
+   "cam_used": "0.6443,0.0042,0.3287,0.5194",
+   "layout_used": "irl:0.503",
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "54588e9034",
+   "final_s": 15,
+   "clean_v": "f7758b0035",
+   "rendered": 1796504747,
+   "wide": {
+    "k": "q2-0.00-25.6-35124022",
+    "t0": 0.0,
+    "t1": 25.6
+   },
+   "ed": {
+    "k": "7dce2047",
+    "t0": 0.0,
+    "t1": 25.6,
+    "path": "v/ed/vod2950170688_4360_7dce2047.mp4"
+   },
+   "video": "v/vod2950170688_4360_final.mp4",
+   "poster": "v/vod2950170688_4360.jpg",
+   "final": "v/vod2950170688_4360_final.mp4?v=54588e9034&r=1796504747",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/vod2950170688_4360_final.mp4?v=54588e9034&r=1796504747",
+   "clean": "v/vod2950170688_4360_clean.mp4?v=f7758b0035&r=1796504747",
+   "cap_tt": "lacy got annoyed after fans lied about drake posting him 🔥\n\n#Lacy #gaming #streamer #fyp",
+   "yt_title": "lacy got annoyed after fans lied about drake posting him #Shorts #Lacy",
+   "src": "v/vod2950170688_4360_src.jpg",
+   "wide_src": "v/vod2950170688_4360_wide.mp4?k=q2-0.00-25.6-35124022",
+   "vposter": "v/vod2950170688_4360_p.jpg?r=1796504747",
+   "ed_src": "v/ed/vod2950170688_4360_7dce2047.mp4",
+   "clipped": "2026-12-05T19:34:01Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "vod2949909516_15703",
+   "status": "new",
+   "source": "vod",
+   "streamer": "Nick Eh 30",
+   "login": "nickeh30",
+   "tag": "#NickEh30",
+   "campaign": "",
+   "title": "FREE GOLD SKIN DROPS - FORTNITE LIVE EVENT + NEW SEASON | use code NickEh30 #Epi @ 4:21:43",
+   "views": 0,
+   "created": "2026-12-05T18:37:34Z",
+   "found": "2026-12-05T19:17:43Z",
+   "twitch": "https://www.twitch.tv/videos/2949909516?t=4h21m43s",
+   "transcript": "the captain take down your poster except okay it was insane I'm challenging them I'm challenging them max graphics too early wait for the bell what the heck I lost no way",
+   "seconds": 24,
+   "moment": {
+    "score": 7.02,
+    "reasons": [
+     "fast talking"
+    ],
+    "ai_score": 8.0
+   },
+   "cam_v": 6,
+   "cam": "0,0.15,0.23,0.46",
+   "cam_q": "learned",
+   "hook": "Nick Eh 30 lost it after failing to wait for the bell",
+   "hook_kind": "ai",
+   "viral": 80,
+   "viral_verdict": "post",
+   "viral_why": "fast talking",
+   "src_h": 1080,
+   "style": {
+    "box": "white",
+    "cam": "small",
+    "hooklen": "tiny",
+    "punch": "on",
+    "pbar": "off",
+    "cap": "plain",
+    "look": "cinematic"
+   },
+   "trim": [
+    8.0,
+    24.0
+   ],
+   "span": [
+    8.0,
+    24.0
+   ],
+   "avail": [
+    0.0,
+    24.23
+   ],
+   "avail_max": [
+    0.0,
+    24.23
+   ],
+   "pic_ok": true,
+   "cap_q": "Have you ever messed up a duel by going too early?",
+   "in_game": false,
+   "hook_variant": "lowcaps",
+   "irl_x": -1,
+   "cine": {
+    "text": "No way",
+    "a": 10.53,
+    "b": 13.24
+   },
+   "cine_v": 1,
+   "cam_used": "0,0.15,0.23,0.46",
+   "layout_used": "full",
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "f5f0f62ee3",
+   "final_s": 16,
+   "clean_v": "9ca8aa9e12",
+   "rendered": 1796498962,
+   "wide": {
+    "k": "q2-0.00-24.2-66076861",
+    "t0": 0.0,
+    "t1": 24.23
+   },
+   "ed": {
+    "k": "6a7ba8a7",
+    "t0": 0.0,
+    "t1": 24.23,
+    "path": "v/ed/vod2949909516_15703_6a7ba8a7.mp4"
+   },
+   "video": "v/vod2949909516_15703_final.mp4",
+   "poster": "v/vod2949909516_15703.jpg",
+   "final": "v/vod2949909516_15703_final.mp4?v=f5f0f62ee3&r=1796498962",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/vod2949909516_15703_final.mp4?v=f5f0f62ee3&r=1796498962",
+   "clean": "v/vod2949909516_15703_clean.mp4?v=9ca8aa9e12&r=1796498962",
+   "cap_tt": "Nick Eh 30 lost it after failing to wait for the bell 🔥\nFollow for daily Nick Eh 30 clips\n\nNick Eh 30 stream highlight 🎥 @nickeh30\n\n#NickEh30 #gaming #streamer #fyp",
+   "yt_title": "Nick Eh 30 lost it after failing to wait for the bell #Shorts #NickEh30",
+   "src": "v/vod2949909516_15703_src.jpg",
+   "wide_src": "v/vod2949909516_15703_wide.mp4?k=q2-0.00-24.2-66076861",
+   "vposter": "v/vod2949909516_15703_p.jpg?r=1796498962",
+   "ed_src": "v/ed/vod2949909516_15703_6a7ba8a7.mp4",
+   "clipped": "2026-12-05T18:37:34Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "vod2949909516_3715",
+   "status": "new",
+   "source": "vod",
+   "streamer": "Nick Eh 30",
+   "login": "nickeh30",
+   "tag": "#NickEh30",
+   "campaign": "",
+   "title": "FREE GOLD SKIN DROPS - FORTNITE LIVE EVENT + NEW SEASON | use code NickEh30 #Epi @ 1:01:55",
+   "views": 0,
+   "created": "2026-12-05T15:17:46Z",
+   "found": "2026-12-05T15:44:58Z",
+   "twitch": "https://www.twitch.tv/videos/2949909516?t=1h1m55s",
+   "transcript": "That could literally have been the pirate token. I ain't even trolling. It could be in there And it's all thanks to our teammate because you know it. Oh No, we'll never know now We'll never know",
+   "seconds": 22,
+   "moment": {
+    "score": 6.93,
+    "reasons": [
+     "fast talking"
+    ],
+    "ai_score": 8.0
+   },
+   "cam_v": 6,
+   "cam": "0,0.15,0.23,0.46",
+   "cam_q": "learned",
+   "hook": "he really did not have to do that",
+   "hook_kind": "ai",
+   "viral": 80,
+   "viral_verdict": "post",
+   "viral_why": "fast talking",
+   "src_h": 1080,
+   "style": {
+    "box": "white",
+    "cam": "small",
+    "hooklen": "story",
+    "punch": "on",
+    "pbar": "off",
+    "cap": "short",
+    "look": "classic"
+   },
+   "trim": [
+    8.0,
+    22.0
+   ],
+   "span": [
+    8.0,
+    22.0
+   ],
+   "avail": [
+    0.0,
+    22.3
+   ],
+   "avail_max": [
+    0.0,
+    22.3
+   ],
+   "pic_ok": true,
+   "cap_q": "Did you manage to find the pirate token before time ran out?",
+   "in_game": false,
+   "hook_variant": "vibe",
+   "irl_x": -1,
+   "hd_cam": "0.0000,0.1500,0.2300,0.3926",
+   "cap_cut": 0.0,
+   "cam_used": "0.0000,0.1500,0.2300,0.3926",
+   "layout_used": "split",
+   "peak_at": 5.0,
+   "peak_src": 13.0,
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "42da660656",
+   "final_s": 14,
+   "clean_v": "9ca8aa9e12",
+   "rendered": 1796488768,
+   "wide": {
+    "k": "q2-0.00-22.3-61495197",
+    "t0": 0.0,
+    "t1": 22.3
+   },
+   "ed": {
+    "k": "d4446d64",
+    "t0": 0.0,
+    "t1": 22.3,
+    "path": "v/ed/vod2949909516_3715_d4446d64.mp4"
+   },
+   "hd": true,
+   "video": "v/vod2949909516_3715_final.mp4",
+   "poster": "v/vod2949909516_3715.jpg",
+   "final": "v/vod2949909516_3715_final.mp4?v=42da660656&r=1796488768",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/vod2949909516_3715_final.mp4?v=42da660656&r=1796488768",
+   "clean": "v/vod2949909516_3715_clean.mp4?v=9ca8aa9e12&r=1796488768",
+   "cap_tt": "he really did not have to do that 😂\n\n#NickEh30 #gaming #streamer #fyp",
+   "yt_title": "he really did not have to do that #Shorts #NickEh30",
+   "src": "v/vod2949909516_3715_src.jpg",
+   "wide_src": "v/vod2949909516_3715_wide.mp4?k=q2-0.00-22.3-61495197",
+   "vposter": "v/vod2949909516_3715_p.jpg?r=1796488768",
+   "ed_src": "v/ed/vod2949909516_3715_d4446d64.mp4",
+   "clipped": "2026-12-05T15:17:46Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "vod2950148853_1104",
+   "status": "new",
+   "source": "vod",
+   "streamer": "Kai Cenat",
+   "login": "kaicenat",
+   "tag": "#KaiCenat",
+   "campaign": "Kai",
+   "title": "🎄BEAUTIFUL SATURDAY🎄CLICK HERE🎄 @ 0:18:24",
+   "views": 0,
+   "created": "2026-12-05T18:19:41Z",
+   "found": "2026-12-05T18:57:34Z",
+   "twitch": "https://www.twitch.tv/videos/2950148853?t=0h18m24s",
+   "transcript": "issues Wait, so I ain't gonna lie so like they're just not doing chapters and season anymore like it's just infinite And then are they going to a whole new location like is that the lore are they going to a whole new location?",
+   "seconds": 26,
+   "moment": {
+    "score": 5.44,
+    "reasons": [
+     "fast talking"
+    ],
+    "ai_score": 3.0
+   },
+   "cam_v": 6,
+   "cam": "0.0375,0.4056,0.0836,0.1321",
+   "cam_q": "learned",
+   "hook": "he really thought this was gta 6",
+   "hook_kind": "ai",
+   "viral": 30,
+   "viral_verdict": "skip",
+   "viral_why": "fast talking",
+   "src_h": 1080,
+   "style": {
+    "box": "white",
+    "cam": "medium",
+    "hooklen": "tiny",
+    "punch": "on",
+    "pbar": "on",
+    "cap": "plain",
+    "look": "classic"
+   },
+   "trim": [
+    11.0,
+    25.0
+   ],
+   "span": [
+    11.0,
+    25.0
+   ],
+   "avail": [
+    0.0,
+    25.6
+   ],
+   "avail_max": [
+    0.0,
+    25.6
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cap_q": "Have you ever been this confused about a game update?",
+   "hook_variant": "vibe",
+   "irl_x": -1,
+   "hd_cam": "0.0375,0.4056,0.0836,0.1321",
+   "cap_cut": 0.0,
+   "cam_used": "0.0375,0.4056,0.0836,0.1321",
+   "layout_used": "split",
+   "peak_at": 3.0,
+   "peak_src": 14.0,
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "c82869c584",
+   "final_s": 14,
+   "clean_v": "e06401175c",
+   "rendered": 1796500146,
+   "wide": {
+    "k": "q2-0.00-25.6-37009824",
+    "t0": 0.0,
+    "t1": 25.6
+   },
+   "ed": {
+    "k": "6b67c574",
+    "t0": 0.0,
+    "t1": 25.6,
+    "path": "v/ed/vod2950148853_1104_6b67c574.mp4"
+   },
+   "hd": true,
+   "video": "v/vod2950148853_1104_final.mp4",
+   "poster": "v/vod2950148853_1104.jpg",
+   "final": "v/vod2950148853_1104_final.mp4?v=c82869c584&r=1796500146",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/vod2950148853_1104_final.mp4?v=c82869c584&r=1796500146",
+   "clean": "v/vod2950148853_1104_clean.mp4?v=e06401175c&r=1796500146",
+   "cap_tt": "he really thought this was gta 6 🤯\nFollow for daily Kai Cenat clips\n\nKai Cenat GTA 6 stream highlight 🎥 @kaicenat\n\n#KaiCenat #GTA6 #GTAVI #gaming #fyp",
+   "yt_title": "he really thought this was gta 6 #Shorts #KaiCenat",
+   "src": "v/vod2950148853_1104_src.jpg",
+   "wide_src": "v/vod2950148853_1104_wide.mp4?k=q2-0.00-25.6-37009824",
+   "vposter": "v/vod2950148853_1104_p.jpg?r=1796500146",
+   "ed_src": "v/ed/vod2950148853_1104_6b67c574.mp4",
+   "clipped": "2026-12-05T18:19:41Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "vod2949909516_3685",
+   "status": "new",
+   "source": "vod",
+   "streamer": "Nick Eh 30",
+   "login": "nickeh30",
+   "tag": "#NickEh30",
+   "campaign": "",
+   "title": "FREE GOLD SKIN DROPS - FORTNITE LIVE EVENT + NEW SEASON | use code NickEh30 #Epi @ 1:01:25",
+   "views": 0,
+   "created": "2026-12-05T15:17:16Z",
+   "found": "2026-12-05T15:44:58Z",
+   "twitch": "https://www.twitch.tv/videos/2949909516?t=1h1m25s",
+   "transcript": "Right Hold up. Oh wait, we got a vault key. Oh my god. I took the vault key over there. I didn't know we had a vault here, bro wait Wait, we gotta go back for it. We gotta go back for it. That could be the pirate token if I die. I die That could literally be the pirate token",
+   "seconds": 26,
+   "moment": {
+    "score": 6.39,
+    "reasons": [],
+    "ai_score": 8.0
+   },
+   "cam_v": 6,
+   "cam": "0,0.15,0.23,0.46",
+   "cam_q": "learned",
+   "hook": "Nick Eh 30 PANICKED after realizing he left a vault key behind",
+   "hook_kind": "ai",
+   "viral": 80,
+   "viral_verdict": "post",
+   "viral_why": "",
+   "src_h": 1080,
+   "style": {
+    "box": "white",
+    "cam": "small",
+    "hooklen": "story",
+    "punch": "off",
+    "pbar": "on",
+    "cap": "plain",
+    "look": "classic"
+   },
+   "trim": [
+    11.0,
+    25.0
+   ],
+   "span": [
+    11.0,
+    25.0
+   ],
+   "avail": [
+    0.0,
+    25.95
+   ],
+   "avail_max": [
+    0.0,
+    25.95
+   ],
+   "pic_ok": true,
+   "cap_q": "Would you go back for the key or keep moving?",
+   "in_game": false,
+   "hook_variant": "quote",
+   "irl_x": -1,
+   "hd_cam": "0.0000,0.1500,0.2300,0.3996",
+   "cap_cut": 0.0,
+   "cam_used": "0.0000,0.1500,0.2300,0.3996",
+   "layout_used": "split",
+   "peak_at": 8.0,
+   "peak_src": 19.0,
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "b782b93d6d",
+   "final_s": 14,
+   "clean_v": "9ca8aa9e12",
+   "rendered": 1796488891,
+   "wide": {
+    "k": "q2-0.00-25.9-77326292",
+    "t0": 0.0,
+    "t1": 25.95
+   },
+   "ed": {
+    "k": "d6e0e193",
+    "t0": 0.0,
+    "t1": 25.95,
+    "path": "v/ed/vod2949909516_3685_d6e0e193.mp4"
+   },
+   "hd": true,
+   "video": "v/vod2949909516_3685_final.mp4",
+   "poster": "v/vod2949909516_3685.jpg",
+   "final": "v/vod2949909516_3685_final.mp4?v=b782b93d6d&r=1796488891",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/vod2949909516_3685_final.mp4?v=b782b93d6d&r=1796488891",
+   "clean": "v/vod2949909516_3685_clean.mp4?v=9ca8aa9e12&r=1796488891",
+   "cap_tt": "Nick Eh 30 panicked after realizing he left a vault key behind 😳\nFollow for daily Nick Eh 30 clips\n\nNick Eh 30 stream highlight 🎥 @nickeh30\n\n#NickEh30 #gaming #streamer #fyp",
+   "yt_title": "Nick Eh 30 panicked after realizing he left a vault key behind #Shorts #NickEh30",
+   "src": "v/vod2949909516_3685_src.jpg",
+   "wide_src": "v/vod2949909516_3685_wide.mp4?k=q2-0.00-25.9-77326292",
+   "vposter": "v/vod2949909516_3685_p.jpg?r=1796488891",
+   "ed_src": "v/ed/vod2949909516_3685_d6e0e193.mp4",
+   "clipped": "2026-12-05T15:17:16Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "vod2949909516_27698",
+   "status": "new",
+   "source": "vod",
+   "streamer": "Nick Eh 30",
+   "login": "nickeh30",
+   "tag": "#NickEh30",
+   "campaign": "",
+   "title": "FREE GOLD SKIN DROPS - FORTNITE LIVE EVENT + NEW SEASON | use code NickEh30 #Epi @ 7:41:38",
+   "views": 0,
+   "created": "2026-12-05T21:57:29Z",
+   "found": "2026-12-05T22:39:03Z",
+   "twitch": "https://www.twitch.tv/videos/2949909516?t=7h41m38s",
+   "transcript": "There is my Tangerines. There they are. I still get a little Uzi's gun. Oh my gosh, look at all this. Is this a vault? I was gonna say, yeah, it is. Holy. Thank. I miss when you could. I miss. Wait. Can you still? Hold on. No. You can't break anything in a vault. Now, I remember.",
+   "seconds": 31,
+   "moment": {
+    "score": 6.28,
+    "reasons": [
+     "hype words",
+     "fast talking"
+    ],
+    "ai_score": 7.0
+   },
+   "cam_v": 6,
+   "cam": "0,0.15,0.23,0.46",
+   "cam_q": "learned",
+   "hook": "nick eh 30 realizes he cannot break into the vault",
+   "hook_kind": "ai",
+   "viral": 70,
+   "viral_verdict": "post",
+   "viral_why": "hype words, fast talking",
+   "src_h": 1080,
+   "style": {
+    "box": "black",
+    "cam": "medium",
+    "hooklen": "story",
+    "punch": "on",
+    "pbar": "on",
+    "cap": "plain",
+    "look": "classic"
+   },
+   "trim": [
+    7.0,
+    25.0
+   ],
+   "span": [
+    7.0,
+    25.0
+   ],
+   "avail": [
+    0.0,
+    30.6
+   ],
+   "avail_max": [
+    0.0,
+    30.6
+   ],
+   "pic_ok": true,
+   "cap_q": "Did you know you could not break into vaults in this season?",
+   "in_game": false,
+   "hook_variant": "vibe",
+   "irl_x": -1,
+   "hd_cam": "0.0000,0.1500,0.2300,0.3926",
+   "cap_cut": 0.0,
+   "cam_used": "0.0000,0.1500,0.2300,0.3926",
+   "layout_used": "split",
+   "peak_at": 5.0,
+   "peak_src": 12.0,
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "cc54355a19",
+   "final_s": 18,
+   "clean_v": "9ca8aa9e12",
+   "rendered": 1796510847,
+   "wide": {
+    "k": "q2-0.00-30.6-86180770",
+    "t0": 0.0,
+    "t1": 30.6
+   },
+   "ed": {
+    "k": "2f664105",
+    "t0": 0.0,
+    "t1": 30.6,
+    "path": "v/ed/vod2949909516_27698_2f664105.mp4"
+   },
+   "video": "v/vod2949909516_27698_final.mp4",
+   "poster": "v/vod2949909516_27698.jpg",
+   "final": "v/vod2949909516_27698_final.mp4?v=cc54355a19&r=1796510847",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/vod2949909516_27698_final.mp4?v=cc54355a19&r=1796510847",
+   "clean": "v/vod2949909516_27698_clean.mp4?v=9ca8aa9e12&r=1796510847",
+   "cap_tt": "nick eh 30 realizes he cannot break into the vault 🤯\nFollow for daily Nick Eh 30 clips\n\nNick Eh 30 stream highlight 🎥 @nickeh30\n\n#NickEh30 #gaming #streamer #fyp",
+   "yt_title": "nick eh 30 realizes he cannot break into the vault #Shorts #NickEh30",
+   "src": "v/vod2949909516_27698_src.jpg",
+   "wide_src": "v/vod2949909516_27698_wide.mp4?k=q2-0.00-30.6-86180770",
+   "vposter": "v/vod2949909516_27698_p.jpg?r=1796510847",
+   "ed_src": "v/ed/vod2949909516_27698_2f664105.mp4",
+   "clipped": "2026-12-05T21:57:29Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "vod2949876699_22733",
+   "status": "new",
+   "source": "vod",
+   "streamer": "Clix",
+   "login": "clix",
+   "tag": "#Clix",
+   "campaign": "Clix",
+   "title": "🎄  (GOLD SKIN DROPS) FORTNITE LIVE EVENT & NEW INFINITE SEASON! 🎄 CLIXMAS DAY 4  @ 6:18:53",
+   "views": 0,
+   "created": "2026-12-05T19:49:42Z",
+   "found": "2026-12-05T20:48:16Z",
+   "twitch": "https://www.twitch.tv/videos/2949876699?t=6h18m53s",
+   "transcript": "30s. Oh, this is, oh, yeah, what is this? Hey, it looks more on the on the big map. And this looks actually really sick.",
+   "seconds": 23,
+   "moment": {
+    "score": 8.51,
+    "reasons": [
+     "fast talking"
+    ],
+    "ai_score": 8.0
+   },
+   "cam_v": 6,
+   "cam": "0.0195,0.2014,0.2562,0.4049",
+   "cam_q": "edge",
+   "hook": "Clix was SHOCKED after seeing the new Fortnite map images on Twitter",
+   "hook_kind": "ai",
+   "viral": 80,
+   "viral_verdict": "post",
+   "viral_why": "fast talking",
+   "src_h": 1080,
+   "style": {
+    "box": "black",
+    "cam": "medium",
+    "hooklen": "story",
+    "punch": "on",
+    "pbar": "on",
+    "cap": "short",
+    "look": "classic"
+   },
+   "trim": [
+    0.0,
+    16.0
+   ],
+   "span": [
+    0.0,
+    16.0
+   ],
+   "avail": [
+    0.0,
+    22.6
+   ],
+   "avail_max": [
+    0.0,
+    22.6
+   ],
+   "pic_ok": true,
+   "cap_q": "Do you think the new Fortnite map looks better than the last one?",
+   "in_game": false,
+   "layout": "react",
+   "react": true,
+   "watching": "HYPEX",
+   "react_view": "",
+   "hook_variant": "quote",
+   "cam_used": "0.0195,0.2014,0.2562,0.4049",
+   "layout_used": "react",
+   "peak_at": 3.0,
+   "peak_src": 3.0,
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "6285b67d47",
+   "final_s": 15,
+   "clean_v": "30ddf11dc4",
+   "rendered": 1796504801,
+   "wide": {
+    "k": "q2-0.00-22.6-17897728",
+    "t0": 0.0,
+    "t1": 22.6
+   },
+   "ed": {
+    "k": "9100f90d",
+    "t0": 0.0,
+    "t1": 22.6,
+    "path": "v/ed/vod2949876699_22733_9100f90d.mp4"
+   },
+   "video": "v/vod2949876699_22733_final.mp4",
+   "poster": "v/vod2949876699_22733.jpg",
+   "final": "v/vod2949876699_22733_final.mp4?v=6285b67d47&r=1796504801",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/vod2949876699_22733_final.mp4?v=6285b67d47&r=1796504801",
+   "clean": "v/vod2949876699_22733_clean.mp4?v=30ddf11dc4&r=1796504801",
+   "cap_tt": "Clix was shocked after seeing the new Fortnite map images on Twitter 😳\n\n#Clix #gaming #streamer #fyp",
+   "yt_title": "Clix was shocked after seeing the new Fortnite map images on Twitter #Shorts #Clix",
+   "src": "v/vod2949876699_22733_src.jpg",
+   "wide_src": "v/vod2949876699_22733_wide.mp4?k=q2-0.00-22.6-17897728",
+   "vposter": "v/vod2949876699_22733_p.jpg?r=1796504801",
+   "ed_src": "v/ed/vod2949876699_22733_9100f90d.mp4",
+   "clipped": "2026-12-05T19:49:42Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "vod2949909516_25410",
+   "status": "new",
+   "source": "vod",
+   "streamer": "Nick Eh 30",
+   "login": "nickeh30",
+   "tag": "#NickEh30",
+   "campaign": "",
+   "title": "FREE GOLD SKIN DROPS - FORTNITE LIVE EVENT + NEW SEASON | use code NickEh30 #Epi @ 7:03:30",
+   "views": 0,
+   "created": "2026-12-05T21:19:21Z",
+   "found": "2026-12-05T21:48:35Z",
+   "twitch": "https://www.twitch.tv/videos/2949909516?t=7h3m30s",
+   "transcript": "Okay, it's in a different direction, but you'll go don't go fruits there man. Why is that like that? I swear that's rigged every time I go up there. I fall down We're gonna land right on it. That's why. Okay, where's my chest. Thanks opposite direction. Oh Dang it. Dang it",
+   "seconds": 29,
+   "moment": {
+    "score": 5.86,
+    "reasons": [
+     "fast talking",
+     "strong opening line"
+    ],
+    "ai_score": 7.0
+   },
+   "cam_v": 6,
+   "cam": "0,0.15,0.23,0.46",
+   "cam_q": "learned",
+   "hook": "Nick Eh 30 RAGED after failing to find his chest in Fortnite",
+   "hook_kind": "ai",
+   "viral": 70,
+   "viral_verdict": "post",
+   "viral_why": "fast talking, strong opening line",
+   "src_h": 1080,
+   "style": {
+    "box": "white",
+    "cam": "medium",
+    "hooklen": "story",
+    "punch": "on",
+    "pbar": "on",
+    "cap": "short",
+    "look": "classic"
+   },
+   "trim": [
+    8.0,
+    26.0
+   ],
+   "span": [
+    8.0,
+    26.0
+   ],
+   "avail": [
+    0.0,
+    29.32
+   ],
+   "avail_max": [
+    0.0,
+    29.32
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cap_q": "Have you ever felt like the game was rigged against you like this?",
+   "hook_variant": "quote",
+   "irl_x": -1,
+   "hd_cam": "0.0000,0.1500,0.2300,0.3996",
+   "cap_cut": 0.0,
+   "cam_used": "0.0000,0.1500,0.2300,0.3996",
+   "layout_used": "split",
+   "peak_at": 7.0,
+   "peak_src": 15.0,
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "a9a61748af",
+   "final_s": 18,
+   "clean_v": "9ca8aa9e12",
+   "rendered": 1796511393,
+   "wide": {
+    "k": "q2-0.00-29.3-72470711",
+    "t0": 0.0,
+    "t1": 29.32
+   },
+   "ed": {
+    "k": "a0363e79",
+    "t0": 0.0,
+    "t1": 29.32,
+    "path": "v/ed/vod2949909516_25410_a0363e79.mp4"
+   },
+   "hd": true,
+   "video": "v/vod2949909516_25410_final.mp4",
+   "poster": "v/vod2949909516_25410.jpg",
+   "final": "v/vod2949909516_25410_final.mp4?v=a9a61748af&r=1796511393",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/vod2949909516_25410_final.mp4?v=a9a61748af&r=1796511393",
+   "clean": "v/vod2949909516_25410_clean.mp4?v=9ca8aa9e12&r=1796511393",
+   "cap_tt": "Nick Eh 30 raged after failing to find his chest in Fortnite 💀\n\n#NickEh30 #GTA6 #GTAVI #fyp",
+   "yt_title": "Nick Eh 30 raged after failing to find his chest in Fortnite | Nick Eh 30 GTA 6 #Shorts #NickEh30",
+   "src": "v/vod2949909516_25410_src.jpg",
+   "wide_src": "v/vod2949909516_25410_wide.mp4?k=q2-0.00-29.3-72470711",
+   "vposter": "v/vod2949909516_25410_p.jpg?r=1796511393",
+   "ed_src": "v/ed/vod2949909516_25410_a0363e79.mp4",
+   "clipped": "2026-12-05T21:19:21Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "vod2949909516_2164",
+   "status": "new",
+   "source": "vod",
+   "streamer": "Nick Eh 30",
+   "login": "nickeh30",
+   "tag": "#NickEh30",
+   "campaign": "",
+   "title": "FREE GOLD SKIN DROPS - FORTNITE LIVE EVENT + NEW SEASON | use code NickEh30 #Epi @ 0:36:04",
+   "views": 0,
+   "created": "2026-12-05T14:51:55Z",
+   "found": "2026-12-05T15:15:02Z",
+   "twitch": "https://www.twitch.tv/videos/2949909516?t=0h36m4s",
+   "transcript": "He was up above? Where the heck? Oh my god, he's got the gold skin, bro! What the? He's hiding behind that behind there. I'm gonna not cry, I don't see him.",
+   "seconds": 28,
+   "moment": {
+    "score": 7.0,
+    "reasons": [
+     "hype words",
+     "fast talking",
+     "strong opening line"
+    ],
+    "ai_score": 8.0
+   },
+   "cam_v": 6,
+   "cam": "0,0.15,0.23,0.46",
+   "cam_q": "learned",
+   "hook": "Nick Eh 30 PANICKED after finding a player with the rare gold skin",
+   "hook_kind": "ai",
+   "viral": 80,
+   "viral_verdict": "post",
+   "viral_why": "hype words, fast talking, strong opening line",
+   "src_h": 1080,
+   "style": {
+    "box": "white",
+    "cam": "medium",
+    "hooklen": "story",
+    "punch": "on",
+    "pbar": "on",
+    "cap": "short",
+    "look": "classic"
+   },
+   "trim": [
+    3.0,
+    19.5
+   ],
+   "span": [
+    3.0,
+    19.5
+   ],
+   "avail": [
+    0.0,
+    28.45
+   ],
+   "avail_max": [
+    0.0,
+    28.45
+   ],
+   "pic_ok": true,
+   "cap_q": "Have you ever run into a player using the gold skin in your lobby?",
+   "in_game": false,
+   "hook_variant": "quote",
+   "irl_x": -1,
+   "hd_cam": "0.0000,0.1500,0.2300,0.3982",
+   "cap_cut": 0.0,
+   "cam_used": "0.0000,0.1500,0.2300,0.3982",
+   "layout_used": "split",
+   "peak_at": 8.0,
+   "peak_src": 11.0,
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "c061beaf39",
+   "final_s": 16,
+   "clean_v": "9ca8aa9e12",
+   "rendered": 1796487110,
+   "wide": {
+    "k": "q2-0.00-28.4-103781229",
+    "t0": 0.0,
+    "t1": 28.45
+   },
+   "ed": {
+    "k": "3f698f10",
+    "t0": 0.0,
+    "t1": 28.45,
+    "path": "v/ed/vod2949909516_2164_3f698f10.mp4"
+   },
+   "hd": true,
+   "video": "v/vod2949909516_2164_final.mp4",
+   "poster": "v/vod2949909516_2164.jpg",
+   "final": "v/vod2949909516_2164_final.mp4?v=c061beaf39&r=1796487110",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/vod2949909516_2164_final.mp4?v=c061beaf39&r=1796487110",
+   "clean": "v/vod2949909516_2164_clean.mp4?v=9ca8aa9e12&r=1796487110",
+   "cap_tt": "Nick Eh 30 panicked after finding a player with the rare gold skin 🔥\n\n#NickEh30 #gaming #streamer #fyp",
+   "yt_title": "Nick Eh 30 panicked after finding a player with the rare gold skin #Shorts #NickEh30",
+   "src": "v/vod2949909516_2164_src.jpg",
+   "wide_src": "v/vod2949909516_2164_wide.mp4?k=q2-0.00-28.4-103781229",
+   "vposter": "v/vod2949909516_2164_p.jpg?r=1796487110",
+   "ed_src": "v/ed/vod2949909516_2164_3f698f10.mp4",
+   "clipped": "2026-12-05T14:51:55Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "vod2950170688_8645",
+   "status": "new",
+   "source": "vod",
+   "streamer": "Lacy",
+   "login": "lacy",
+   "tag": "#Lacy",
+   "campaign": "Lacy",
+   "title": "⭐ (GOLD SKIN DROPS) DRAKE CONCERT FORTNITE LIVE EVENT ⭐ NEW INFINITE SEASON! ⭐ M @ 2:24:05",
+   "views": 0,
+   "created": "2026-12-05T20:45:26Z",
+   "found": "2026-12-05T21:18:02Z",
+   "twitch": "https://www.twitch.tv/videos/2950170688?t=2h24m5s",
+   "transcript": "different beat. Where's Drake? Where's the six got at? Oh my god. That's straight. That's straight. That's straight. Oh, wait, I just got I just got the schedule of of of the seventh. What? Here's a rough schedule for Monday.",
+   "seconds": 26,
+   "moment": {
+    "score": 7.6,
+    "reasons": [
+     "big reaction"
+    ],
+    "ai_score": 6.0
+   },
+   "cam_v": 6,
+   "cam": "0.0302,0.0042,0.1635,0.2583",
+   "cam_q": "learned",
+   "hook": "lacy lost it watching the drake concert in fortnite",
+   "hook_kind": "ai",
+   "viral": 60,
+   "viral_verdict": "maybe",
+   "viral_why": "big reaction",
+   "src_h": 1080,
+   "style": {
+    "box": "white",
+    "cam": "small",
+    "hooklen": "story",
+    "punch": "on",
+    "pbar": "on",
+    "cap": "plain",
+    "look": "classic"
+   },
+   "trim": [
+    8.0,
+    25.0
+   ],
+   "span": [
+    8.0,
+    25.0
+   ],
+   "avail": [
+    0.0,
+    25.7
+   ],
+   "avail_max": [
+    0.0,
+    25.7
+   ],
+   "pic_ok": true,
+   "cap_q": "Did you catch the Drake concert live or did you miss it?",
+   "in_game": false,
+   "layout": "react",
+   "react": true,
+   "watching": "Drake",
+   "react_view": "0.0000,0.0000,1.0000,1.0000",
+   "hook_variant": "vibe",
+   "cam_used": "0.0302,0.0042,0.1635,0.2583",
+   "layout_used": "react",
+   "peak_at": 6.0,
+   "peak_src": 14.0,
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "e934ff84e8",
+   "final_s": 16,
+   "clean_v": "eb74bffd4c",
+   "rendered": 1796506790,
+   "wide": {
+    "k": "q2-0.00-25.7-32559412",
+    "t0": 0.0,
+    "t1": 25.7
+   },
+   "ed": {
+    "k": "667543b6",
+    "t0": 0.0,
+    "t1": 25.7,
+    "path": "v/ed/vod2950170688_8645_667543b6.mp4"
+   },
+   "video": "v/vod2950170688_8645_final.mp4",
+   "poster": "v/vod2950170688_8645.jpg",
+   "final": "v/vod2950170688_8645_final.mp4?v=e934ff84e8&r=1796506790",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/vod2950170688_8645_final.mp4?v=e934ff84e8&r=1796506790",
+   "clean": "v/vod2950170688_8645_clean.mp4?v=eb74bffd4c&r=1796506790",
+   "cap_tt": "lacy lost it watching the drake concert in fortnite 💀\nFollow for daily Lacy clips\n\nLacy stream highlight 🎥 @lacy\n\n#Lacy #gaming #streamer #fyp",
+   "yt_title": "lacy lost it watching the drake concert in fortnite #Shorts #Lacy",
+   "src": "v/vod2950170688_8645_src.jpg",
+   "wide_src": "v/vod2950170688_8645_wide.mp4?k=q2-0.00-25.7-32559412",
+   "vposter": "v/vod2950170688_8645_p.jpg?r=1796506790",
+   "ed_src": "v/ed/vod2950170688_8645_667543b6.mp4",
+   "clipped": "2026-12-05T20:45:26Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "vod2946220229_27606",
+   "status": "new",
+   "source": "vod",
+   "streamer": "Nick Eh 30",
+   "login": "nickeh30",
+   "tag": "#NickEh30",
+   "campaign": "",
+   "title": "FAMILY FRIENDLY GTA 6! (Final Day) @ 7:40:06",
+   "views": 0,
+   "created": "2026-12-01T23:26:37Z",
+   "found": "2026-12-02T00:13:16Z",
+   "twitch": "https://www.twitch.tv/videos/2946220229?t=7h40m6s",
+   "transcript": "Was he proposing? Oh my god, he was proposing Did you see that? He was literally proposing it. I've never seen that before",
+   "seconds": 27,
+   "moment": {
+    "score": 8.59,
+    "reasons": [
+     "fast talking"
+    ],
+    "ai_score": 9.0
+   },
+   "cam_v": 6,
+   "cam": "0,0.15,0.23,0.46",
+   "cam_q": "learned",
+   "hook": "he really did not have to do that",
+   "hook_kind": "ai",
+   "viral": 90,
+   "viral_verdict": "post",
+   "viral_why": "fast talking",
+   "src_h": 1080,
+   "style": {
+    "box": "white",
+    "cam": "medium",
+    "hooklen": "story",
+    "punch": "on",
+    "pbar": "off",
+    "cap": "short",
+    "look": "cinematic"
+   },
+   "trim": [
+    4.0,
+    21.5
+   ],
+   "span": [
+    4.0,
+    21.6
+   ],
+   "avail": [
+    0.0,
+    26.6
+   ],
+   "avail_max": [
+    0.0,
+    26.6
+   ],
+   "pic_ok": true,
+   "in_game": true,
+   "cap_q": "Have you ever seen a proposal like that in GTA 6 before?",
+   "hook_variant": "vibe",
+   "irl_x": -1,
+   "cine": {
+    "text": "proposing I've never seen that before",
+    "a": 12.04,
+    "b": 17.0
+   },
+   "cine_v": 1,
+   "cam_used": "0.0000,0.1500,0.2300,0.3815",
+   "layout_used": "split",
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "42da660656",
+   "final_s": 18,
+   "rendered": 1796221515,
+   "wide": {
+    "k": "q2-0.00-26.6-88836376",
+    "t0": 0.0,
+    "t1": 26.6
+   },
+   "ed": {
+    "k": "0126dd6f",
+    "t0": 0.0,
+    "t1": 26.6,
+    "path": "v/ed/vod2946220229_27606_0126dd6f.mp4"
+   },
+   "user_layout": {
+    "mode": "split",
+    "v": 2,
+    "cam": "0.0000,0.1500,0.2300,0.3815",
+    "pan": 0.0,
+    "hook_style": "white",
+    "span": [
+     4.0,
+     21.6
+    ]
+   },
+   "hd_cam": "0.0000,0.1500,0.2300,0.3815",
+   "cap_cut": 0.0,
+   "peak_at": 8.0,
+   "peak_src": 12.0,
+   "hook_by_user": true,
+   "quick_at": 1796218450,
+   "clean_v": "9ca8aa9e12",
+   "hd": true,
+   "video": "v/vod2946220229_27606_final.mp4",
+   "poster": "v/vod2946220229_27606.jpg",
+   "final": "v/vod2946220229_27606_final.mp4?v=42da660656&r=1796221515",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/vod2946220229_27606_final.mp4?v=42da660656&r=1796221515",
+   "clean": "v/vod2946220229_27606_clean.mp4?v=9ca8aa9e12&r=1796221515",
+   "cap_tt": "he really did not have to do that 🔥\n\n#NickEh30 #GTA6 #GTAVI #fyp",
+   "yt_title": "he really did not have to do that | Nick Eh 30 GTA 6 #Shorts #NickEh30",
+   "src": "v/vod2946220229_27606_src.jpg",
+   "wide_src": "v/vod2946220229_27606_wide.mp4?k=q2-0.00-26.6-88836376",
+   "vposter": "v/vod2946220229_27606_p.jpg?r=1796221515",
+   "ed_src": "v/ed/vod2946220229_27606_0126dd6f.mp4",
+   "clipped": "2026-12-01T23:26:37Z",
+   "approved": false,
+   "post_now": false
+  },
+  {
+   "id": "vod2949876699_988",
+   "status": "new",
+   "source": "vod",
+   "streamer": "Clix",
+   "login": "clix",
+   "tag": "#Clix",
+   "campaign": "Clix",
+   "title": "🎄  (GOLD SKIN DROPS) FORTNITE LIVE EVENT & NEW INFINITE SEASON! 🎄 CLIXMAS DAY 4  @ 0:16:28",
+   "views": 0,
+   "created": "2026-12-05T13:47:17Z",
+   "found": "2026-12-05T14:35:02Z",
+   "twitch": "https://www.twitch.tv/videos/2949876699?t=0h16m28s",
+   "transcript": "How was he the first person to guess 69? I'm sick, I'm actually sick. That is fucking hilarious, bro. Congratulations, bro. You just got yourself a free JBO headset. Another one, another one, another one, another one, another one, another one, bam. Zero, four, five, three, zero. Followed me four years ago. You just won yourself a free JBO headset. Posing the three gives it, bro. Thank you, dude.",
+   "seconds": 26,
+   "moment": {
+    "score": 8.8,
+    "reasons": [
+     "hype words",
+     "strong opening line"
+    ],
+    "ai_score": 8.0
+   },
+   "cam_v": 6,
+   "cam": "0.0938,0.2806,0.1031,0.1630",
+   "cam_q": "edge",
+   "hook": "clix lost it when a viewer guessed the number 69",
+   "hook_kind": "ai",
+   "viral": 80,
+   "viral_verdict": "post",
+   "viral_why": "hype words, strong opening line",
+   "src_h": 1080,
+   "style": {
+    "box": "white",
+    "cam": "medium",
+    "hooklen": "story",
+    "punch": "on",
+    "pbar": "off",
+    "cap": "plain",
+    "look": "classic"
+   },
+   "trim": [
+    11.0,
+    26.0
+   ],
+   "span": [
+    11.0,
+    26.0
+   ],
+   "avail": [
+    0.0,
+    26.35
+   ],
+   "avail_max": [
+    0.0,
+    26.35
+   ],
+   "pic_ok": true,
+   "cap_q": "How did he guess the number 69 on the first try?",
+   "in_game": false,
+   "layout": "react",
+   "react": true,
+   "watching": "Fortnite",
+   "react_view": "",
+   "hook_variant": "vibe",
+   "cine": {},
+   "cine_v": 1,
+   "cam_used": "0.0938,0.2806,0.1031,0.1630",
+   "layout_used": "react",
+   "peak_at": 10.0,
+   "peak_src": 21.0,
+   "view_ok": true,
+   "view_why": "",
+   "final_v": "b6e9804ec1",
+   "final_s": 15,
+   "clean_v": "e6cf775db0",
+   "rendered": 1796481556,
+   "wide": {
+    "k": "q2-0.00-26.4-12966105",
+    "t0": 0.0,
+    "t1": 26.35
+   },
+   "ed": {
+    "k": "7ef4ba25",
+    "t0": 0.0,
+    "t1": 26.35,
+    "path": "v/ed/vod2949876699_988_7ef4ba25.mp4"
+   },
+   "video": "v/vod2949876699_988_final.mp4",
+   "poster": "v/vod2949876699_988.jpg",
+   "final": "v/vod2949876699_988_final.mp4?v=b6e9804ec1&r=1796481556",
+   "final_abs": "https://gtaclip-studio.pages.dev/v/vod2949876699_988_final.mp4?v=b6e9804ec1&r=1796481556",
+   "clean": "v/vod2949876699_988_clean.mp4?v=e6cf775db0&r=1796481556",
+   "cap_tt": "clix lost it when a viewer guessed the number 69 🤯\nFollow for daily Clix clips\n\nClix stream highlight 🎥 @clix\n\n#Clix #gaming #streamer #fyp",
+   "yt_title": "clix lost it when a viewer guessed the number 69 #Shorts #Clix",
+   "src": "v/vod2949876699_988_src.jpg",
+   "wide_src": "v/vod2949876699_988_wide.mp4?k=q2-0.00-26.4-12966105",
+   "vposter": "v/vod2949876699_988_p.jpg?r=1796481556",
+   "ed_src": "v/ed/vod2949876699_988_7ef4ba25.mp4",
+   "clipped": "2026-12-05T13:47:17Z",
+   "approved": false,
+   "post_now": false
+  }
+ ],
+ "posted": [
+  {
+   "hook": "nick eh 30 finds something creepy in gta 6",
+   "streamer": "Nick Eh 30",
+   "campaign": "",
+   "posted": "2026-12-01T01:52:55Z",
+   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7714147679655300366?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "youtube": "https://www.youtube.com/shorts/_-Fmc11e8r8"
+  },
+  {
+   "hook": "ohnePixel FREAKED OUT after seeing a $6K repair bill for his Bugatti",
+   "streamer": "ohnePixel",
+   "campaign": "",
+   "posted": "2026-11-30T18:07:40Z",
+   "tiktok": "https://tiktok.com/@gtaclip96/video/7714028097351404813",
+   "youtube": ""
+  },
+  {
+   "hook": "Kai Cenat ROASTED an NPC after she called him a dirty introvert",
+   "streamer": "Kai Cenat",
+   "campaign": "Kai",
+   "posted": "2026-11-30T16:39:36Z",
+   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7714005114465422605?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "youtube": ""
+  },
+  {
+   "hook": "bro really lost it after his car exploded",
+   "streamer": "YourRAGE",
+   "campaign": "YourRAGE",
+   "posted": "2026-11-30T13:37:19Z",
+   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7713958140684832013?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "youtube": ""
+  },
+  {
+   "hook": "Nick Eh 30 panicked after finding a massive alligator under a car in GTA 6",
+   "streamer": "Nick Eh 30",
+   "campaign": "",
+   "posted": "2026-11-30T01:38:00Z",
+   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7713772791195028767?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "youtube": ""
+  },
+  {
+   "hook": "nobody was ready for this",
+   "streamer": "Lacy",
+   "campaign": "Lacy",
+   "posted": "2026-11-30T00:10:43Z",
+   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7713750195036605709?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "youtube": ""
+  },
+  {
+   "hook": "Kai Cenat FREAKED OUT after his character randomly took a nap in GTA 6",
+   "streamer": "Kai Cenat",
+   "campaign": "Kai",
+   "posted": "2026-11-29T21:07:03Z",
+   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7713702892984732941?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "youtube": ""
+  },
+  {
+   "hook": "Nick Eh 30 couldn't believe how this npc survived in gta 6",
+   "streamer": "Nick Eh 30",
+   "campaign": "",
+   "posted": "2026-11-29T10:04:15Z",
+   "tiktok": "",
+   "youtube": "https://youtube.com/shorts/yPjwtlDC5ic"
+  },
+  {
+   "hook": "this gta 6 glitch is actually crazy",
+   "streamer": "Nick Eh 30",
+   "campaign": "",
+   "posted": "2026-11-28T19:25:40Z",
+   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7713303290116721933",
+   "youtube": ""
+  },
+  {
+   "hook": "IShowSpeed panicked after accidentally hitting a granny in GTA 6",
+   "streamer": "IShowSpeed",
+   "campaign": "",
+   "posted": "2026-11-27T16:40:42Z",
+   "tiktok": "https://tiktok.com/@gtaclip96/video/7712892044145872141",
+   "youtube": ""
+  },
+  {
+   "hook": "Kai Cenat laughed after a witness got a flying kick for calling cops",
+   "streamer": "Kai Cenat",
+   "campaign": "Kai",
+   "posted": "2026-11-27T16:38:23Z",
+   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7712891455689346318?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "youtube": "https://www.youtube.com/shorts/mErOP0Q0Hn4"
+  },
+  {
+   "hook": "YourRAGE was SHOCKED watching this creepy space horror signal",
+   "streamer": "YourRAGE",
+   "campaign": "YourRAGE",
+   "posted": "2026-11-26T21:07:32Z",
+   "tiktok": "https://tiktok.com/@gtaclip96/video/7712589792755633421",
+   "youtube": ""
+  },
+  {
+   "hook": "IShowSpeed lost it after an NPC ignored his polite greeting in GTA 6",
+   "streamer": "IShowSpeed",
+   "campaign": "",
+   "posted": "2026-11-26T18:17:04Z",
+   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7712545868217470222?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "youtube": ""
+  },
+  {
+   "hook": "YourRAGE lost it after finding out Randy wanted his stolen car in GTA 6",
+   "streamer": "YourRAGE",
+   "campaign": "YourRAGE",
+   "posted": "2026-11-26T18:12:20Z",
+   "tiktok": "https://tiktok.com/@gtaclip96/video/7712544606923132174",
+   "youtube": ""
+  },
+  {
+   "hook": "IShowSpeed FREAKED OUT after landing the first ever backflip in GTA 6",
+   "streamer": "IShowSpeed",
+   "campaign": "",
+   "posted": "2026-11-26T16:40:34Z",
+   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7712520992710462733?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "youtube": ""
+  },
+  {
+   "hook": "YourRAGE PANICKED after seeing a large bank in GTA 6",
+   "streamer": "YourRAGE",
+   "campaign": "YourRAGE",
+   "posted": "2026-11-26T13:38:12Z",
+   "tiktok": "https://tiktok.com/@gtaclip96/video/7712474020058270989",
+   "youtube": ""
+  },
+  {
+   "hook": "IShowSpeed lost it when he pulled off a massive backflip in GTA 6",
+   "streamer": "IShowSpeed",
+   "campaign": "",
+   "posted": "2026-11-25T13:38:48Z",
+   "tiktok": "https://tiktok.com/@gtaclip96/video/7712103088034745614",
+   "youtube": ""
+  },
+  {
+   "hook": "Kai Cenat panicked when he realized how hard four stars are in GTA 6",
+   "streamer": "Kai Cenat",
+   "campaign": "Kai",
+   "posted": "2026-11-25T01:37:25Z",
+   "tiktok": "https://tiktok.com/@gtaclip96/video/7711917164747328782",
+   "youtube": ""
+  },
+  {
+   "hook": "Caseoh raged after getting stuck in impossible GTA 6 traffic during a mission",
+   "streamer": "caseoh_",
+   "campaign": "",
+   "posted": "2026-11-25T00:11:18Z",
+   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7711894969274895630?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "youtube": ""
+  },
+  {
+   "hook": "Kai Cenat LOST IT after pulling off the smoothest bank heist in GTA 6",
+   "streamer": "Kai Cenat",
+   "campaign": "Kai",
+   "posted": "2026-11-24T21:10:57Z",
+   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7711848494805372191?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "youtube": ""
+  },
+  {
+   "hook": "Lacy PANICKED after choosing to take the deal in GTA 6",
+   "streamer": "Lacy",
+   "campaign": "Lacy",
+   "posted": "2026-11-24T18:08:49Z",
+   "tiktok": "https://tiktok.com/@gtaclip96/video/7711801683826855182",
+   "youtube": ""
+  },
+  {
+   "hook": "Kai Cenat LOST IT watching Lucia beat up an NPC in GTA 6",
+   "streamer": "Kai Cenat",
+   "campaign": "Kai",
+   "posted": "2026-11-24T16:39:07Z",
+   "tiktok": "https://tiktok.com/@gtaclip96/video/7711778357830094093",
+   "youtube": ""
+  },
+  {
+   "hook": "Lacy PANICKED while trying to order a double-double during a GTA 6 police chase",
+   "streamer": "Lacy",
+   "campaign": "Lacy",
+   "posted": "2026-11-24T15:06:30Z",
+   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7711751972411477261",
+   "youtube": ""
+  },
+  {
+   "hook": "Kai Cenat lost it after making his first shot in GTA 6 basketball",
+   "streamer": "Kai Cenat",
+   "campaign": "Kai",
+   "posted": "2026-11-24T13:45:48Z",
+   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7711731211143482638",
+   "youtube": ""
+  },
+  {
+   "hook": "ohnePixel LOST IT when Jenna confessed to throwing up on a bride's mom",
+   "streamer": "ohnePixel",
+   "campaign": "",
+   "posted": "2026-11-24T13:40:42Z",
+   "tiktok": "https://tiktok.com/@gtaclip96/video/7711732315809991950",
+   "youtube": ""
+  },
+  {
+   "hook": "IShowSpeed freaked out after finding a Hulk character in GTA 6",
+   "streamer": "IShowSpeed",
+   "campaign": "",
+   "posted": "2026-11-24T01:39:27Z",
+   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7711546592687377695?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "youtube": ""
+  },
+  {
+   "hook": "DarkViperAU lost it when his wing fell off during a FLIGHT mission",
+   "streamer": "DarkViperAU",
+   "campaign": "",
+   "posted": "2026-11-24T00:09:01Z",
+   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7711523305009728781?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "youtube": ""
+  },
+  {
+   "hook": "caseoh_ ROASTED an NPC after hitting their scooter",
+   "streamer": "caseoh_",
+   "campaign": "",
+   "posted": "2026-11-23T21:07:19Z",
+   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7711476381607120141?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "youtube": ""
+  },
+  {
+   "hook": "Speed GOES CRAZY for the GTA trailer music",
+   "streamer": "IShowSpeed",
+   "campaign": "",
+   "posted": "2026-11-23T19:10:56Z",
+   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7711443778988526861",
+   "youtube": ""
+  },
+  {
+   "hook": "CaseOh LOST it and threatened to catch a body inside GTA 6",
+   "streamer": "caseoh_",
+   "campaign": "",
+   "posted": "2026-11-23T16:40:07Z",
+   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7711407550045998350?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "youtube": ""
+  },
+  {
+   "hook": "xQc was SHOCKED saying GTA 6 is a 7.8 without Verya on PC",
+   "streamer": "xQc",
+   "campaign": "",
+   "posted": "2026-11-23T14:30:14Z",
+   "tiktok": "",
+   "youtube": "https://youtube.com/shorts/ARM8P7S899Y"
+  },
+  {
+   "hook": "YourRAGE was shocked after realizing he finally got his own car in GTA 6",
+   "streamer": "YourRAGE",
+   "campaign": "YourRAGE",
+   "posted": "2026-11-23T13:38:46Z",
+   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7711360698101533966?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "youtube": ""
+  },
+  {
+   "hook": "Ludwig SHOCKED by GTA 6 SCAM CALL",
+   "streamer": "Ludwig",
+   "campaign": "",
+   "posted": "2026-11-23T01:41:38Z",
+   "tiktok": "https://tiktok.com/@gtaclip96/video/7711176069138730253",
+   "youtube": ""
+  },
+  {
+   "hook": "Lacy FURIOUS over IMPOSSIBLE low criminal profile",
+   "streamer": "Lacy",
+   "campaign": "Lacy",
+   "posted": "2026-11-23T00:11:06Z",
+   "tiktok": "",
+   "youtube": "https://www.youtube.com/shorts/y-XUC6-h4fo"
+  },
+  {
+   "hook": "Lacy STUNNED watching the GTA 6 ENDING credits",
+   "streamer": "Lacy",
+   "campaign": "Lacy",
+   "posted": "2026-11-23T00:11:06Z",
+   "tiktok": "https://tiktok.com/@gtaclip96/video/7711152724267535630",
+   "youtube": ""
+  },
+  {
+   "hook": "IShowSpeed finds an alien in GTA 6",
+   "streamer": "IShowSpeed",
+   "campaign": "",
+   "posted": "2026-11-22T23:41:15Z",
+   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7711095817939143949",
+   "youtube": ""
+  },
+  {
+   "hook": "IShowSpeed SHOCKED by GTA 6 alligator",
+   "streamer": "IShowSpeed",
+   "campaign": "",
+   "posted": "2026-11-22T21:09:30Z",
+   "tiktok": "",
+   "youtube": "https://www.youtube.com/shorts/EYbVR82rPhU"
+  },
+  {
+   "hook": "Lacy STUNNED seeing HUGE cocaine stash",
+   "streamer": "Lacy",
+   "campaign": "Lacy",
+   "posted": "2026-11-22T21:09:30Z",
+   "tiktok": "https://tiktok.com/@gtaclip96/video/7711105913666555149",
+   "youtube": ""
+  },
+  {
+   "hook": "IShowSpeed accidentally deletes his GTA 6 save",
+   "streamer": "IShowSpeed",
+   "campaign": "",
+   "posted": "2026-11-22T18:07:21Z",
+   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7711059028377439519?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "youtube": ""
+  },
+  {
+   "hook": "Lacy SHOCKED by STEALTH mission",
+   "streamer": "Lacy",
+   "campaign": "Lacy",
+   "posted": "2026-11-22T16:41:42Z",
+   "tiktok": "https://tiktok.com/@gtaclip96/video/7711036861694725390",
+   "youtube": ""
+  }
+ ],
+ "fetcher": {
+  "last_run_utc": "22:52:24",
+  "last_run": "2026-12-05T22:52:24Z",
+  "fresh_by_streamer": {
+   "Clix": 0,
+   "Lacy": 0,
+   "Kai Cenat": 0,
+   "YourRAGE": 0,
+   "Jynxzi": 0,
+   "xQc": 0,
+   "Vanoss": 0,
+   "H2O Delirious": 0,
+   "IShowSpeed": 0,
+   "Stable Ronaldo": 0,
+   "JasonTheWeen": 0,
+   "NICKMERCS": 0,
+   "Nick Eh 30": 0,
+   "ohnePixel": 0,
+   "Marlon": 0,
+   "Adapt": 0,
+   "Silky": 0
+  },
+  "picked": 0,
+  "added": 0,
+  "found_24h": 158,
+  "kept_24h": 23,
+  "every_min": 10
+ },
+ "live": [
+  {
+   "login": "xqc",
+   "name": "xQc",
+   "viewers": 24049,
+   "game": "Just Chatting",
+   "gta": false,
+   "title": "🤡LIVE🤡CLICK🤡HERE🤡LOCK IN🤡DRAMA🤡NEWS🤡VIDEOS🤡RAGEBAIT FREE🤡BROADCAST🤡GAMES🤡REACTS🤡STUFF🤡",
+   "since": "2026-12-05T19:52:27Z",
+   "approved": true,
+   "thumb": "https://static-cdn.jtvnw.net/previews-ttv/live_user_xqc-320x180.jpg"
+  },
+  {
+   "login": "nickeh30",
+   "name": "NickEh30",
+   "viewers": 23215,
+   "game": "Fortnite",
+   "gta": false,
+   "title": "[RERUN] FREE GOLD SKIN DROPS - NEW SEASON COUNTDOWN | use code NickEh30 #EpicPartner",
+   "since": "2026-12-05T14:15:47Z",
+   "approved": true,
+   "thumb": "https://static-cdn.jtvnw.net/previews-ttv/live_user_nickeh30-320x180.jpg"
+  },
+  {
+   "login": "lacy",
+   "name": "Lacy",
+   "viewers": 21529,
+   "game": "Just Chatting",
+   "gta": false,
+   "title": "🕊️ MARLONS FUNERAL 🕊️ FLY HIGH KING 🕊️ LLM 🕊️ IN REMEMBERANCE OF M3 🕊️ WHY DID IT HAVE TO BE SO SOON 🕊️ !CLIPPING",
+   "since": "2026-12-05T18:21:17Z",
+   "approved": true,
+   "thumb": "https://static-cdn.jtvnw.net/previews-ttv/live_user_lacy-320x180.jpg"
+  },
+  {
+   "login": "jasontheween",
+   "name": "jasontheween",
+   "viewers": 18845,
+   "game": "Just Chatting",
+   "gta": false,
+   "title": "🔴MARLON'S FUNERAL🔴TODAYS THE DAY....🔴LLM🔴HARVARD PROFESSOR🔴EPICNESS🔴",
+   "since": "2026-12-05T21:02:24Z",
+   "approved": true,
+   "thumb": "https://static-cdn.jtvnw.net/previews-ttv/live_user_jasontheween-320x180.jpg"
+  },
+  {
+   "login": "clix",
+   "name": "Clix",
+   "viewers": 17568,
+   "game": "Fortnite",
+   "gta": false,
+   "title": "🎄 (GOLD SKIN DROPS) EARLY ACCESS NEW INFINITE SEASON 🎄CLIXMAS DAY 4 🎄JBL DAY🎄",
+   "since": "2026-12-05T13:30:44Z",
+   "approved": true,
+   "thumb": "https://static-cdn.jtvnw.net/previews-ttv/live_user_clix-320x180.jpg"
+  }
+ ],
+ "topic": {
+  "name": "GTA 6",
+  "game_ids": [
+   "1867279146"
+  ],
+  "keywords": [],
+  "tags": "#GTA6 #GTAVI #gaming"
+ },
+ "trending": [
+  {
+   "id": "509658",
+   "name": "Just Chatting",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/509658-144x192.jpg"
+  },
+  {
+   "id": "33214",
+   "name": "Fortnite",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/33214-144x192.jpg"
+  },
+  {
+   "id": "1867279146",
+   "name": "Grand Theft Auto VI",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/1867279146_IGDB-144x192.jpg"
+  },
+  {
+   "id": "18122",
+   "name": "World of Warcraft",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/18122-144x192.jpg"
+  },
+  {
+   "id": "21779",
+   "name": "League of Legends",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/21779-144x192.jpg"
+  },
+  {
+   "id": "1478650472",
+   "name": "Call of Duty: Modern Warfare 4",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/1478650472_IGDB-144x192.jpg"
+  },
+  {
+   "id": "509663",
+   "name": "Special Events",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/509663-144x192.jpg"
+  },
+  {
+   "id": "617198044",
+   "name": "Fast53",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/617198044-144x192.jpg"
+  },
+  {
+   "id": "515025",
+   "name": "Overwatch",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/515025-144x192.jpg"
+  },
+  {
+   "id": "516575",
+   "name": "VALORANT",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/516575-144x192.jpg"
+  },
+  {
+   "id": "27471",
+   "name": "Minecraft",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/27471_IGDB-144x192.jpg"
+  },
+  {
+   "id": "32399",
+   "name": "Counter-Strike",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/32399-144x192.jpg"
+  },
+  {
+   "id": "32982",
+   "name": "Grand Theft Auto V",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/32982_IGDB-144x192.jpg"
+  },
+  {
+   "id": "19619",
+   "name": "Tibia",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/19619_IGDB-144x192.jpg"
+  },
+  {
+   "id": "512710",
+   "name": "Call of Duty: Warzone",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/512710-144x192.jpg"
+  },
+  {
+   "id": "1753787976",
+   "name": "ROB RUN",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/1753787976_IGDB-144x192.jpg"
+  },
+  {
+   "id": "498566",
+   "name": "Slots",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/498566-144x192.jpg"
+  },
+  {
+   "id": "1085589413",
+   "name": "Quadrillion Carrots",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/1085589413_IGDB-144x192.jpg"
+  },
+  {
+   "id": "509672",
+   "name": "IRL",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/509672-144x192.jpg"
+  },
+  {
+   "id": "29595",
+   "name": "Dota 2",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/29595-144x192.jpg"
+  },
+  {
+   "id": "513143",
+   "name": "Teamfight Tactics",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/513143-144x192.jpg"
+  },
+  {
+   "id": "491487",
+   "name": "Dead by Daylight",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/491487-144x192.jpg"
+  },
+  {
+   "id": "1264310518",
+   "name": "Marvel Rivals",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/1264310518_IGDB-144x192.jpg"
+  },
+  {
+   "id": "123184772",
+   "name": "EA Sports FC 27",
+   "box": "https://static-cdn.jtvnw.net/ttv-boxart/123184772_IGDB-144x192.jpg"
+  }
+ ],
+ "ai": {
+  "status": "ok",
+  "checked": "2026-12-05T22:52:24Z",
+  "rated": 24
+ }
+}
