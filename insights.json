@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T16:43:02Z",
+ "updated": "2026-12-06T18:50:20Z",
  "videos": 105,
  "v": 5,
  "findings": [
@@ -60,7 +60,7 @@
   {
    "feature": "question",
    "value": "yes",
-   "x": 2.49,
+   "x": 2.48,
    "n": 8
   },
   {
@@ -84,7 +84,7 @@
   {
    "feature": "posted",
    "value": "morning (7-11)",
-   "x": 2.17,
+   "x": 2.18,
    "n": 25
   },
   {
@@ -150,7 +150,7 @@
  ],
  "guidance": [
   "AVOID: emotion word = STUNNED (0.29x views, 6 videos)",
-  "DO: question = yes (2.49x views, 8 videos)",
+  "DO: question = yes (2.48x views, 8 videos)",
   "AVOID: emotion word = SHOCKED (0.7x views, 13 videos)"
  ],
  "weights": {
