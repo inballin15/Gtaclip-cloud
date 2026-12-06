@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T18:50:20Z",
+ "updated": "2026-12-06T20:54:52Z",
  "videos": 105,
  "v": 5,
  "findings": [
@@ -96,7 +96,7 @@
   {
    "feature": "streamer",
    "value": "Kai",
-   "x": 1.94,
+   "x": 1.93,
    "n": 3
   },
   {
