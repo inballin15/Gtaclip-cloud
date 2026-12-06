@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T06:32:00Z",
+ "updated": "2026-12-06T08:32:52Z",
  "videos": 105,
  "v": 5,
  "findings": [
@@ -12,7 +12,7 @@
   {
    "feature": "streamer",
    "value": "xQc",
-   "x": 9.63,
+   "x": 9.62,
    "n": 3
   },
   {
@@ -60,7 +60,7 @@
   {
    "feature": "question",
    "value": "yes",
-   "x": 2.47,
+   "x": 2.49,
    "n": 8
   },
   {
@@ -150,7 +150,7 @@
  ],
  "guidance": [
   "AVOID: emotion word = STUNNED (0.29x views, 6 videos)",
-  "DO: question = yes (2.47x views, 8 videos)",
+  "DO: question = yes (2.49x views, 8 videos)",
   "AVOID: emotion word = SHOCKED (0.7x views, 13 videos)"
  ],
  "weights": {
@@ -209,8 +209,8 @@
    "views": 1444
   },
   {
-   "hook": "Speed found him",
-   "views": 1256
+   "hook": "which streamer had the best reaction to GTA 6?",
+   "views": 1281
   }
  ],
  "style_counts": {
