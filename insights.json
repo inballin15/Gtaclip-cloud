@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T08:32:52Z",
+ "updated": "2026-12-06T10:33:48Z",
  "videos": 105,
  "v": 5,
  "findings": [
@@ -179,16 +179,16 @@
    "on": 0.612
   },
   "pbar": {
-   "off": 0.47,
-   "on": 0.53
+   "off": 0.469,
+   "on": 0.531
   },
   "cap": {
    "plain": 0.462,
    "short": 0.538
   },
   "look": {
-   "classic": 0.47,
-   "cinematic": 0.53
+   "classic": 0.471,
+   "cinematic": 0.529
   }
  },
  "top": [
@@ -210,7 +210,7 @@
   },
   {
    "hook": "which streamer had the best reaction to GTA 6?",
-   "views": 1281
+   "views": 1284
   }
  ],
  "style_counts": {
