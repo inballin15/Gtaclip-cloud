@@ -42,12 +42,17 @@ def beat_len():
     return per, off
 
 
+# Dec 6: the stage shown WIDE and sharp across the middle (1350x760 from 1080p, barely scaled), blurred copy fills the screen
+WIDE = ("[0:v]fps={fps},split[w1][w2];[w1]scale=-2:1920,crop=1080:1920,boxblur=34:2,eq=brightness=-0.28:saturation=1.1[bg];"
+        "[w2]scale=1350:-2:flags=lanczos,crop=1080:760,unsharp=3:3:0.4,"
+        "scale=w='trunc(1080*{z}/2)*2':h='trunc(760*{z}/2)*2':eval=frame,crop=1080:760,eq=saturation=1.1[fg];"
+        "[bg][fg]overlay=0:580,setsar=1,format=yuv420p[v]")
+
+
 def concert(i, ss, d):   # full-screen concert from the middle (Kai's webcam sits top-left, outside the crop)
     out = W / f"c{i:02d}.mp4"; n = int(round(d * FPS))
-    z = f"(1.04+0.04*n/{max(n, 1)})"
-    run("-ss", f"{ss}", "-t", f"{d}", "-i", str(EV), "-filter_complex",
-        f"[0:v]fps={FPS},scale=-2:1920:flags=lanczos,crop=1080:1920,unsharp=5:5:0.5,"
-        f"scale=w='trunc(1080*{z}/2)*2':h='trunc(1920*{z}/2)*2':eval=frame,crop=1080:1920,eq=saturation=1.12,setsar=1,format=yuv420p[v]",
+    z = f"(1+0.03*n/{max(n, 1)})"
+    run("-ss", f"{ss}", "-t", f"{d}", "-i", str(EV), "-filter_complex", WIDE.format(fps=FPS, z=z),
         "-map", "[v]", "-frames:v", str(n), "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "16", str(out))
     return out
 
@@ -58,11 +63,13 @@ def face(i, name, ss, d):   # a reaction face, big, punch-in + shake (no sound)
         crop = "scale=-2:1920,crop=1080:1920"
     else:
         x, y, w, h = D.CAM[name]
-        crop = (f"crop=iw*{w:.4f}:ih*{h:.4f}:iw*{x:.4f}:ih*{y:.4f},hqdn3d=1.5:1.5:3:3,scale=-2:1920:flags=lanczos,"
-                f"crop='min(iw,1080)':1920,pad=1080:1920:(ow-iw)/2:0")
+        # Dec 6: the webcam at up to 2.2x its real size (sharp), centred on a blurred copy of itself
+        crop = (f"crop=iw*{w:.4f}:ih*{h:.4f}:iw*{x:.4f}:ih*{y:.4f},hqdn3d=1:1:2:2,split[c1][c2];"
+                f"[c1]scale=-2:1920,crop=1080:1920,boxblur=34:2,eq=brightness=-0.3[cb];"
+                f"[c2]scale='min(iw*3.4,900)':-2:flags=lanczos,unsharp=5:5:0.7:3:3:0.3[cf];[cb][cf]overlay=(W-w)/2:(H-h)/2")
     z = "(1+0.16*pow(max(0,1-n/5),2))"
     run("-ss", f"{ss}", "-t", f"{d}", "-i", D.src(name), "-filter_complex",
-        f"[0:v]fps={FPS},{crop},unsharp=5:5:0.8,scale=w='trunc(1080*{z}/2)*2+16':h='trunc(1920*{z}/2)*2+16':eval=frame,"
+        f"[0:v]fps={FPS},{crop},scale=w='trunc(1080*{z}/2)*2+16':h='trunc(1920*{z}/2)*2+16':eval=frame,"
         f"crop=1080:1920:x='(iw-1080)/2+8*sin(n*2.3)*max(0,1-n/8)':y='(ih-1920)/2+6*cos(n*1.9)*max(0,1-n/8)',"
         f"eq=contrast=1.08:saturation=1.1,setsar=1,format=yuv420p[v]",
         "-map", "[v]", "-frames:v", str(n), "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "16", str(out))
@@ -99,7 +106,7 @@ def main():
     # part C: "Hey Fortnite, what's up"
     d = OUT1 - OUT0; n = int(round(d * FPS))
     run("-ss", f"{OUT0}", "-t", f"{d}", "-i", str(EV), "-filter_complex",
-        f"[0:v]fps={FPS},scale=-2:1920:flags=lanczos,crop=1080:1920,unsharp=5:5:0.5,setsar=1,format=yuv420p[v]",
+        WIDE.format(fps=FPS, z="1"),
         "-map", "[v]", "-map", "0:a", "-frames:v", str(n), "-r", str(FPS), "-c:v", "libx264", "-crf", "16",
         "-af", f"aresample=48000,loudnorm=I=-14:TP=-1.5,afade=t=out:st={d - 0.5:.2f}:d=0.5", "-c:a", "aac", "-b:a", "256k",
         str(W / "C.mp4"))

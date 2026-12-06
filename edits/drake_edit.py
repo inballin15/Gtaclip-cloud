@@ -40,16 +40,17 @@ def shot(i, name, a, b, lay):
     zoom = f"scale=w='trunc(1080*{z}/2)*2':h='trunc(1920*{z}/2)*2':eval=frame,crop=1080:1920"
     blur = "gblur=sigma=12:enable='lt(n,2)',gblur=sigma=4:enable='between(n,2,3)'"
     if lay == "full":
-        f = f"[0:v]fps={FPS},scale=-2:1920:flags=lanczos,crop=1080:1920,unsharp=5:5:0.6,{zoom},{blur},setsar=1,format=yuv420p[v]"
+        f = (f"[0:v]fps={FPS},split[f1][f2];[f1]scale=-2:1920,crop=1080:1920,boxblur=30:2,eq=brightness=-0.3[bg];"
+             f"[f2]scale=-2:1500:flags=lanczos,crop='min(iw,1080)':1500[fg];[bg][fg]overlay=(W-w)/2:210,{zoom},{blur},setsar=1,format=yuv420p[v]")
     else:
         x, y, w, h = CAM[name]
         px, py = w * 0.06, h * 0.06
         x, y = max(0.0, x - px), max(0.0, y - py); w, h = min(1 - x, w + 2 * px), min(1 - y, h + 2 * py)
         f = (f"[0:v]fps={FPS},split=3[s1][s2][s3];[s1]scale=-2:1920,crop=1080:1920,boxblur=30:2,eq=brightness=-0.3[bg];"
              f"[s2]scale=1080:608:flags=lanczos,unsharp=5:5:0.5[top];"
-             f"[s3]crop=iw*{w:.4f}:ih*{h:.4f}:iw*{x:.4f}:ih*{y:.4f},hqdn3d=1.5:1.5:3:3,scale=1080:-2:flags=lanczos,"
-             f"unsharp=5:5:0.9:3:3:0.4,crop=1080:'min(ih,1000)'[face];"
-             f"[bg][top]overlay=0:230[t1];[t1][face]overlay=0:870,{zoom},{blur},setsar=1,format=yuv420p[v]")
+             f"[s3]crop=iw*{w:.4f}:ih*{h:.4f}:iw*{x:.4f}:ih*{y:.4f},hqdn3d=1:1:2:2,"
+             f"scale='min(iw*3,900)':-2:flags=lanczos,unsharp=5:5:0.7:3:3:0.3,crop='min(iw,1000)':'min(ih,900)'[face];"   # Dec 6: max 2x - sharp
+             f"[bg][top]overlay=0:230[t1];[t1][face]overlay=(W-w)/2:880+(900-h)/2,{zoom},{blur},setsar=1,format=yuv420p[v]")
     run("-ss", f"{a}", "-t", f"{d}", "-i", src(name), "-filter_complex", f, "-map", "[v]", "-map", "0:a",
         "-frames:v", str(n), "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "16",
         "-af", ("dynaudnorm=f=150:g=7:p=0.9," if lay == "full" else "") + f"aresample=48000,loudnorm=I=-14:TP=-1.5:LRA=9,afade=t=in:d=0.02,afade=t=out:st={d - 0.04:.3f}:d=0.04",
