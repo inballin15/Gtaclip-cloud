@@ -46,7 +46,7 @@ if IDS:   # specific clips (e.g. a store robbery for an edit), in the order give
     gta = [c for i in IDS for c in (fc.helix(h, "clips", id=i).get("data") or [])]
 gta.sort(key=lambda c: -c.get("view_count", 0))
 for i, c in enumerate(gta[:40]):
-    print("CLIP", i, c["view_count"], round(c.get("duration", 0), 1), c["created_at"][:10], c["id"], json.dumps(c["title"]), flush=True)
+    print("CLIP", i, c["view_count"], round(c.get("duration", 0), 1), c["created_at"][:10], c["id"], json.dumps(c["title"]), "VOD", c.get("video_id") or "-", c.get("vod_offset"), flush=True)
 out = Path("grab"); out.mkdir(exist_ok=True)
 from faster_whisper import WhisperModel
 m = WhisperModel("small", device="cpu", compute_type="int8")
