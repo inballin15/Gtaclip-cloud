@@ -70,18 +70,18 @@
  "yt_channel": "UCtxm_iDQ0Y7baG2mwrGGcSg",
  "yt_check": "ok",
  "tt_check": "ok",
- "manual_check": "2026-12-06T21:17:12Z",
- "stats_at": "2026-12-06T15:26:53Z",
+ "manual_check": "2026-12-06T21:29:54Z",
+ "stats_at": "2026-12-06T21:29:54Z",
  "buffer_wait": "",
  "buffer_off": false,
  "budget": {
   "day": "2026-12-06",
-  "used": 2,
+  "used": 3,
   "cap": 45,
   "slots": 3,
-  "remain30": 604,
+  "remain30": 603,
   "reset30": "2026-12-18T22:03:15Z",
-  "remain24": 596
+  "remain24": 599
  },
  "yt_verified_v": 1,
  "you_post": [
