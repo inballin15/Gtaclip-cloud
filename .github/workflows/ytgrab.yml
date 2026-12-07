@@ -1,0 +1,24 @@
+name: youtube grab (one normal try - no bot-check workarounds)
+on:
+  workflow_dispatch:
+    inputs:
+      url: { description: "YouTube channel/streams page or video URL", required: true }
+      section: { description: "optional: *START-END (e.g. *1:02:30-1:06:00) to grab just that part", required: false, default: "" }
+permissions: { contents: write }
+jobs:
+  grab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q yt-dlp && sudo apt-get -qq install -y ffmpeg >/dev/null
+      - name: list or grab
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          U="${{ inputs.url }}"; S="${{ inputs.section }}"
+          if [ -z "$S" ]; then
+            yt-dlp --flat-playlist --playlist-end 8 --print "%(id)s | %(upload_date)s | %(duration)s | %(title)s" "$U" || echo "BLOCKED-OR-FAILED"
+          else
+            yt-dlp -f "bv*[height<=1080]+ba/b" --download-sections "$S" -o "yt_%(id)s.%(ext)s" --merge-output-format mp4 "$U" || { echo "BLOCKED-OR-FAILED"; exit 0; }
+            f=$(ls yt_*.mp4 | head -1); gh release upload raw-footage "$f" --clobber -R "${{ github.repository }}" && echo "SAVED $f"
+          fi
