@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T19:13:16Z",
+ "updated": "2026-12-07T21:13:24Z",
  "videos": 105,
  "v": 5,
  "findings": [
@@ -158,7 +158,7 @@
   "news": 0.069,
   "quote": 0.069,
   "question": 0.069,
-  "vibe": 0.653,
+  "vibe": 0.654,
   "lowcaps": 0.069
  },
  "style_weights": {
