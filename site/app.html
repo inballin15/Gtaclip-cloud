@@ -1351,6 +1351,7 @@ function scriptText(x) {   // the whole thing as plain text (to paste into notes
     out.push(p.kind === 'intro' ? 'INTRO' : p.kind === 'outro' ? 'OUTRO' : `TIP ${p.n}: ${p.title}`);
     out.push(...p.say); if (p.record) out.push(`[RECORD: ${p.record}]`); out.push('');
   }
+  (x.shorts || []).forEach((sh, i) => { out.push(`SHORT ${i + 1}: ${sh.hook}`, ...sh.say, sh.loop, ''); });
   return out.join('\n');
 }
 function readScript(x) {
@@ -1361,6 +1362,12 @@ function readScript(x) {
     for (const ln of p.say) w.append(el('p', 'say', ln));
     if (p.record) { const r = el('div', 'rec'); r.append(el('b', null, 'Record: '), document.createTextNode(p.record)); w.append(r); }
   }
+  if ((x.titles || []).length) { w.append(el('div', 'pt', 'Title options (tap to copy)'));
+    for (const t of x.titles) { const b = el('p', 'say', t); b.style.cursor = 'pointer'; b.onclick = () => navigator.clipboard.writeText(t).then(() => toast('Title copied')); w.append(b); } }
+  if ((x.thumbnails || []).length) { w.append(el('div', 'pt', 'Thumbnail ideas'));
+    for (const t of x.thumbnails) { const r = el('div', 'rec'); r.append(el('b', null, (t.text || '') + ': '), document.createTextNode(`${t.shot || ''} · ${t.colors || ''} · ${t.emotion || ''}`)); w.append(r); } }
+  (x.shorts || []).forEach((sh, i) => { w.append(el('div', 'pt', `Short ${i + 1} · ${sh.hook}`));
+    for (const ln of sh.say) w.append(el('p', 'say', ln)); if (sh.loop) w.append(el('p', 'say', sh.loop + '  ↺')); });
   if ((x.sources || []).length) {
     w.append(el('div', 'pt', 'Where the tips came from (check in-game before recording)'));
     for (const s of x.sources) { const a = el('a', 'mut', s.title || s.url); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; a.style.display = 'block'; a.style.margin = '3px 0'; w.append(a); }
@@ -1374,7 +1381,7 @@ function scriptCard(x) {
   const rd = el('button', 'btn', 'Read it'); rd.onclick = () => readScript(x);
   const cp = el('button', 'btn ghost', 'Copy script'); cp.onclick = () => navigator.clipboard.writeText(scriptText(x)).then(() => toast('Script copied'));
   const ct = el('button', 'btn ghost', 'Copy title'); ct.onclick = () => navigator.clipboard.writeText(x.title || '').then(() => toast('Title copied'));
-  const cd = el('button', 'btn ghost', 'Copy description'); cd.onclick = () => navigator.clipboard.writeText(x.description + ((x.tags || []).length ? '\n\n' + x.tags.map((t) => '#' + t.replace(/\s+/g, '')).join(' ') : '')).then(() => toast('Description copied'));
+  const cd = el('button', 'btn ghost', 'Copy description'); cd.onclick = () => navigator.clipboard.writeText(x.description + ((x.tags || []).length ? '\n\n' + x.tags.join(', ') : '') + ((x.hashtags || []).length ? '\n\n' + x.hashtags.join(' ') : '')).then(() => toast('Description copied'));
   row.append(rd, cp, ct, cd); c.append(row); return c;
 }
 function renderScripts(box) {

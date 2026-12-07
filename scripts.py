@@ -205,6 +205,21 @@ def research(topic: str) -> list[dict]:
     return out
 
 
+# the 90-day plan's Tuesday guides (Playbook, Dec 7 2026), in order; the next one not written yet is picked
+PLAN = ["fastest ways to make money right now", "best cars and where to find them", "hidden things and easter eggs in Leonida",
+        "best settings for PS5 and Xbox", "beginner mistakes to avoid", "best properties and businesses to buy",
+        "heist guide", "every weapon ranked", "online news and what's coming next", "how to lose a wanted level fast",
+        "small details that make the game insane"]
+
+
+def plan_topic(done: list[dict]) -> str:
+    had = " | ".join((str(x.get("plan") or "") + " " + str(x.get("topic") or "")).lower() for x in done)
+    for t in PLAN:
+        if t not in had:
+            return t
+    return ""
+
+
 def write(topic: str, done_titles: list[str]) -> dict | None:
     today = time.strftime("%B %d, %Y", time.gmtime())
     prompt = (
@@ -233,8 +248,18 @@ def write(topic: str, done_titles: list[str]) -> dict | None:
         "characters, true to the script. THUMBNAIL: 2-4 big words + the moment to screenshot. DESCRIPTION: line 1 a short "
         f"urgent hook ending in '...', line 2 'The ULTIMATE {GAME} <topic> Guide (NO SPOILERS)' (only if no story "
         "spoilers), then one sentence. 6 tags.\n"
+        "HOOK: the intro's first 2-3 lines must land the stakes inside the first 15 seconds of reading.\n"
+        "CURIOSITY: about every 2 minutes of reading (every 2-3 tips) end a tip with one line that teases something "
+        "coming later ('and the next one saves you the most money'), never a lie about what's coming.\n"
+        "Also write: TITLES - 10 different title options, each under 60 characters, no clickbait the video doesn't "
+        "deliver. THUMBNAILS - 3 concepts (the moment to screenshot, 3-4 word text, colors, emotion). 15 TAGS. "
+        "3 HASHTAGS. SHORTS - 5 YouTube Shorts scripts cut from this script, each under 45 seconds read aloud (max 90 "
+        "words): a hook of 2 seconds (max 6 words, no emoji), the main idea, and a last line that leads straight back "
+        "into the hook so it loops.\n"
         "Answer with ONLY this JSON (no other text):\n"
-        '{"topic": "", "title": "", "thumbnail": {"text": "", "shot": ""}, "description": "", "tags": [""], '
+        '{"topic": "", "title": "", "titles": [""], "thumbnail": {"text": "", "shot": ""}, '
+        '"thumbnails": [{"shot": "", "text": "", "colors": "", "emotion": ""}], "description": "", "tags": [""], '
+        '"hashtags": [""], "shorts": [{"hook": "", "say": ["line"], "loop": "last line"}], '
         '"parts": [{"kind": "intro|tip|outro", "n": 0, "title": "2-5 word on-screen title", '
         '"say": ["line", "line"], "record": "what to capture"}]}')
     out, src = ask(prompt, "writing the script (AI web search)", search=True, tries=2, no_fallback=True)
@@ -304,7 +329,12 @@ def tidy(s: dict, src: list[dict]) -> dict:
     words = sum(len(x.split()) for p in parts for x in p["say"])
     return {"id": "s" + time.strftime("%Y%m%d%H%M", time.gmtime()), "made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "game": GAME, "topic": str(s.get("topic") or "").strip(), "title": str(s.get("title") or "").strip()[:100],
-            "thumbnail": s.get("thumbnail") or {}, "description": desc, "tags": [str(x) for x in (s.get("tags") or [])][:8],
+            "thumbnail": s.get("thumbnail") or {}, "description": desc, "tags": [str(x) for x in (s.get("tags") or [])][:15],
+            "titles": [str(x).strip() for x in (s.get("titles") or []) if str(x).strip() and len(str(x)) <= 70][:10],
+            "thumbnails": [x for x in (s.get("thumbnails") or []) if isinstance(x, dict)][:3],
+            "hashtags": ["#" + re.sub(r"[^\w]", "", str(x)) for x in (s.get("hashtags") or []) if str(x).strip()][:3],
+            "shorts": [{"hook": str(x.get("hook") or "").strip()[:60], "say": [str(y).strip() for y in (x.get("say") or []) if str(y).strip()],
+                        "loop": str(x.get("loop") or "").strip()} for x in (s.get("shorts") or []) if isinstance(x, dict) and x.get("say")][:5],
             "parts": parts, "tips": n, "words": words, "minutes": round(t / 60, 1), "sources": srcs[:12]}
 
 
@@ -340,13 +370,20 @@ def publish(entry: dict) -> None:
 def main() -> None:
     topic = os.environ.get("SCRIPT_TOPIC", "").strip()
     try:
-        done = [x.get("title", "") for x in json.loads(git("show", "origin/gh-pages:scripts.json")).get("scripts", [])]
+        allx = json.loads(git("show", "origin/gh-pages:scripts.json")).get("scripts", [])
     except Exception:  # noqa: BLE001
-        done = []
+        allx = []
+    done = [x.get("title", "") for x in allx]
+    plan = "" if topic else plan_topic(allx)
+    if plan:
+        topic = plan
+        log(f"next topic from the 90-day plan: {plan}")
     if os.environ.get("SCRIPT_LOCAL"):
         print(json.dumps(write(topic, done), indent=1)[:6000])
         return
     entry = write(topic, done)
+    if entry and plan:
+        entry["plan"] = plan
     if not entry:
         log("the AI couldn't write a script right now (busy or daily limit) - try again later")
         sys.exit(1)
