@@ -16,8 +16,9 @@ beat = lambda k: 5.525 + 0.515 * k - OFF
 CUTS = [0, 2.0, 3.4, beat(27), beat(31), beat(35), beat(39), beat(43), beat(48), beat(52), beat(59)]
 LIGHTS_AT = beat(27)
 # v5: reference (Thor edit) style: bold white caps, 1-2 words at a time, dead centre, synced to the words
-CAPTIONS = [("THE BMW", 0.08, 1.03), ("ENGINEERS", 1.03, 1.75), ("KNEW EXACTLY", 1.75, 2.70),
-            ("WHAT THEIR", 2.70, 3.18), ("OBJECTIVE WAS", 3.18, 4.40)]
+# word onsets measured from the quote's voice energy (quote time minus Q0), switching ~40 ms early
+CAPTIONS = [("THE BMW", 0.05, 1.07), ("ENGINEERS", 1.07, 1.82), ("KNEW EXACTLY", 1.82, 2.69),
+            ("WHAT THEIR", 2.69, 3.14), ("OBJECTIVE WAS", 3.14, 4.45)]
 SHOTS = [("IMG_5398", 0.2), ("IMG_5404", 1.0),
          ("IMG_5396", 6.97 - (LIGHTS_AT - 3.4)), ("IMG_5396", 6.97),
          ("IMG_5402", 0.0), ("IMG_5404", 3.5), ("IMG_5403", 0.5), ("IMG_5401", 6.4),
@@ -68,11 +69,13 @@ for j, (txt, a0, a1) in enumerate(CAPTIONS):
     caption_png(txt, f"seg/cap{j}.png")
 total = CUTS[-1]
 qd = Q1 - Q0
-af = (f"[0:a]atrim={Q0}:{Q1},asetpts=N/SR/TB,afade=t=in:d=0.05,afade=t=out:st={qd-0.3:.3f}:d=0.3,"
-      f"loudnorm=I=-15:TP=-1.5,apad=pad_dur={GAP:.3f}[q];"
-      f"[1:a]atrim={LIFT-0.03:.3f}:{OFF + total + 0.1:.3f},asetpts=N/SR/TB,afade=t=in:d=0.03,"
-      f"afade=t=out:st={total-DROP_T-1.4:.3f}:d=1.4,loudnorm=I=-14:TP=-1.5[m];"
-      f"[q][m]concat=n=2:v=0:a=1,atrim=0:{total:.3f}[a]")
+PRE = 1.6   # song fades in under the end of the quote, then hits full on its lift (no hard switch)
+af = (f"[0:a]atrim={Q0}:{Q1},asetpts=N/SR/TB,afade=t=in:d=0.05,loudnorm=I=-15:TP=-1.5,"
+      f"afade=t=out:st=4.12:d=0.4,apad=whole_dur={total:.3f}[q];"
+      f"[1:a]atrim={LIFT-PRE:.3f}:{OFF + total + 0.1:.3f},asetpts=N/SR/TB,loudnorm=I=-14:TP=-1.5,"
+      f"volume='if(lt(t,{PRE-0.03:.3f}),0.32*t/{PRE:.3f},1)':eval=frame,"
+      f"afade=t=out:st={total-(DROP_T-PRE)-1.4:.3f}:d=1.4,adelay={int((DROP_T-PRE)*1000)}:all=1[m];"
+      f"[q][m]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95,atrim=0:{total:.3f}[a]")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", QUOTE, "-i", MUSIC, "-filter_complex", af,
                 "-map", "[a]", "-ar", "48000", "seg/audio.wav"], check=True)
 VF = "[0:v]minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=fdiff:scd_threshold=8[v0];"
