@@ -1,0 +1,56 @@
+"""M340i edit in the movie-edit style: spoken BMW quote intro, then 'addiction - Slowed'.
+Slow stabilized pans, cuts on the beat (0.515 s), lights wake on the first music lift, 60 fps.
+Run: python3 car_edit_nfs.py <raw_dir> <quote.wav> <music.wav> <out.mp4>
+"""
+import subprocess, sys, os
+
+RAW, QUOTE, MUSIC, OUT = sys.argv[1:5]
+Q0, Q1 = 0.12, 4.37      # quote span in the quote recording
+M0 = 5.50                # music start in the music recording (beat 0 at 5.525)
+beat = lambda k: (Q1 - Q0) + (5.525 - M0) + 0.515 * k
+CUTS = [0, 2.12, beat(0), beat(5), beat(9), beat(13), beat(17), beat(21), beat(27), beat(31), beat(38)]
+LIGHTS_AT = beat(5)      # tail lights switch on (source 6.97 s in IMG_5396)
+SHOTS = [("IMG_5398", 0.2), ("IMG_5404", 1.0),
+         ("IMG_5396", 6.97 - (LIGHTS_AT - beat(0))), ("IMG_5396", 6.97),
+         ("IMG_5402", 0.0), ("IMG_5404", 3.5), ("IMG_5403", 0.5), ("IMG_5401", 6.4),
+         ("IMG_5402", 3.8), ("IMG_5396", 10.5)]
+GRADE = ("eq=gamma=1.08:contrast=1.04:saturation=1.18,"
+         "colorbalance=rs=-0.03:bs=0.06:bm=0.03:rh=0.03:gh=0.01,"
+         "curves=all='0/0.02 0.15/0.12 0.5/0.5 0.85/0.82 1/0.93',vignette=PI/7,noise=alls=2:allf=t")
+FPS = 30
+os.makedirs("seg", exist_ok=True)
+parts = []
+for i, (clip, st) in enumerate(SHOTS):
+    dur = CUTS[i + 1] - CUTS[i]
+    n = round(CUTS[i + 1] * FPS) - round(CUTS[i] * FPS)
+    trf = f"seg/{i:02d}.trf"
+    src = ["-ss", f"{st:.3f}", "-t", f"{dur+0.3:.3f}", "-i", f"{RAW}/{clip}.mov"]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *src, "-vf",
+                    f"scale=1080:1920,vidstabdetect=shakiness=6:accuracy=12:result={trf}", "-f", "null", "-"], check=True)
+    z = f"(1+0.03*n/{max(n-1,1)})"
+    vf = (f"scale=1080:1920:flags=lanczos,vidstabtransform=input={trf}:smoothing=40:optzoom=1:interpol=bicubic,"
+          f"fps={FPS},scale=w='trunc(1080*{z}/2)*2':h='trunc(1920*{z}/2)*2':eval=frame,crop=1080:1920,{GRADE}")
+    if i == 0:
+        vf += ",fade=t=in:st=0:d=0.6"
+    if i == len(SHOTS) - 1:
+        vf += f",fade=t=out:st={dur-1.2:.3f}:d=1.2"
+    out = f"seg/{i:02d}.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *src, "-vf", vf, "-an", "-frames:v", str(n),
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "15", "-pix_fmt", "yuv420p", out], check=True)
+    parts.append(out)
+with open("seg/list.txt", "w") as f:
+    f.writelines(f"file '{os.path.basename(p)}'\n" for p in parts)
+
+total = CUTS[-1]
+qd = Q1 - Q0
+af = (f"[0:a]atrim={Q0}:{Q1},asetpts=N/SR/TB,loudnorm=I=-14:TP=-1.5,afade=t=in:d=0.05,afade=t=out:st={qd-0.12:.3f}:d=0.12[q];"
+      f"[1:a]atrim={M0}:{M0 + total - qd + 0.1:.3f},asetpts=N/SR/TB,loudnorm=I=-14:TP=-1.5,"
+      f"afade=t=in:d=0.04,afade=t=out:st={total-qd-1.3:.3f}:d=1.3[m];[q][m]concat=n=2:v=0:a=1[a]")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", QUOTE, "-i", MUSIC, "-filter_complex", af,
+                "-map", "[a]", "-ar", "48000", "seg/audio.wav"], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "seg/list.txt", "-i", "seg/audio.wav",
+                "-map", "0:v", "-map", "1:a", "-vf",
+                "minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=fdiff:scd_threshold=8",
+                "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "24M", "-bufsize", "48M",
+                "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", OUT], check=True)
+print("done", OUT, "cuts", [round(c, 2) for c in CUTS])
