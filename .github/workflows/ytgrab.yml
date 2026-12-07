@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       url: { description: "YouTube channel/streams page or video URL", required: true }
+      fmt: { description: "optional yt-dlp format (default 1080p video+audio; 'ba' = audio only)", required: false, default: "" }
       section: { description: "optional: *START-END (e.g. *1:02:30-1:06:00) to grab just that part", required: false, default: "" }
 permissions: { contents: write }
 jobs:
@@ -15,10 +16,10 @@ jobs:
       - name: list or grab
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          U="${{ inputs.url }}"; S="${{ inputs.section }}"
+          U="${{ inputs.url }}"; S="${{ inputs.section }}"; F="${{ inputs.fmt }}"; F="${F:-bv*[height<=1080]+ba/b}"
           if [ -z "$S" ]; then
             yt-dlp --flat-playlist --playlist-end 8 --print "%(id)s | %(upload_date)s | %(duration)s | %(title)s" "$U" || echo "BLOCKED-OR-FAILED"
           else
-            yt-dlp -f "bv*[height<=1080]+ba/b" --download-sections "$S" -o "yt_%(id)s.%(ext)s" --merge-output-format mp4 "$U" || { echo "BLOCKED-OR-FAILED"; exit 0; }
-            f=$(ls yt_*.mp4 | head -1); gh release upload raw-footage "$f" --clobber -R "${{ github.repository }}" && echo "SAVED $f"
+            if [ "$F" = "ba" ]; then yt-dlp -f ba -x --audio-format m4a --download-sections "$S" -o "yt_%(id)s_audio.%(ext)s" "$U"; else yt-dlp -f "$F" --download-sections "$S" -o "yt_%(id)s_${GITHUB_RUN_ID}.%(ext)s" --merge-output-format mp4 "$U"; fi || { echo "BLOCKED-OR-FAILED"; exit 0; }
+            f=$(ls yt_*.mp4 yt_*.m4a 2>/dev/null | head -1); gh release upload raw-footage "$f" --clobber -R "${{ github.repository }}" && echo "SAVED $f"
           fi
