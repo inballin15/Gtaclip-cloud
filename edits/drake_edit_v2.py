@@ -19,9 +19,13 @@ BED0, BEDN = 222.0, 24          # the song drop in Kai's grab; 24 beats (~16 s)
 OUT0, OUT1 = 329.6, 333.2       # Drake: "Hey Fortnite, what's up"
 CONCERT_AT = [223.6, 230.0, 241.6, 259.2, 262.0]   # concert picture windows with no emote wheel on screen (checked)
 PART_A = D.SHOTS[:6]            # "That's Drake!" ... "so let's get it"
-# reaction faces flashed during the song (picture only): (clip, start)
-FACES = [("lacy_clip_00", 8.0), ("kaicenat_clip_01", 33.6), ("clix_clip_00", 12.0), ("nickeh30_clip_00", 1.6),
-         ("lacy_clip_00", 9.9)]
+# Dec 7: the song part shows streamers reacting LIVE to it - Kai's and Nick's streams at the same moment of the music
+NICK = T / "nick_event.mp4"          # raw-footage: vod2949909516_17280_17520.mp4 ; Nick time = Kai time - 118.94
+NICK_OFF = -118.94
+REACT_CAM = {"kai": (0.0, 0.31, 0.235, 0.20), "nick": (0.0, 0.17, 0.20, 0.42)}
+WHEEL = [(221.8, 223.4), (228.3, 229.3), (237.3, 237.9), (240.3, 241.3)]   # Kai's emote wheel on screen (Kai time) - use Nick there
+# (old: reaction faces flashed during the song)
+FACES = [("lacy_clip_00", 8.0), ("kaicenat_clip_01", 33.6), ("nickeh30_clip_00", 1.6), ("lacy_clip_00", 9.9)]   # (no Clix)
 
 
 def run(*a):
@@ -76,6 +80,23 @@ def face(i, name, ss, d):   # a reaction face, big, punch-in + shake (no sound)
     return out
 
 
+def react(i, who, kt, d):
+    """Their stream at Kai-time kt: the concert across the top (sharp, wide), their face big underneath - live reaction."""
+    out = W / f"r{i:02d}.mp4"; n = int(round(d * FPS))
+    f_, ss = (EV, kt) if who == "kai" else (NICK, kt + NICK_OFF)
+    x, y, w, h = REACT_CAM[who]
+    z = "(1+0.14*pow(max(0,1-n/4),2))"
+    run("-ss", f"{ss:.3f}", "-t", f"{d}", "-i", str(f_), "-filter_complex",
+        f"[0:v]fps={FPS},split=3[a][b][c];[a]scale=-2:1920,crop=1080:1920,boxblur=34:2,eq=brightness=-0.3[bg];"
+        f"[b]scale=1350:-2:flags=lanczos,crop=1080:760,unsharp=3:3:0.4[top];"
+        f"[c]crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},hqdn3d=1:1:2:2,scale='min(iw*2.4,1000)':-2:flags=lanczos,unsharp=5:5:0.7:3:3:0.3,"
+        f"crop='min(iw,1000)':'min(ih,820)'[face];[bg][top]overlay=0:200[t1];[t1][face]overlay=(W-w)/2:990,"
+        f"scale=w='trunc(1080*{z}/2)*2':h='trunc(1920*{z}/2)*2':eval=frame,crop=1080:1920,"
+        f"gblur=sigma=10:enable='lt(n,2)',eq=saturation=1.08,setsar=1,format=yuv420p[v]",
+        "-map", "[v]", "-frames:v", str(n), "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "16", str(out))
+    return out
+
+
 def main():
     # part A: the reveal, each shot with its own sound
     D.W = W
@@ -84,20 +105,15 @@ def main():
     run("-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(W / "A.mp4"))
     # part B: Drake's song, cut on its beat - concert 4 beats / face 2 beats ... concert 4 at the end
     per, off = beat_len(); s0 = BED0 + off
-    plan, k, fi = [], 0, 0
-    while k < BEDN:
-        if k + 4 <= BEDN and (not plan or plan[-1][0] == "F" or fi >= len(FACES)):
-            plan.append(("C", k, 4)); k += 4
-        else:
-            plan.append(("F", k, 2)); k += 2; fi += 1
-    ends, vids, fi, ci = [], [], 0, 0
-    for j, (kind, k0, nb) in enumerate(plan):
-        t0 = round(k0 * per * FPS) / FPS; t1 = round((k0 + nb) * per * FPS) / FPS
-        if kind == "C":
-            vids.append(concert(j, CONCERT_AT[ci % len(CONCERT_AT)], t1 - t0)); ci += 1
-        else:
-            name, ss = FACES[fi % len(FACES)]; fi += 1
-            vids.append(face(j, name, ss, t1 - t0))
+    vids, who = [], "kai"
+    for j in range(BEDN // 4):       # 4-beat shots, alternating Kai / Nick, at the SAME moment of the song
+        t0 = round(j * 4 * per * FPS) / FPS; t1 = round((j + 1) * 4 * per * FPS) / FPS
+        kt = s0 + t0
+        w_ = who
+        if w_ == "kai" and any(a < kt + (t1 - t0) and b > kt for a, b in WHEEL):
+            w_ = "nick"
+        vids.append(react(j, w_, kt, t1 - t0))
+        who = "nick" if w_ == "kai" else "kai"
     lb = round(BEDN * per * FPS) / FPS
     lst = W / "b.txt"; lst.write_text("".join(f"file '{p}'\n" for p in vids))
     run("-f", "concat", "-safe", "0", "-i", str(lst), "-ss", f"{s0}", "-t", f"{lb}", "-i", str(EV), "-map", "0:v", "-map", "1:a",
