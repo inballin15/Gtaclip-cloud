@@ -1,6 +1,6 @@
 {
  "insights": {
-  "updated": "2026-12-06T22:55:47Z",
+  "updated": "2026-12-07T00:57:08Z",
   "videos": 105,
   "v": 5,
   "findings": [
@@ -13,7 +13,7 @@
    {
     "feature": "streamer",
     "value": "xQc",
-    "x": 9.62,
+    "x": 9.61,
     "n": 3
    },
    {
@@ -405,7 +405,7 @@
    }
   ]
  },
- "updated": "2026-12-07T00:52:06Z",
+ "updated": "2026-12-07T00:57:08Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -4833,6 +4833,8 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-12-07T00:52:06Z",
- "log": []
+ "stats_updated": "2026-12-07T00:57:08Z",
+ "log": [
+  "[00:57:10Z] hook learner: 105 videos, 3 lessons"
+ ]
 }

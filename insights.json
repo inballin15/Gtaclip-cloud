@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T22:55:47Z",
+ "updated": "2026-12-07T00:57:08Z",
  "videos": 105,
  "v": 5,
  "findings": [
@@ -12,7 +12,7 @@
   {
    "feature": "streamer",
    "value": "xQc",
-   "x": 9.62,
+   "x": 9.61,
    "n": 3
   },
   {
