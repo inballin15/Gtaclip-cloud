@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T15:10:39Z",
+ "updated": "2026-12-07T17:11:01Z",
  "videos": 105,
  "v": 5,
  "findings": [
@@ -138,7 +138,7 @@
   {
    "feature": "streamer",
    "value": "IShowSpeed",
-   "x": 1.64,
+   "x": 1.63,
    "n": 12
   },
   {
@@ -187,8 +187,8 @@
    "short": 0.538
   },
   "look": {
-   "classic": 0.471,
-   "cinematic": 0.529
+   "classic": 0.472,
+   "cinematic": 0.528
   }
  },
  "top": [

@@ -1,6 +1,6 @@
 {
  "insights": {
-  "updated": "2026-12-07T15:10:39Z",
+  "updated": "2026-12-07T17:11:01Z",
   "videos": 105,
   "v": 5,
   "findings": [
@@ -139,7 +139,7 @@
    {
     "feature": "streamer",
     "value": "IShowSpeed",
-    "x": 1.64,
+    "x": 1.63,
     "n": 12
    },
    {
@@ -188,8 +188,8 @@
     "short": 0.538
    },
    "look": {
-    "classic": 0.471,
-    "cinematic": 0.529
+    "classic": 0.472,
+    "cinematic": 0.528
    }
   },
   "top": [
@@ -405,7 +405,7 @@
    }
   ]
  },
- "updated": "2026-12-07T17:06:51Z",
+ "updated": "2026-12-07T17:11:01Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -4871,6 +4871,8 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-12-07T17:06:51Z",
- "log": []
+ "stats_updated": "2026-12-07T17:11:01Z",
+ "log": [
+  "[17:11:02Z] hook learner: 105 videos, 3 lessons"
+ ]
 }
