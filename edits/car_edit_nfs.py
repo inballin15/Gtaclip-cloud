@@ -15,7 +15,9 @@ OFF = LIFT - DROP_T              # music-recording time at t=0 (only used after 
 beat = lambda k: 5.525 + 0.515 * k - OFF
 CUTS = [0, 2.0, 3.4, beat(27), beat(31), beat(35), beat(39), beat(43), beat(48), beat(52), beat(59)]
 LIGHTS_AT = beat(27)
-CAPTIONS = [("THE BMW ENGINEERS", 0.15, 1.85), ("KNEW EXACTLY", 1.95, 2.85), ("WHAT THEIR OBJECTIVE WAS", 2.9, 4.15)]
+# v5: reference (Thor edit) style: bold white caps, 1-2 words at a time, dead centre, synced to the words
+CAPTIONS = [("THE BMW", 0.08, 1.03), ("ENGINEERS", 1.03, 1.75), ("KNEW EXACTLY", 1.75, 2.70),
+            ("WHAT THEIR", 2.70, 3.18), ("OBJECTIVE WAS", 3.18, 4.40)]
 SHOTS = [("IMG_5398", 0.2), ("IMG_5404", 1.0),
          ("IMG_5396", 6.97 - (LIGHTS_AT - 3.4)), ("IMG_5396", 6.97),
          ("IMG_5402", 0.0), ("IMG_5404", 3.5), ("IMG_5403", 0.5), ("IMG_5401", 6.4),
@@ -50,36 +52,18 @@ with open("seg/list.txt", "w") as f:
 # v4 captions: thin, widely spaced Montserrat Light caps with a soft glow, rendered as PNGs
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 MONT = "/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf"
-def caption_png(text, path, size=40, track=0.42, y=0.735):
-    font = ImageFont.truetype(MONT, size)
-    try:
-        font.set_variation_by_name("Light")
-    except Exception:
-        pass
+def caption_png(text, path, size=68):
+    font = ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts", "Inter-Bold.otf"), size)
     W, H = 1080, 1920
-    while True:
-        widths = [font.getlength(c) for c in text]
-        gap = size * track
-        total_w = sum(widths) + gap * (len(text) - 1)
-        if total_w <= 900 or size <= 26:
-            break
-        size -= 2
-        font = ImageFont.truetype(MONT, size)
-        try:
-            font.set_variation_by_name("Light")
-        except Exception:
-            pass
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    x = (W - total_w) / 2
-    for c, w in zip(text, widths):
-        d.text((x, H * y), c, font=font, fill=(255, 255, 255, 240))
-        x += w + gap
-    glow = layer.filter(ImageFilter.GaussianBlur(9))
-    out = Image.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 0)), glow)
-    out = Image.alpha_composite(out, glow)
-    out = Image.alpha_composite(out, layer)
-    out.save(path)
+    shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).text((W / 2, H / 2 + 3), text, font=font, fill=(0, 0, 0, 190), anchor="mm",
+                                stroke_width=3, stroke_fill=(0, 0, 0, 190))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(4))
+    d.text((W / 2, H / 2), text, font=font, fill=(255, 255, 255, 255), anchor="mm",
+           stroke_width=2, stroke_fill=(20, 20, 20, 200))
+    Image.alpha_composite(shadow, layer).save(path)
 for j, (txt, a0, a1) in enumerate(CAPTIONS):
     caption_png(txt, f"seg/cap{j}.png")
 total = CUTS[-1]
@@ -93,7 +77,7 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", QUOTE, "-i", MUSIC, "-filte
                 "-map", "[a]", "-ar", "48000", "seg/audio.wav"], check=True)
 VF = "[0:v]minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=fdiff:scd_threshold=8[v0];"
 for j, (txt, a0, a1) in enumerate(CAPTIONS):
-    VF += (f"[{j+2}:v]format=rgba,fade=t=in:st={a0}:d=0.3:alpha=1,fade=t=out:st={a1-0.3:.2f}:d=0.3:alpha=1[c{j}];"
+    VF += (f"[{j+2}:v]format=rgba,fade=t=in:st={a0}:d=0.03:alpha=1,fade=t=out:st={a1-0.03:.2f}:d=0.03:alpha=1[c{j}];"
            f"[v{j}][c{j}]overlay=0:0:shortest=1[v{j+1}];")
 VF = VF.rstrip(";").rsplit("[", 1)[0] + "[v]"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "seg/list.txt", "-i", "seg/audio.wav",
