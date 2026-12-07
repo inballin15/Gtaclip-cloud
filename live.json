@@ -405,7 +405,7 @@
    }
   ]
  },
- "updated": "2026-12-07T12:58:16Z",
+ "updated": "2026-12-07T13:03:23Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -1408,12 +1408,12 @@
  "submitted": {},
  "budget": {
   "day": "2026-12-07",
-  "used": 3,
+  "used": 4,
   "cap": 49,
   "slots": 3,
-  "remain30": 599,
-  "reset30": "2026-12-18T22:03:26Z",
-  "remain24": 595,
+  "remain30": 598,
+  "reset30": "2026-12-18T22:03:15Z",
+  "remain24": 594,
   "active": [
    [
     11,
@@ -1506,11 +1506,11 @@
    "posted_at": "2026-12-07T12:38:09Z",
    "video": "https://gtaclip-studio.pages.dev/v/m/up4be426af_1_final.mp4?v=7e43113c9c&r=1796570422",
    "poster": "https://gtaclip-studio.pages.dev/v/m/up4be426af_1.jpg",
-   "tiktok": "",
+   "tiktok": "https://tiktok.com/@gtaclip96/video/7716540352114478349",
    "youtube": "",
    "status": {
     "tiktok": {
-     "state": "uploading",
+     "state": "live",
      "buffer_id": "6b16a8b8e95fcf9d3df9c9ba",
      "error": ""
     }
@@ -3472,6 +3472,20 @@
  "stats": [
   {
    "service": "tiktok",
+   "link": "https://tiktok.com/@gtaclip96/video/7716540352114478349",
+   "sent": "2026-12-07T12:38:58.150Z",
+   "hook": "he really lost it all 😂",
+   "clip": "",
+   "streamer": "jynxzi",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "reposts": 0,
+   "saves": 0
+  },
+  {
+   "service": "tiktok",
    "link": "https://www.tiktok.com/@gtaclip96/video/7714727660118707469?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "sent": "2026-12-02T15:24:25.000Z",
    "hook": "nick eh 30 found a new use for the dump truck in gta 6 💀 #nickeh30 #gta6 #gta6clips #fyp",
@@ -4855,22 +4869,8 @@
    "shares": 0,
    "reposts": 0,
    "saves": 0
-  },
-  {
-   "service": "tiktok",
-   "link": "https://tiktok.com/@gtaclip96/video/7709592055097380109",
-   "sent": "2026-11-18T19:15:18.372Z",
-   "hook": "Lacy tried to SWEET talk his way home in GTA 6 😭💀",
-   "clip": "StrongPolishedKimchiTF2John-Z5vIrsZXbD2vHmuh",
-   "streamer": "lacy",
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
-   "reposts": 0,
-   "saves": 0
   }
  ],
- "stats_updated": "2026-12-07T12:58:16Z",
+ "stats_updated": "2026-12-07T13:03:23Z",
  "log": []
 }
