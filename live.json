@@ -405,7 +405,7 @@
    }
   ]
  },
- "updated": "2026-12-07T12:38:09Z",
+ "updated": "2026-12-07T12:39:51Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -4871,10 +4871,6 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-12-07T12:38:09Z",
- "log": [
-  "[12:38:12Z] post-now requested: up4be426af_1",
-  "[12:38:15Z] posting up4be426af_1 (post now) to tiktok: he really lost it all",
-  "[12:38:26Z]   tiktok: uploading "
- ]
+ "stats_updated": "2026-12-07T12:39:51Z",
+ "log": []
 }
