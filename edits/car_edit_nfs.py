@@ -6,12 +6,13 @@ import subprocess, sys, os
 
 RAW, QUOTE, MUSIC, OUT = sys.argv[1:5]
 Q0, Q1 = 0.12, 4.37      # quote span in the quote recording
-M0 = 5.50                # music start in the music recording (beat 0 at 5.525)
-beat = lambda k: (Q1 - Q0) + (5.525 - M0) + 0.515 * k
-CUTS = [0, 2.12, beat(0), beat(5), beat(9), beat(13), beat(17), beat(21), beat(27), beat(31), beat(38)]
-LIGHTS_AT = beat(5)      # tail lights switch on (source 6.97 s in IMG_5396)
+# v2: music plays quietly UNDER the quote from t=0 and swells as the quote ends (no hard switch)
+OFF = 13.83              # music-recording time at t=0 (song's 2nd lift, a=19.43, lands at t=5.60)
+beat = lambda k: 5.525 + 0.515 * k - OFF
+CUTS = [0, beat(20), beat(24), beat(27), beat(31), beat(35), beat(39), beat(43), beat(48), beat(52), beat(59)]
+LIGHTS_AT = beat(27)     # tail lights switch on (source 6.97 s in IMG_5396)
 SHOTS = [("IMG_5398", 0.2), ("IMG_5404", 1.0),
-         ("IMG_5396", 6.97 - (LIGHTS_AT - beat(0))), ("IMG_5396", 6.97),
+         ("IMG_5396", 6.97 - (LIGHTS_AT - beat(24))), ("IMG_5396", 6.97),
          ("IMG_5402", 0.0), ("IMG_5404", 3.5), ("IMG_5403", 0.5), ("IMG_5401", 6.4),
          ("IMG_5402", 3.8), ("IMG_5396", 10.5)]
 GRADE = ("eq=gamma=1.08:contrast=1.04:saturation=1.18,"
@@ -43,9 +44,12 @@ with open("seg/list.txt", "w") as f:
 
 total = CUTS[-1]
 qd = Q1 - Q0
-af = (f"[0:a]atrim={Q0}:{Q1},asetpts=N/SR/TB,loudnorm=I=-14:TP=-1.5,afade=t=in:d=0.05,afade=t=out:st={qd-0.12:.3f}:d=0.12[q];"
-      f"[1:a]atrim={M0}:{M0 + total - qd + 0.1:.3f},asetpts=N/SR/TB,loudnorm=I=-14:TP=-1.5,"
-      f"afade=t=in:d=0.04,afade=t=out:st={total-qd-1.3:.3f}:d=1.3[m];[q][m]concat=n=2:v=0:a=1[a]")
+af = (f"[0:a]atrim={Q0}:{Q1},asetpts=N/SR/TB,afade=t=in:d=0.05,afade=t=out:st={qd-0.3:.3f}:d=0.3,"
+      f"volume=1.1,apad=whole_dur={total:.3f}[q];"
+      f"[1:a]atrim={OFF}:{OFF + total + 0.1:.3f},asetpts=N/SR/TB,"
+      f"volume='if(lt(t,{qd-0.35:.3f}),0.22,min(1,0.22+(t-{qd-0.35:.3f})*2))':eval=frame,"
+      f"afade=t=in:d=1.0,afade=t=out:st={total-1.4:.3f}:d=1.4[m];"
+      f"[q][m]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11,atrim=0:{total:.3f}[a]")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", QUOTE, "-i", MUSIC, "-filter_complex", af,
                 "-map", "[a]", "-ar", "48000", "seg/audio.wav"], check=True)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "seg/list.txt", "-i", "seg/audio.wav",
