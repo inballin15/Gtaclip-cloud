@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T13:09:29Z",
+ "updated": "2026-12-07T15:10:39Z",
  "videos": 105,
  "v": 5,
  "findings": [
@@ -36,7 +36,7 @@
   {
    "feature": "emotion word",
    "value": "STUNNED",
-   "x": 0.29,
+   "x": 0.28,
    "n": 6
   },
   {
@@ -149,7 +149,7 @@
   }
  ],
  "guidance": [
-  "AVOID: emotion word = STUNNED (0.29x views, 6 videos)",
+  "AVOID: emotion word = STUNNED (0.28x views, 6 videos)",
   "DO: question = yes (2.48x views, 8 videos)",
   "AVOID: emotion word = SHOCKED (0.7x views, 13 videos)"
  ],
