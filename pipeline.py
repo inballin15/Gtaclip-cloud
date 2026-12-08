@@ -2026,7 +2026,9 @@ def make_ed(cid: str, c: dict) -> bool:
                           timeout=600, headers={"Authorization": f"Bearer {GH_TOKEN}", "Content-Type": "video/mp4",
                                                 "Accept": "application/vnd.github+json"})
     out.unlink(missing_ok=True)
-    if r.status_code not in (200, 201):
+    if r.status_code == 422:   # same name already there (another run uploaded it after our list was read) - same key = same footage
+        log(f"editor footage for {cid}: already saved")
+    elif r.status_code not in (200, 201):
         log(f"editor footage for {cid} not saved: HTTP {r.status_code}")
         return False
     c["ed"] = {"k": key, "t0": round(win0, 2), "t1": round(win0 + rs, 2), "path": f"v/ed/{safe}_{key}.mp4"}

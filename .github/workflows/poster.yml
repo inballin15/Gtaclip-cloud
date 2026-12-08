@@ -48,7 +48,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          busy=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow clock.yml --limit 5 --json status -q '[.[]|select(.status!="completed")]|length')
+          busy=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow clock.yml --limit 5 --json status,createdAt -q '[.[]|select(.status=="in_progress" or (.status!="completed" and (now - (.createdAt|fromdateiso8601)) < 2700))]|length')
           if [ "$busy" = "0" ]; then echo "clock was stopped — restarting it"; gh workflow run clock.yml --repo "$GITHUB_REPOSITORY" --ref main; fi
       - name: save
         if: always()
