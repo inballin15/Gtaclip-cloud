@@ -446,7 +446,9 @@ def clip_quality(c: dict) -> float:
         age = (NOW - datetime.fromisoformat((c.get("created") or c.get("found") or "").replace("Z", "+00:00"))).total_seconds() / 3600
     except Exception:  # noqa: BLE001
         age = 6.0
-    return v + vp + (12 if age < 3 else 6 if age < 8 else 0) - 0.5 * age
+    # Dec 7: speed matters more than size - a clip piling up views fast is a moment people are sharing right now
+    vel = min(14.0, 5 * math.log10(1 + views / max(age, 0.5))) if views else 0.0
+    return v + vp + vel + (12 if age < 3 else 6 if age < 8 else 0) - 0.5 * age
 
 
 def mix_order(ready: list) -> list:

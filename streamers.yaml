@@ -5,7 +5,7 @@ game_id: "1867279146"   # Grand Theft Auto VI
 
 discovery:
   lookback_hours: 36       # look back 36 h for the BEST clips (Nov 23: Nicholas - quality over newest)
-  min_views: 30
+  min_views: 60           # Dec 7: higher bar - only clips people already pass around
   min_seconds: 8
   max_seconds: 60
   max_per_streamer: 4
@@ -42,3 +42,12 @@ streamers:
   marlon:      {name: "Marlon",        tag: "#Marlon",   facecam: null}
   adapt:       {name: "Adapt",         tag: "#Adapt",    facecam: null}
   silky:       {name: "Silky",         tag: "#Silky",    facecam: null}
+  # Dec 7: GTA is cooling off - big English streamers whose clips travel on any game / IRL (cam boxes learned automatically)
+  caseoh_: {name: "CaseOh", tag: "#CaseOh", facecam: null}
+  theburntpeanut: {name: "TheBurntPeanut", tag: "#TheBurntPeanut", facecam: null}
+  zackrawrr: {name: "Asmongold", tag: "#Asmongold", facecam: null}
+  plaqueboymax: {name: "PlaqueBoyMax", tag: "#PlaqueBoyMax", facecam: null}
+  fanum: {name: "Fanum", tag: "#Fanum", facecam: null}
+  agent00: {name: "Agent00", tag: "#Agent00", facecam: null}
+  dukedennis: {name: "Duke Dennis", tag: "#DukeDennis", facecam: null}
+  sketch: {name: "Sketch", tag: "#Sketch", facecam: null}
