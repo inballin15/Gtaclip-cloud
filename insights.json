@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T13:28:01Z",
+ "updated": "2026-12-08T15:33:22Z",
  "videos": 105,
  "v": 5,
  "findings": [
@@ -126,7 +126,7 @@
   {
    "feature": "CAPS words",
    "value": "0-1",
-   "x": 1.76,
+   "x": 1.77,
    "n": 63
   },
   {
@@ -210,7 +210,7 @@
   },
   {
    "hook": "which streamer had the best reaction to GTA 6?",
-   "views": 1284
+   "views": 1286
   }
  ],
  "style_counts": {

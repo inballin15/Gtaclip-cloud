@@ -1,6 +1,6 @@
 {
  "insights": {
-  "updated": "2026-12-08T13:28:01Z",
+  "updated": "2026-12-08T15:33:22Z",
   "videos": 105,
   "v": 5,
   "findings": [
@@ -127,7 +127,7 @@
    {
     "feature": "CAPS words",
     "value": "0-1",
-    "x": 1.76,
+    "x": 1.77,
     "n": 63
    },
    {
@@ -211,7 +211,7 @@
    },
    {
     "hook": "which streamer had the best reaction to GTA 6?",
-    "views": 1284
+    "views": 1286
    }
   ],
   "style_counts": {
@@ -405,7 +405,7 @@
    }
   ]
  },
- "updated": "2026-12-08T15:27:28Z",
+ "updated": "2026-12-08T15:33:22Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -4871,6 +4871,8 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-12-08T15:27:28Z",
- "log": []
+ "stats_updated": "2026-12-08T15:33:22Z",
+ "log": [
+  "[15:33:23Z] hook learner: 105 videos, 3 lessons"
+ ]
 }
