@@ -267,33 +267,58 @@ export async function phoneRender({ src, a = 0, b = Infinity, hook = null, hookY
   if (!n) throw new Error('no frames came out');
   // ---- sound: the mix made alongside (pop + follow line), else copied as is (no quality loss)
   mixed = await mixP;   // null = no mix on this phone: the clip's own sound is copied instead (never a silent fail)
-  const muxer = new Muxer({ target, video: { codec: 'avc', width: W, height: H, frameRate: FPS },
-    audio: mixed ? { codec: mixed.kind || 'aac', sampleRate: mixed.sr, numberOfChannels: 2 }
-      : aCfg ? { codec: 'aac', sampleRate: aCfg.sampleRate, numberOfChannels: aCfg.numberOfChannels } : undefined,
-    fastStart: 'in-memory', firstTimestampBehavior: 'offset' });
-  for (const [c, m] of vChunks) muxer.addVideoChunk(c, m);
+  // Dec 8: muxing is a function so a save that came out with no sound can be made again with the plain copied sound
+  const mux = (useMix) => {
+    const target = new ArrayBufferTarget();
+    const muxer = new Muxer({ target, video: { codec: 'avc', width: W, height: H, frameRate: FPS },
+      audio: useMix ? { codec: mixed.kind || 'aac', sampleRate: mixed.sr, numberOfChannels: 2 }
+        : aCfg ? { codec: 'aac', sampleRate: aCfg.sampleRate, numberOfChannels: aCfg.numberOfChannels } : undefined,
+      fastStart: 'in-memory', firstTimestampBehavior: 'offset' });
+    for (const [c, m] of vChunks) muxer.addVideoChunk(c, m);
+    if (useMix) {   // (some phones leave out the AAC setup bytes: AAC-LC 48 kHz stereo = 0x11 0x90)
+      let first = true;
+      for (const [c, m] of mixed.chunks) {
+        let meta = m;
+        if (first) { const dc = (m && m.decoderConfig) || {}; if (!dc.description && mixed.kind !== 'opus') meta = { decoderConfig: { codec: 'mp4a.40.2', sampleRate: mixed.sr, numberOfChannels: 2, description: new Uint8Array([0x11, 0x90]) } }; first = false; }
+        muxer.addAudioChunk(c, meta);
+      }
+    }
+    else if (aCfg && as.length) {
+      const aShift = shift(file.getTrackById(at.id)); const ats = as[0].timescale; let firstA = true;
+      for (const s of as) {
+        const t = (s.cts - aShift) / ats;
+        if (t < a - 0.001 || t >= b) continue;
+        muxer.addAudioChunkRaw(new Uint8Array(s.data), 'key', Math.round((t - a) * 1e6), Math.round(s.duration / ats * 1e6),
+          firstA ? { decoderConfig: { codec: 'mp4a.40.2', sampleRate: aCfg.sampleRate, numberOfChannels: aCfg.numberOfChannels, description: aCfg.description || new Uint8Array([0x11, 0x90]) } } : undefined);
+        firstA = false;
+      }
+    }
+    muxer.finalize();
+    return new Blob([target.buffer], { type: 'video/mp4' });
+  };
+  let out = mux(!!mixed);
+  if (at && !(await soundOk(out))) {   // the saved video must have sound when the clip has sound
+    if (mixed) out = mux(false);
+    if (!(await soundOk(out))) throw new Error('the video came out without sound');
+  }
   vChunks.length = 0;
-  if (mixed) {   // (some phones leave out the AAC setup bytes: AAC-LC 48 kHz stereo = 0x11 0x90)
-    let first = true;
-    for (const [c, m] of mixed.chunks) {
-      let meta = m;
-      if (first) { const dc = (m && m.decoderConfig) || {}; if (!dc.description && mixed.kind !== 'opus') meta = { decoderConfig: { codec: 'mp4a.40.2', sampleRate: mixed.sr, numberOfChannels: 2, description: new Uint8Array([0x11, 0x90]) } }; first = false; }
-      muxer.addAudioChunk(c, meta);
-    }
-  }
-  else if (aCfg && as.length) {
-    const aShift = shift(file.getTrackById(at.id)); const ats = as[0].timescale; let firstA = true;
-    for (const s of as) {
-      const t = (s.cts - aShift) / ats;
-      if (t < a - 0.001 || t >= b) continue;
-      muxer.addAudioChunkRaw(new Uint8Array(s.data), 'key', Math.round((t - a) * 1e6), Math.round(s.duration / ats * 1e6),
-        firstA ? { decoderConfig: { codec: aCfg.codec, sampleRate: aCfg.sampleRate, numberOfChannels: aCfg.numberOfChannels, description: aCfg.description } } : undefined);
-      firstA = false;
-    }
-  }
-  muxer.finalize();
   onPct(1);
-  return new Blob([target.buffer], { type: 'video/mp4' });
+  return out;
+}
+
+/** true when the video's sound can be played and isn't silent (false = no sound track / unreadable / silent). */
+export async function soundOk(blob) {
+  const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  if (!OAC) return true;   // can't check on this phone
+  try {
+    const ab = await (await blob.arrayBuffer());
+    const buf = await new OAC(2, 48000, 48000).decodeAudioData(ab);
+    if (!buf || buf.duration < 0.3) return false;
+    let e = 0, n = 0;
+    for (let ch = 0; ch < buf.numberOfChannels; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < d.length; i += 101) { e += d[i] * d[i]; n++; } }
+    return e / Math.max(1, n) > 1e-8;
+  } catch (e) { return false; }
+
 }
 
 /**
