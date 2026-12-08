@@ -1488,11 +1488,18 @@ async function hookFont() {
   // Dec 8: fonts.check() says yes for a font that was never added (nothing to load) - iPhones then drew the hook in
   // Times. Only use HookInter once a real, loaded copy of it is in the page.
   const have = () => { try { return [...document.fonts].some((f) => f.family.replace(/["']/g, '') === 'HookInter' && f.status === 'loaded'); } catch (e) { return false; } };
-  if (have()) { HOOKFONT = 'HookInter'; return HOOKFONT; }
-  for (const u of [PAGES + 'vendor/Inter-Bold.otf', `https://raw.githubusercontent.com/${REPO}/main/fonts/Inter-Bold.otf`]) {   // the site's own copy first
-    try { const f = new FontFace('HookInter', `url(${u})`, { weight: '700' }); await f.load(); document.fonts.add(f); if (have()) { HOOKFONT = 'HookInter'; return HOOKFONT; } } catch (e) { /* try the next */ }
+  if (!have()) for (const u of [PAGES + 'vendor/Inter-Bold.otf', `https://raw.githubusercontent.com/${REPO}/main/fonts/Inter-Bold.otf`]) {   // the site's own copy first
+    try { const f = new FontFace('HookInter', `url(${u})`, { weight: '700' }); await f.load(); document.fonts.add(f); if (have()) break; } catch (e) { /* try the next */ }
   }
-  HOOKFONT = 'Inter, -apple-system, "Helvetica Neue", Arial, sans-serif';
+  // Dec 8 (2): "loaded" still isn't proof - some iPhones (Lockdown Mode, blocked web fonts) draw it in Times anyway.
+  // Measure: a font is only used when its text is a different width than Times; sans-serif always is.
+  const m = document.createElement('canvas').getContext('2d');
+  const w = (f) => { m.font = `700 50px ${f}, serif`; return m.measureText('Why did Jynxzi LOSE IT after seeing this').width; };
+  m.font = '700 50px serif'; const ser = m.measureText('Why did Jynxzi LOSE IT after seeing this').width;
+  for (const f of ['HookInter', 'Inter', 'system-ui', '-apple-system', '"Helvetica Neue"', 'Helvetica', 'Arial']) {
+    if (Math.abs(w(f) - ser) > 1) { HOOKFONT = f + ', sans-serif'; return HOOKFONT; }
+  }
+  HOOKFONT = 'sans-serif';
   return HOOKFONT;
 }
 async function hookCanvas(text, style = 'white', scale = 1) {
@@ -1997,7 +2004,8 @@ function warmPhone(r) {   // an editor opened: start downloading the footage + l
     followAudio((r.user_layout || {}).follow_voice || favFollow());
   } catch (e) { /* */ }
 }
-function localOf(r) { const v = LOCALV[r.id]; if (!v || !v.url) return null; if ((r.rendered || 0) * 1000 > v.at + 60000) { dropLocal(r.id); return null; } return v; }
+const LOCAL_MIN = Date.parse('2026-12-08T14:20:00Z');   // phone copies made before the Dec 8 font/sound fix are thrown away
+function localOf(r) { const v = LOCALV[r.id]; if (!v || !v.url) return null; if ((r.rendered || 0) * 1000 > v.at + 60000 || v.at < LOCAL_MIN) { dropLocal(r.id); return null; } return v; }
 function edSrc(r) {   // the footage the editor plays: full quality when the clip has it, else the small Trim preview
   if (r.ed_src && r.ed) return { src: PAGES + r.ed_src.replace(/^v\/m\/ed\//, 'v/ed/'), t0: +r.ed.t0, t1: +r.ed.t1, full: true };
   if (r.wide_src && r.wide) return { src: PAGES + r.wide_src, t0: +r.wide.t0, t1: +r.wide.t1, full: false };
