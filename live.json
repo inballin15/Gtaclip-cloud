@@ -1,6 +1,6 @@
 {
  "insights": {
-  "updated": "2026-12-08T17:39:05Z",
+  "updated": "2026-12-08T19:39:19Z",
   "videos": 105,
   "v": 5,
   "findings": [
@@ -405,7 +405,7 @@
    }
   ]
  },
- "updated": "2026-12-08T19:35:58Z",
+ "updated": "2026-12-08T19:39:19Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -4871,6 +4871,8 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-12-08T19:35:58Z",
- "log": []
+ "stats_updated": "2026-12-08T19:39:19Z",
+ "log": [
+  "[19:39:20Z] hook learner: 105 videos, 3 lessons"
+ ]
 }
