@@ -1,25 +1,13 @@
 {
- "updated": "2026-12-07T23:14:23Z",
+ "updated": "2026-12-08T01:15:16Z",
  "videos": 105,
  "v": 5,
  "findings": [
   {
-   "feature": "clip length",
-   "value": "16-22 s",
-   "x": 0.1,
-   "n": 6
-  },
-  {
    "feature": "streamer",
    "value": "xQc",
-   "x": 9.61,
+   "x": 11.8,
    "n": 3
-  },
-  {
-   "feature": "hook style",
-   "value": "quote",
-   "x": 0.13,
-   "n": 5
   },
   {
    "feature": "hook length",
@@ -28,173 +16,185 @@
    "n": 4
   },
   {
-   "feature": "streamer",
-   "value": "Clix",
-   "x": 0.25,
-   "n": 6
-  },
-  {
-   "feature": "emotion word",
-   "value": "STUNNED",
-   "x": 0.28,
+   "feature": "clip length",
+   "value": "16-22 s",
+   "x": 0.14,
    "n": 6
   },
   {
    "feature": "hook style",
+   "value": "quote",
+   "x": 0.16,
+   "n": 5
+  },
+  {
+   "feature": "streamer",
+   "value": "Clix",
+   "x": 0.27,
+   "n": 6
+  },
+  {
+   "feature": "emotion word",
+   "value": "LOSES IT",
+   "x": 3.04,
+   "n": 3
+  },
+  {
+   "feature": "question",
+   "value": "yes",
+   "x": 3.01,
+   "n": 8
+  },
+  {
+   "feature": "emotion word",
+   "value": "STUNNED",
+   "x": 0.37,
+   "n": 6
+  },
+  {
+   "feature": "streamer",
+   "value": "Kai",
+   "x": 2.63,
+   "n": 3
+  },
+  {
+   "feature": "streamer",
+   "value": "caseoh_",
+   "x": 2.55,
+   "n": 3
+  },
+  {
+   "feature": "hook style",
    "value": "question",
-   "x": 0.3,
+   "x": 0.41,
    "n": 3
   },
   {
    "feature": "CAPS words",
    "value": "4-6",
-   "x": 0.36,
+   "x": 0.46,
    "n": 6
   },
   {
    "feature": "streamer",
-   "value": "Lacy",
-   "x": 0.39,
-   "n": 14
+   "value": "IShowSpeed",
+   "x": 2.11,
+   "n": 12
   },
   {
-   "feature": "question",
-   "value": "yes",
-   "x": 2.48,
-   "n": 8
+   "feature": "streamer",
+   "value": "Lacy",
+   "x": 0.48,
+   "n": 14
   },
   {
    "feature": "style:hooklen",
    "value": "tiny",
-   "x": 0.42,
+   "x": 0.52,
    "n": 14
   },
   {
    "feature": "CAPS words",
    "value": "2-3",
-   "x": 0.44,
+   "x": 0.54,
    "n": 36
-  },
-  {
-   "feature": "emotion word",
-   "value": "LOSES IT",
-   "x": 2.24,
-   "n": 3
   },
   {
    "feature": "posted",
    "value": "morning (7-11)",
-   "x": 2.18,
+   "x": 1.79,
    "n": 25
   },
   {
-   "feature": "style:cam",
-   "value": "medium",
-   "x": 0.5,
-   "n": 32
-  },
-  {
    "feature": "streamer",
-   "value": "Kai",
-   "x": 1.93,
-   "n": 3
-  },
-  {
-   "feature": "hook style",
-   "value": "formula",
-   "x": 0.52,
-   "n": 19
-  },
-  {
-   "feature": "style:box",
-   "value": "black",
-   "x": 0.52,
-   "n": 9
-  },
-  {
-   "feature": "streamer",
-   "value": "caseoh_",
-   "x": 1.88,
-   "n": 3
-  },
-  {
-   "feature": "style:punch",
-   "value": "off",
-   "x": 0.54,
-   "n": 14
+   "value": "Nick Eh 30",
+   "x": 1.55,
+   "n": 5
   },
   {
    "feature": "CAPS words",
    "value": "0-1",
-   "x": 1.76,
+   "x": 1.54,
    "n": 63
   },
   {
    "feature": "style:cam",
-   "value": "small",
-   "x": 0.58,
-   "n": 13
+   "value": "medium",
+   "x": 0.65,
+   "n": 32
   },
   {
-   "feature": "streamer",
-   "value": "IShowSpeed",
-   "x": 1.63,
-   "n": 12
+   "feature": "posted",
+   "value": "night (19+)",
+   "x": 0.67,
+   "n": 20
+  },
+  {
+   "feature": "hook style",
+   "value": "formula",
+   "x": 0.68,
+   "n": 19
+  },
+  {
+   "feature": "style:punch",
+   "value": "on",
+   "x": 1.46,
+   "n": 15
   },
   {
    "feature": "style:box",
-   "value": "white",
-   "x": 0.62,
-   "n": 34
+   "value": "black",
+   "x": 0.7,
+   "n": 9
   }
  ],
  "guidance": [
-  "AVOID: emotion word = STUNNED (0.28x views, 6 videos)",
-  "DO: question = yes (2.48x views, 8 videos)",
-  "AVOID: emotion word = SHOCKED (0.7x views, 13 videos)"
+  "DO: question = yes (3.01x views, 8 videos)",
+  "AVOID: emotion word = STUNNED (0.37x views, 6 videos)",
+  "AVOID: has a number = no (0.71x views, 31 videos)"
  ],
  "weights": {
-  "formula": 0.07,
+  "formula": 0.075,
   "news": 0.069,
   "quote": 0.069,
   "question": 0.069,
-  "vibe": 0.654,
-  "lowcaps": 0.069
+  "vibe": 0.647,
+  "lowcaps": 0.07
  },
  "style_weights": {
   "box": {
-   "white": 0.742,
-   "black": 0.258
+   "white": 0.749,
+   "black": 0.251
   },
   "cam": {
-   "small": 0.348,
-   "medium": 0.652
+   "small": 0.337,
+   "medium": 0.663
   },
   "hooklen": {
-   "tiny": 0.175,
-   "story": 0.825
+   "tiny": 0.166,
+   "story": 0.834
   },
   "punch": {
-   "off": 0.389,
-   "on": 0.611
+   "off": 0.384,
+   "on": 0.616
   },
   "pbar": {
-   "off": 0.469,
-   "on": 0.531
+   "off": 0.463,
+   "on": 0.537
   },
   "cap": {
-   "plain": 0.462,
-   "short": 0.538
+   "plain": 0.447,
+   "short": 0.553
   },
   "look": {
-   "classic": 0.472,
-   "cinematic": 0.528
+   "classic": 0.48,
+   "cinematic": 0.52
   }
  },
  "top": [
   {
    "hook": "Nick eh 30 records guy getting eaten by a bear in GTA 6",
-   "views": 3043
+   "views": 3045
   },
   {
    "hook": "IShowSpeed lost it after staying awake for 3 days playing GTA 6",
@@ -252,6 +252,16 @@
   }
  },
  "feed": [
+  {
+   "at": "2026-12-08T01:15:16Z",
+   "kind": "dropped",
+   "text": "AVOID: emotion word = SHOCKED (0.7x views, 13 videos)"
+  },
+  {
+   "at": "2026-12-08T01:15:16Z",
+   "kind": "new",
+   "text": "AVOID: has a number = no (0.71x views, 31 videos)"
+  },
   {
    "at": "2026-12-05T10:10:30Z",
    "kind": "data",
@@ -391,16 +401,6 @@
    "at": "2026-11-28T12:46:35Z",
    "kind": "data",
    "text": "judged 76 videos (was 73)"
-  },
-  {
-   "at": "2026-11-28T10:43:08Z",
-   "kind": "data",
-   "text": "judged 73 videos (was 72)"
-  },
-  {
-   "at": "2026-11-28T00:32:34Z",
-   "kind": "data",
-   "text": "judged 72 videos (was 70)"
   }
  ]
 }
