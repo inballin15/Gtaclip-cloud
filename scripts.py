@@ -348,6 +348,13 @@ def publish(entry: dict) -> None:
             cur = {"scripts": []}
         items = [x for x in cur.get("scripts", []) if x.get("id") != entry["id"] and x.get("sources")]   # never keep unsourced
         items.insert(0, entry)
+        seen, uniq = set(), []   # Dec 9: one script per plan topic (the bug above left 3 "make money" ones)
+        for x in items:
+            if x.get("plan") and x["plan"] in seen:
+                continue
+            seen.add(x.get("plan")) if x.get("plan") else None
+            uniq.append(x)
+        items = uniq
         blob = git("hash-object", "-w", "--stdin", inp=json.dumps(
             {"updated": entry["made"], "scripts": items[:KEEP]}, indent=1, ensure_ascii=False).encode())
         idx = {"GIT_INDEX_FILE": "/tmp/idx-scripts"}
