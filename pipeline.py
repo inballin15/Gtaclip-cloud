@@ -2179,7 +2179,12 @@ def fetch_link_audio(url: str, section, tmp: Path) -> tuple[Path, float, str]:
     if section:
         parts = re.split(r"\s*[-–to]+\s*", str(section).strip())
         a, b = _secs(parts[0]), _secs(parts[1]) if len(parts) > 1 else None
-    opts = {"format": "bestaudio/best", "outtmpl": str(tmp / "linkaudio.%(ext)s"), "quiet": True,
+    # Dec 9 bug: every link saved to the same "linkaudio" name, so yt-dlp said "already downloaded" and the NEXT link
+    # reused the PREVIOUS link's sound (3 Nick clips all came out as the same 37 s file -> "no moments found").
+    for old in tmp.glob("linkaudio*"):
+        old.unlink(missing_ok=True)
+    tag = hashlib.md5(url.encode()).hexdigest()[:8]
+    opts = {"format": "bestaudio/best", "outtmpl": str(tmp / f"linkaudio_{tag}.%(ext)s"), "quiet": True, "overwrites": True,
             "noprogress": True, "noplaylist": True, "ffmpeg_location": FF_YTDLP}
     if a is not None:
         opts["download_ranges"] = download_range_func(None, [(a, b if b else a + 4 * 3600)])
@@ -2187,7 +2192,7 @@ def fetch_link_audio(url: str, section, tmp: Path) -> tuple[Path, float, str]:
         info = y.extract_info(url, download=True)
         f = Path(y.prepare_filename(info))
     if not f.exists():
-        f = next(tmp.glob("linkaudio.*"))
+        f = next(tmp.glob(f"linkaudio_{tag}.*"))
     log(f"link audio: {info.get('title')} ({int(info.get('duration') or 0) // 60} min){f' section {section}' if section else ''}")
     return f, float(a or 0), (info.get("title") or "Link")[:60]
 
