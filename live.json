@@ -405,7 +405,7 @@
    }
   ]
  },
- "updated": "2026-12-09T04:29:27Z",
+ "updated": "2026-12-09T04:32:17Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -1408,12 +1408,12 @@
  "submitted": {},
  "budget": {
   "day": "2026-12-08",
-  "used": 4,
+  "used": 7,
   "cap": 53,
   "slots": 3,
-  "remain30": 592,
-  "reset30": "2026-12-18T22:03:15Z",
-  "remain24": 599,
+  "remain30": 589,
+  "reset30": "2026-12-18T22:03:17Z",
+  "remain24": 596,
   "active": [
    [
     11,
@@ -1494,6 +1494,50 @@
  ],
  "blocked": [],
  "posts": {
+  "WrongBlushingMonkeyPoooound-r-SfXOuRWsywuFel": {
+   "id": "WrongBlushingMonkeyPoooound-r-SfXOuRWsywuFel",
+   "hook": "Why did Jynxzi LOSE IT after seeing this Lesion mine?",
+   "streamer": "Jynxzi",
+   "login": "jynxzi",
+   "campaign": "",
+   "tag": "#Jynxzi",
+   "caption": "",
+   "why": "post now",
+   "posted_at": "2026-12-09T04:32:17Z",
+   "video": "https://gtaclip-studio.pages.dev/v/WrongBlushingMonkeyPoooound-r-SfXOuRWsywuFel_final.mp4?v=a895a001fa&r=1796740270",
+   "poster": "https://gtaclip-studio.pages.dev/v/WrongBlushingMonkeyPoooound-r-SfXOuRWsywuFel.jpg",
+   "tiktok": "",
+   "youtube": "",
+   "status": {
+    "tiktok": {
+     "state": "uploading",
+     "buffer_id": "6b18d9d76c8b830c75fb0c0d",
+     "error": ""
+    },
+    "youtube": {
+     "state": "uploading",
+     "buffer_id": "6b18d9e29deff8d778e8ae58",
+     "error": ""
+    }
+   },
+   "platforms": [
+    "tiktok",
+    "youtube"
+   ],
+   "hook_kind": "ai",
+   "hook_variant": "question",
+   "style": {
+    "box": "white",
+    "cam": "medium",
+    "hooklen": "tiny",
+    "punch": "on",
+    "pbar": "off",
+    "cap": "short",
+    "look": "classic"
+   },
+   "viral": 92,
+   "seconds": 26
+  },
   "up4be426af_1": {
    "id": "up4be426af_1",
    "hook": "he really lost it all",
@@ -4871,6 +4915,11 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-12-09T04:29:27Z",
- "log": []
+ "stats_updated": "2026-12-09T04:32:17Z",
+ "log": [
+  "[04:32:21Z] post-now requested: WrongBlushingMonkeyPoooound-r-SfXOuRWsywuFel",
+  "[04:32:23Z] posting WrongBlushingMonkeyPoooound-r-SfXOuRWsywuFel (post now) to tiktok, youtube: Why did Jynxzi LOSE IT after seeing this Lesion mine?",
+  "[04:32:36Z]   tiktok: uploading ",
+  "[04:32:36Z]   youtube: uploading "
+ ]
 }
