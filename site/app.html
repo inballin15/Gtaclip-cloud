@@ -111,6 +111,7 @@ h2{font-size:15px;margin:0 0 10px;letter-spacing:-.1px}
 .s-wait{background:#ffffff10;color:var(--mut)}.s-next{background:#29e3ff22;color:var(--cyan)}.s-busy{background:#f5b54422;color:var(--amber)}.s-live{background:#2ee59d22;color:var(--green)}.s-err{background:#ff6b6b22;color:var(--red)}
 .spin{width:10px;height:10px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:sp .9s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
+.card.ai.fold:not(.open)>:not(h2){display:none}.card.ai.fold h2{cursor:pointer}.foldhint{font-size:13px;font-weight:600;color:var(--mut)}
 .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s var(--ease)}
 .more.open{grid-template-rows:1fr}.more>div{overflow:hidden}
 .more .btns{padding-top:2px}
@@ -427,7 +428,7 @@ const TOP = 672;   // webcam strip height on a 1080x1920 video (same as the clip
 
 // ---------------------------------------------------------------- tiny helpers
 const $ = (id) => document.getElementById(id);
-const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = Array.isArray(text) ? text.join('\n') : text; return e; };   // Dec 9: lists showed with stray commas
 const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
              set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* full / private */ } } };
 const ghKey = () => ls.get('gc-gh2', '') || (() => { try { return localStorage.getItem('gc-gh') || ''; } catch (e) { return ''; } })();
@@ -832,8 +833,8 @@ function needsCard(ql) {
   return d;
 }
 const ONB = [
-  ['Welcome', 'Your clip page runs itself', ['A robot in the cloud watches every GTA 6 streamer on Twitch — Kai, Lacy, Speed, Clix, YourRAGE and anyone else blowing up.', 'It finds the best moments, cuts them into phone videos, adds a hook, and posts them to TikTok and YouTube — about 6 times a day.', 'You don\'t have to do anything. This site lets you watch it work and step in when you want.']],
-  ['3 tabs', 'Where everything is', ['<b>Today</b> — what needs you, what posts next, and who posts (Auto or You).', '<b>Clips</b> — every video ready to post. Watch it, ✎ Edit it, 🎙 change the voice, Save it, Post now. Your clips and Long videos are here too.', '<b>Results</b> — views on every video and what the AI is learning.']],
+  ['Welcome', 'Your clip page runs itself', ['A robot in the cloud watches the biggest streamers on Twitch — any game, IRL, events — Kai, Lacy, Speed, Nick Eh 30, Jynxzi, CaseOh and more.', 'It finds the best moments, cuts them into phone videos, adds a hook, and posts them to TikTok and YouTube — about 6 times a day.', 'You don\'t have to do anything. This site lets you watch it work and step in when you want.']],
+  ['3 tabs', 'Where everything is', ['<b>Today</b> — what needs you, what posts next, and who posts (Auto or You).', '<b>Clips</b> — every video ready to post. Watch it, ✎ Edit it, Save it. Everything else (Post now, Voice, captions) is under ⋯ More. Your clips and Long videos are here too.', '<b>Results</b> — views on every video and what the AI is learning.']],
   ['Getting paid', 'Content Rewards', ['You joined the Content Rewards campaigns, so every posted video can earn.', 'After a video posts, tap <b>$ Get paid</b>: it copies the link and opens Content Rewards. Paste it there and tap ✓.', 'The "Needs you" box at the top tells you when there\'s one to submit.']],
   ['Results', 'It learns what works', ['The <b>Results</b> tab shows views and what the AI is learning.', 'It keeps testing hooks, subtitles, zooms and timing — and uses more of whatever gets views.', 'Tap <b>?</b> on any box for help. That\'s it!']]];
 function openOnboarding() {
@@ -1386,7 +1387,7 @@ function scriptCard(x) {
 }
 function renderScripts(box) {
   const hd = el('div', 'whohd', 'Scripts to record'); hd.append(el('span', null, 'you read them · a new one every morning')); box.append(hd);
-  const nw = el('button', 'big', '✎ Write me a new script');
+  const nw = el('button', 'big go', '✎ Write me a new script');
   nw.onclick = () => {
     const ti = el('input'); ti.placeholder = 'Topic (optional) — e.g. money tips, best cars, early game mistakes'; ti.maxLength = 120;
     const go = el('button', 'big', 'Write it (about 2 min)');
@@ -1640,7 +1641,7 @@ async function livePlayer(r, lv, holder, autoplay = true) {
   if (hk) top = Math.max(150, Math.min(1920 - hk.height - 300, hookTop(r2, hk.height, S.hook_y)));
   const co = ctaOf(r, S); const ctaY = ctaYOf(co, r2, top, hk); const cst = ctaStart(co, b - a);
   const view = (r.layout_used || r.layout) === 'react' ? r.react_view : null;
-  let RMx = RMOD; if (!RMx && co.on) import(PAGES + 'vendor/render.mjs?v=17').then((m) => { RMx = RMOD = m; }).catch(() => {});
+  let RMx = RMOD; if (!RMx && co.on) import(PAGES + 'vendor/render.mjs?v=18').then((m) => { RMx = RMOD = m; }).catch(() => {});
   let raf = 0, alive = true, dirty = true; cv._v = v;
   v.addEventListener('seeked', () => { dirty = true; });
   const frame = () => {
@@ -1705,7 +1706,6 @@ function clipCard(r, st) {
   const meta = el('div', 'row'); meta.append(badge(st), el('span', 'mut', `${r.final_s || r.seconds || '?'}s · ${r.created ? ago(r.created) : ''}`)); b.append(meta);
   if (r.view_ok === false) b.append(el('div', 'note warn', `Held back — needs a look: ${r.view_why || 'doesn\u2019t fit the TikTok screen'}. Fix it in Edit (it re-checks).`));
   b.append(el('div', 'hook', (tr && tr.hook) || r.hook || ''));
-  if (r.viral_why) b.append(el('div', 'why', r.viral_why));
   if (tr) b.append(el('div', 'note', 'Saved \u2713 \u2014 tap play to watch your new cut now. The finished video is being made in the background, and it won\u2019t post until it\u2019s done.'));
   if (JOBS[r.id]) b.append(jobBar(r.id));
   else if (isPending('edit: ' + r.id) || isPending('layout: ' + r.id)) b.append(el('div', 'note warn', 'Re-making this video with your changes…'));
@@ -1724,8 +1724,12 @@ function clipCard(r, st) {
   const bwOn = ((r.user_layout || {}).peak || PEAKSET[r.id]) === 'bw' && PEAKSET[r.id] !== 'off';
   const bw = el('button', 'btn' + (bwOn ? ' on' : ''), bwOn ? '◐ B&W: on' : '◐ B&W: off'); bw.title = 'Black & white + face zoom on the big moment';
   bw.onclick = () => togglePeak(r, !bwOn, bw);
-  const mb = el('button', 'btn ghost', '⋯'); btns.append(dl, pd, ed, vo, bw, gp, mb); b.append(btns);
+  // Dec 9 rebuild: 3 main buttons (Save, Edit, Posted); everything else lives under ⋯ so the card isn't a wall of buttons
+  const paidNow = CR[campOf(r)] && !subd;
+  const mb = el('button', 'btn ghost', '⋯ More'); btns.append(dl, ed, pd); if (paidNow) btns.append(gp); btns.append(mb); b.append(btns);
   const more = el('div', 'more'); const mi = el('div'); const mbt = el('div', 'btns');
+  const pnb = btns.querySelector('.btn.pink'); if (pnb) mbt.append(pnb);
+  mbt.append(vo, bw); if (!paidNow) mbt.append(gp);
   const cc = el('button', 'btn', 'Copy TikTok caption'); cc.onclick = () => copy(captionFor(r, 'tiktok'), 'Caption');
   const cy = el('button', 'btn', 'Copy YouTube caption'); cy.onclick = () => copy(captionFor(r, 'youtube'), 'YouTube caption (fits 100 characters)');
   const hk = el('button', 'btn', 'Edit hook'); hk.onclick = () => openHookEdit(r);
@@ -1734,7 +1738,7 @@ function clipCard(r, st) {
   const sk = el('button', 'btn del', "Don't post");
   sk.onclick = async () => { if (sk.dataset.arm) { sk.disabled = true; if (await ghTap('skip: ' + r.id)) toast('Removed from the queue'); lastSig = ''; render(); } else { sk.dataset.arm = 1; sk.textContent = 'Tap again to remove'; setTimeout(() => { delete sk.dataset.arm; sk.textContent = "Don't post"; }, 3000); } };
   mbt.append(sk); mi.append(mbt); more.append(mi); b.append(more);
-  mb.onclick = () => { more.classList.toggle('open'); mb.textContent = more.classList.contains('open') ? '×' : '⋯'; };
+  mb.onclick = () => { more.classList.toggle('open'); mb.textContent = more.classList.contains('open') ? '× Less' : '⋯ More'; };
   c.append(b); return c;
 }
 function naturalCase(t) {   // "Lacy LOSES IT over EXPENSIVE furniture" -> "Lacy loses it over expensive furniture"
@@ -1763,7 +1767,7 @@ function ctaCenter(r, top, hh) {   // same spot as engage.py: next to the hook, 
 }
 function phoneCan(r) { return !!(r.clean && window.VideoEncoder && window.VideoDecoder && (r.layout_used || r.layout) !== 'cam'); }
 async function phoneMake(r, onPct) {
-  const mod = await import(PAGES + 'vendor/render.mjs?v=17');
+  const mod = await import(PAGES + 'vendor/render.mjs?v=18');
   const pv = r._preview || {}; const tr = trimOf(r); const ul = r.user_layout || {};
   const text = pv.hook || (tr && tr.hook) || r.hook || '';
   const style = pv.style || (tr && tr.hook_style) || ul.hook_style || (r.style || {}).box || 'white';
@@ -1922,7 +1926,7 @@ function openVoice(r) {
   // the voice pack (made ahead of time on GitHub) makes the swap instant: start loading everything now
   if (base && window.VideoEncoder) {
     Promise.all([fetch(base + 'lines.json').then((x) => (x.ok ? x.json() : null)).catch(() => null),
-      import(PAGES + 'vendor/render.mjs?v=17').catch(() => null)]).then(([p, m]) => {
+      import(PAGES + 'vendor/render.mjs?v=18').catch(() => null)]).then(([p, m]) => {
       RM2 = m; pack = p && (p.voices || []).length ? p : null;
       if (pack && m) { m.warm(); if (!(vid instanceof Blob)) m.prefetch(vid); m.prefetch(base + 'game.m4a'); m.prefetch(base + pick + '.m4a');
         followAudio((r.user_layout || {}).follow_voice || favFollow());
@@ -2000,7 +2004,7 @@ let RMOD = null;
 function warmPhone(r) {   // an editor opened: start downloading the footage + loading the video maker NOW, so Save is instant
   try {
     const ED = edSrc(r); if (!ED || !ED.full || !window.VideoEncoder) return;
-    (RMOD ? Promise.resolve(RMOD) : import(PAGES + 'vendor/render.mjs?v=17')).then((m) => { RMOD = m; m.warm(ED.src); }).catch(() => {});
+    (RMOD ? Promise.resolve(RMOD) : import(PAGES + 'vendor/render.mjs?v=18')).then((m) => { RMOD = m; m.warm(ED.src); }).catch(() => {});
     followAudio((r.user_layout || {}).follow_voice || favFollow());
   } catch (e) { /* */ }
 }
@@ -2105,7 +2109,7 @@ async function followAudio(v) {   // the spoken follow line's audio for your pho
   catch (e) { return null; }
 }
 async function phoneEdit(r, S, ED, onPct) {   // the finished video from your edit, made by your phone
-  const mod = await import(PAGES + 'vendor/render.mjs?v=17');
+  const mod = await import(PAGES + 'vendor/render.mjs?v=18');
   if (!S.cam && S.mode !== 'irl' && S.mode !== 'full') {   // never a layout without its webcam
     const c = String((r.user_layout || {}).cam || r.cam_used || r.cam || '').split(',').map(Number);
     if (c.length === 4 && c.every((v) => isFinite(v))) S = { ...S, cam: c }; else S = { ...S, mode: 'full' };
@@ -2262,7 +2266,7 @@ function openEditor(r) {
   } else pbar.hidden = true;
   // ---- LIVE sound, on your phone: the pop + the spoken follow line play right in the preview, with the clip dipping
   // under the voice (same timing as the finished video). Pick a voice and you hear it on the clip instantly.
-  let RM = null; import(PAGES + 'vendor/render.mjs?v=17').then((m) => { RM = m; draw(); }).catch(() => {});
+  let RM = null; import(PAGES + 'vendor/render.mjs?v=18').then((m) => { RM = m; draw(); }).catch(() => {});
   let ac = null, duck = null, pass = 0, sched = []; const fvDec = {};
   function audioOn() {   // has to start inside a tap on iPhone
     if (!mv) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
@@ -2277,7 +2281,7 @@ function openEditor(r) {
     if (duck && ac) { duck.gain.cancelScheduledValues(0); duck.gain.setValueAtTime(1, ac.currentTime); } }
   async function scheduleExtras() {   // from wherever the playhead is now
     if (!ac || !mv || mv.paused) return;
-    if (!RM) { try { RM = await import(PAGES + 'vendor/render.mjs?v=17'); } catch (e) { return; } }
+    if (!RM) { try { RM = await import(PAGES + 'vendor/render.mjs?v=18'); } catch (e) { return; } }
     unschedule(); const my = pass;
     const vb = await voiceDec(S.follow_voice || favFollow()); if (my !== pass || mv.paused) return;
     const c = cutNow(); const rate = mv.playbackRate || 1; const ct = mv.currentTime + ED.t0 - c[0]; const now = ac.currentTime;
@@ -2367,7 +2371,8 @@ function openEditor(r) {
     capBox = [bx / cw, by / ch, (bx + bw) / cw, (by + bh) / ch];
     ctaPrev(capBox);
     // seam handle (drag to resize the webcam)
-    if (S.mode === 'split' && tool === 'layout') { ctx.fillStyle = '#29e3ff'; ctx.fillRect(cw / 2 - 30 * dpr, tp - 3 * dpr, 60 * dpr, 6 * dpr); }
+    if (S.mode === 'split' && tool === 'layout') { ctx.fillStyle = '#29e3ff';   // Dec 9: off to the side (in the middle it drew over the hook text)
+      ctx.fillRect(cw - 74 * dpr, tp - 3 * dpr, 60 * dpr, 6 * dpr); ctx.fillRect(14 * dpr, tp - 3 * dpr, 60 * dpr, 6 * dpr); }
   }
   // ---- finger control on the video: caption (drag + pinch size) · seam (webcam size) · picture (drag + pinch zoom)
   const ptrs = new Map(); let g = null;
@@ -2597,7 +2602,7 @@ function openEditor(r) {
 }
 
 // ---------------------------------------------------------------- uploads / links
-const STREAMERS = [['', 'Me / someone else'], ['clix', 'Clix'], ['lacy', 'Lacy'], ['kaicenat', 'Kai Cenat'], ['yourragegaming', 'YourRAGE'], ['jynxzi', 'Jynxzi'], ['xqc', 'xQc'], ['ishowspeed', 'IShowSpeed'], ['jasontheween', 'JasonTheWeen'], ['stableronaldo', 'Stable Ronaldo'], ['marlon', 'Marlon'], ['adapt', 'Adapt']];
+const STREAMERS = [["", "Me / someone else"], ["clix", "Clix"], ["lacy", "Lacy"], ["kaicenat", "Kai Cenat"], ["yourragegaming", "YourRAGE"], ["jynxzi", "Jynxzi"], ["xqc", "xQc"], ["vanossgaming", "Vanoss"], ["h2odelirious", "H2O Delirious"], ["ishowspeed", "IShowSpeed"], ["stableronaldo", "Stable Ronaldo"], ["jasontheween", "JasonTheWeen"], ["nickmercs", "NICKMERCS"], ["nickeh30", "Nick Eh 30"], ["ohnepixel", "ohnePixel"], ["marlon", "Marlon"], ["adapt", "Adapt"], ["silky", "Silky"], ["caseoh_", "CaseOh"], ["theburntpeanut", "TheBurntPeanut"], ["zackrawrr", "Asmongold"], ["plaqueboymax", "PlaqueBoyMax"], ["fanum", "Fanum"], ["agent00", "Agent00"], ["dukedennis", "Duke Dennis"], ["sketch", "Sketch"]];   // Dec 9: from streamers.yaml
 function upTitle(u) {   // Dec 1: a short readable name - the video's own title when we know it, not the raw link
   const m = /\*\*(.+?)\*\*/.exec(u.msg || ''); let t = m ? m[1] : '';
   t = t.replace(/#\S*/g, '').replace(/\s*(\|\||[-–—·|])\s*$/, '').replace(/\s+/g, ' ').trim();
@@ -2663,7 +2668,7 @@ function openUpload(which) {
   const subs = 'off';   // no subtitles on any video
   const go = el('button', 'big go', 'Add to my clips');
   // Nov 30: your videos come in exactly as you give them (whole video, no caption) - the AI only cuts / captions if you ask
-  const aiw = el('label', 'mut'); const ai = el('input'); ai.type = 'checkbox'; ai.checked = false; ai.style.marginRight = '8px';
+  const aiw = el('label', 'mut'); aiw.style.cssText = 'display:flex;align-items:center;gap:10px;margin:6px 0'; const ai = el('input'); ai.type = 'checkbox'; ai.checked = false; ai.style.cssText = 'width:22px;height:22px;flex:none;margin:0';
   aiw.append(ai, document.createTextNode('Let the AI pick the funniest moments and write captions'));
   go.onclick = () => {
     if (link.value.trim()) {
@@ -2951,12 +2956,15 @@ function openSettings(why) {
   const rb = el('button', 'btn cyan', '↻ Get newest version'); rb.onclick = rebootSite;
   nodes.push(el('div', 'mut', `Version ${DEV ? 'preview' : BUILD}${Q.site_build && Q.site_build !== BUILD && !DEV ? ' · newer version out' : ''}`), rb);
   nodes.push(el('div', ghKey() ? 'note good' : 'note warn', ghKey() ? 'GitHub is connected on this phone ✓' : 'GitHub is not connected on this phone.'));
-  nodes.push(el('div', 'steps', ['GitHub key (one time, 2 minutes):', '1. Tap "Make a key".', '2. Name: gtaclip site · Expiration: 1 year.', '3. Only select repositories → Gtaclip-cloud.', '4. Permissions → Issues: Read and write, Contents: Read and write.', '5. Generate, copy, paste below, Save. It stays only on this phone.'].join('\n')));
-  const mk = el('a', 'btn cyan', 'Make a key'); mk.href = 'https://github.com/settings/personal-access-tokens/new'; mk.target = '_blank'; nodes.push(mk);
+  // Dec 9 rebuild: the key steps only show when GitHub isn't connected (folded away otherwise)
+  const keyN = [];
+  keyN.push(el('div', 'steps', ['GitHub key (one time, 2 minutes):', '1. Tap "Make a key".', '2. Name: gtaclip site · Expiration: 1 year.', '3. Only select repositories → Gtaclip-cloud.', '4. Permissions → Issues: Read and write, Contents: Read and write.', '5. Generate, copy, paste below, Save. It stays only on this phone.'].join('\n')));
+  const mk = el('a', 'btn cyan', 'Make a key'); mk.href = 'https://github.com/settings/personal-access-tokens/new'; mk.target = '_blank'; keyN.push(mk);
   const inp = el('input'); inp.type = 'password'; inp.placeholder = 'Paste key (github_pat_…)'; inp.autocomplete = 'off';
   const sv = el('button', 'btn pink', 'Save'); sv.onclick = async () => { const k = inp.value.trim(); if (!k) return; const r = await fetch(`https://api.github.com/repos/${REPO}`, { headers: { Authorization: `Bearer ${k}` } }).catch(() => null); if (!r || !r.ok) { toast('That key did not work'); return; } ls.set('gc-gh2', k); toast('Connected ✓'); closeSheet(); refreshLive(); };
   const rm = el('button', 'btn ghost', 'Disconnect'); rm.onclick = () => { ls.set('gc-gh2', ''); try { localStorage.removeItem('gc-gh'); } catch (e) { /* */ } openSettings(); };
-  const row = el('div', 'btns'); row.append(sv); if (ghKey()) row.append(rm); nodes.push(inp, row);
+  const row = el('div', 'btns'); row.append(sv); if (ghKey()) row.append(rm); keyN.push(inp, row);
+  if (ghKey()) { const d = el('details', 'keyfold'); d.append(el('summary', null, 'Change GitHub key'), ...keyN); nodes.push(d); } else nodes.push(...keyN);
   const aiOn = !(L && L.ai_off);
   const ab = el('button', 'btn', aiOn ? 'AI scores & hooks: ON — tap to turn off' : 'AI scores & hooks: OFF — tap to turn on');
   ab.onclick = async () => { ab.disabled = true; if (await ghTap(aiOn ? 'ai: off' : 'ai: on')) toast(aiOn ? 'Turning AI off…' : 'Turning AI on…'); closeSheet(); };
@@ -3140,7 +3148,9 @@ function renderToday(v, ql) {
 }
 function renderResults(v, ql) {
   renderStats(v, ql);
-  { const ai = v.querySelector('.card.ai'); if (ai) v.insertBefore(ai, v.firstChild); }
+  { const ai = v.querySelector('.card.ai');   // Dec 9 rebuild: the AI details fold away (numbers first, tap to open)
+    if (ai) { ai.classList.add('fold'); const h2 = ai.querySelector('h2'); if (h2) { h2.append(el('span', 'foldhint', ' · tap to open'));
+      h2.onclick = () => { ai.classList.toggle('open'); h2.lastChild.textContent = ai.classList.contains('open') ? ' · tap to close' : ' · tap to open'; }; } } }
   const kp = v.querySelector('.kpis'); if (kp) kp.querySelectorAll('.n').forEach((n) => n.setAttribute('data-count', ''));
   const V = videos(); const c2 = el('div', 'card'); const h = el('div', 'hrow'); h.append(el('h2', null, `All videos · ${V.length}`), el('span', 'mut', L && L.videos_checked ? `views ${ago(L.videos_checked)}` : '')); h.lastChild.style.marginLeft = 'auto'; c2.append(h);
   if (!V.length) c2.append(el('div', 'empty', 'Your TikTok and YouTube videos show up here with live views.'));

@@ -369,7 +369,8 @@ def publish(entry: dict) -> None:
 
 def main() -> None:
     topic = os.environ.get("SCRIPT_TOPIC", "").strip()
-    try:
+    try:   # Dec 9 bug: gh-pages wasn't fetched yet here, so this was always empty -> the same plan topic every day
+        git("fetch", "-q", "--depth=1", "origin", "+gh-pages:refs/remotes/origin/gh-pages")
         allx = json.loads(git("show", "origin/gh-pages:scripts.json")).get("scripts", [])
     except Exception:  # noqa: BLE001
         allx = []

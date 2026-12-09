@@ -51,7 +51,7 @@ export function drawCta(g, t, cy0 = 900, o = {}) {   // cy: centre line (right u
   const cx = x + pad + circ / 2, cy = y + h / 2;
   g.fillStyle = col; g.beginPath(); g.arc(cx, cy, circ / 2, 0, Math.PI * 2); g.fill();
   g.fillStyle = col === '#ffffff' ? '#111' : '#fff'; g.fillRect(cx - 10, cy - 2, 20, 4); g.fillRect(cx - 2, cy - 10, 4, 20);
-  g.textBaseline = 'middle';
+  g.textBaseline = 'middle'; g.textAlign = 'left';   // Dec 9: the editor left textAlign 'center' set -> 'Follow' sat on the + circle
   g.font = F1; g.fillStyle = '#fff'; g.fillText(T1, x + pad + circ + 14, cy + 1);
   if (T2) { g.font = F2; g.fillStyle = 'rgba(255,255,255,0.75)'; g.fillText(T2, x + pad + circ + 14 + tw + 10, cy + 2); }
   g.restore();
