@@ -10,16 +10,16 @@
  "posted_at": "2026-12-09T04:32:17Z",
  "video": "https://gtaclip-studio.pages.dev/v/WrongBlushingMonkeyPoooound-r-SfXOuRWsywuFel_final.mp4?v=a895a001fa&r=1796740270",
  "poster": "https://gtaclip-studio.pages.dev/v/WrongBlushingMonkeyPoooound-r-SfXOuRWsywuFel.jpg",
- "tiktok": "https://www.tiktok.com/@gtaclip96/video/7717157459718180109",
- "youtube": "https://youtube.com/shorts/Jbn5GSdxh5o",
+ "tiktok": "https://tiktok.com/@gtaclip96/video/7717157459718180109",
+ "youtube": "https://www.youtube.com/shorts/Jbn5GSdxh5o",
  "status": {
   "tiktok": {
-   "state": "uploading",
+   "state": "live",
    "buffer_id": "6b18d9d76c8b830c75fb0c0d",
    "error": ""
   },
   "youtube": {
-   "state": "uploading",
+   "state": "live",
    "buffer_id": "6b18d9e29deff8d778e8ae58",
    "error": ""
   }

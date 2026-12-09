@@ -405,7 +405,7 @@
    }
   ]
  },
- "updated": "2026-12-09T04:55:38Z",
+ "updated": "2026-12-09T05:00:12Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -1408,13 +1408,13 @@
  "yt_per_day": 2,
  "submitted": {},
  "budget": {
-  "day": "2026-12-08",
-  "used": 7,
-  "cap": 53,
+  "day": "2026-12-09",
+  "used": 1,
+  "cap": 58,
   "slots": 3,
-  "remain30": 589,
+  "remain30": 588,
   "reset30": "2026-12-18T22:03:17Z",
-  "remain24": 596,
+  "remain24": 595,
   "active": [
    [
     11,
@@ -1507,16 +1507,16 @@
    "posted_at": "2026-12-09T04:32:17Z",
    "video": "https://gtaclip-studio.pages.dev/v/WrongBlushingMonkeyPoooound-r-SfXOuRWsywuFel_final.mp4?v=a895a001fa&r=1796740270",
    "poster": "https://gtaclip-studio.pages.dev/v/WrongBlushingMonkeyPoooound-r-SfXOuRWsywuFel.jpg",
-   "tiktok": "https://www.tiktok.com/@gtaclip96/video/7717157459718180109",
-   "youtube": "https://youtube.com/shorts/Jbn5GSdxh5o",
+   "tiktok": "https://tiktok.com/@gtaclip96/video/7717157459718180109",
+   "youtube": "https://www.youtube.com/shorts/Jbn5GSdxh5o",
    "status": {
     "tiktok": {
-     "state": "uploading",
+     "state": "live",
      "buffer_id": "6b18d9d76c8b830c75fb0c0d",
      "error": ""
     },
     "youtube": {
-     "state": "uploading",
+     "state": "live",
      "buffer_id": "6b18d9e29deff8d778e8ae58",
      "error": ""
     }
@@ -3516,6 +3516,34 @@
  },
  "stats": [
   {
+   "service": "youtube",
+   "link": "https://www.youtube.com/shorts/Jbn5GSdxh5o",
+   "sent": "2026-12-09T04:32:36.556Z",
+   "hook": "Why did Jynxzi lose it after seeing this Lesion mine? 😂",
+   "clip": "WrongBlushingMonkeyPoooound-r-SfXOuRWsywuFel",
+   "streamer": "Jynxzi",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "reposts": 0,
+   "saves": 0
+  },
+  {
+   "service": "tiktok",
+   "link": "https://tiktok.com/@gtaclip96/video/7717157459718180109",
+   "sent": "2026-12-09T04:33:05.581Z",
+   "hook": "Why did Jynxzi lose it after seeing this Lesion mine? 😂",
+   "clip": "WrongBlushingMonkeyPoooound-r-SfXOuRWsywuFel",
+   "streamer": "Jynxzi",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "reposts": 0,
+   "saves": 0
+  },
+  {
    "service": "tiktok",
    "link": "https://tiktok.com/@gtaclip96/video/7716540352114478349",
    "sent": "2026-12-07T12:38:58.150Z",
@@ -4886,36 +4914,8 @@
    "shares": 0,
    "reposts": 0,
    "saves": 0
-  },
-  {
-   "service": "tiktok",
-   "link": "https://tiktok.com/@gtaclip96/video/7709627025228664077",
-   "sent": "2026-11-18T21:32:12.574Z",
-   "hook": "Jynxzi plays GTA 6 for the FIRST time",
-   "clip": "EvilKindChamoisFreakinStinkin-_Q6h9MGvEezIzSw0",
-   "streamer": "jynxzi",
-   "views": 5,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
-   "reposts": 0,
-   "saves": 0
-  },
-  {
-   "service": "tiktok",
-   "link": "https://tiktok.com/@gtaclip96/video/7709603784128875789",
-   "sent": "2026-11-18T20:02:47.686Z",
-   "hook": "Lacy found BIGFOOT on day 1 of GTA 6",
-   "clip": "",
-   "streamer": "lacy",
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
-   "reposts": 0,
-   "saves": 0
   }
  ],
- "stats_updated": "2026-12-09T04:55:38Z",
+ "stats_updated": "2026-12-09T05:00:12Z",
  "log": []
 }
