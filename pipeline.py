@@ -534,7 +534,7 @@ def _frames(path: Path, secs):
     return out
 
 
-CAM_V = 6   # bump to re-check every queued clip with a newer webcam detector
+CAM_V = 7   # v7 (Dec 9): learned boxes re-picked smallest-first; bump to re-check every queued clip with a newer webcam detector
 
 
 def _steady_faces(frames) -> list:
@@ -725,6 +725,12 @@ def find_cam_info(path: Path, duration: float, learned: list | None = None) -> t
     return cam, q, frac
 
 
+def _tight_first(learned: list | None) -> list:
+    """Learned webcam spots, smallest first (Dec 9): an old taller box (webcam + the overlay/black under it) also
+    holds the face, and taking it first put Stable Ronaldo's overlay and a black band into the webcam strip."""
+    return sorted(learned or [], key=lambda r: r[2] * r[3])
+
+
 def _find_cam_info(path: Path, duration: float, learned: list | None = None) -> tuple[str, str, list | None]:
     """Returns (cam box, quality, overlay rect as fractions). quality: 'edge' = traced the webcam border,
     'learned' = this streamer's known webcam spot, 'guess' = box around the face."""
@@ -742,7 +748,7 @@ def _find_cam_info(path: Path, duration: float, learned: list | None = None) -> 
     if MULTI_FACE:
         # Nov 29: more than one face (a react) -> the streamer's OWN usual webcam spot wins (their most-used spot first),
         # then a face in a real bordered webcam box. Never just "the biggest face" (that took Nick's face on Lacy's react).
-        for lr in learned or []:
+        for lr in _tight_first(learned):
             for f in faces:
                 fx, fy = (f[0] + f[2] / 2) / W, (f[1] + f[3] / 2) / H
                 if lr[0] < fx < lr[0] + lr[2] and lr[1] < fy < lr[1] + lr[3]:
@@ -757,7 +763,7 @@ def _find_cam_info(path: Path, duration: float, learned: list | None = None) -> 
         frac = [rect[0] / W, rect[1] / H, rect[2] / W, rect[3] / H]
         return _fit(rect, face, W, H), "edge", frac
     fx, fy = (face[0] + face[2] / 2) / W, (face[1] + face[3] / 2) / H
-    for lr in learned or []:   # the streamer's webcam spot from earlier clips
+    for lr in _tight_first(learned):   # the streamer's webcam spot from earlier clips (smallest that holds the face)
         if lr[0] < fx < lr[0] + lr[2] and lr[1] < fy < lr[1] + lr[3]:
             px = (lr[0] * W, lr[1] * H, lr[2] * W, lr[3] * H)
             return _fit(px, face, W, H), "learned", lr
@@ -2956,6 +2962,10 @@ def main() -> None:
         if c.get("status") != "new" or c.get("cam_v", 1) >= CAM_V or c.get("layout") == "full":
             continue
         if c.get("cam_v", 1) in (3, 4, 5) and c.get("cam_q") in ("edge", "learned"):  # v6 only changes guessed boxes
+            c["cam_v"] = CAM_V
+            continue
+        _usual = ",".join(str(v) for v in (CFG["streamers"].get(c.get("login", ""), {}).get("facecam") or []))
+        if c.get("cam_v", 1) == 6 and (c.get("cam_q") != "learned" or c.get("cam") == _usual):  # v7: only learned boxes (not hand-set ones)
             c["cam_v"] = CAM_V
             continue
         raw = RAW / f"{cid}.mp4"
