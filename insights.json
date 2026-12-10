@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T02:34:44Z",
+ "updated": "2026-12-10T04:39:06Z",
  "videos": 107,
  "v": 5,
  "findings": [
@@ -64,12 +64,6 @@
    "n": 16
   },
   {
-   "feature": "CAPS words",
-   "value": "2-3",
-   "x": 0.44,
-   "n": 38
-  },
-  {
    "feature": "posted",
    "value": "morning (7-11)",
    "x": 2.24,
@@ -80,6 +74,12 @@
    "value": "LOSES IT",
    "x": 2.24,
    "n": 3
+  },
+  {
+   "feature": "CAPS words",
+   "value": "2-3",
+   "x": 0.45,
+   "n": 38
   },
   {
    "feature": "style:look",
@@ -187,8 +187,8 @@
    "short": 0.491
   },
   "look": {
-   "classic": 0.437,
-   "cinematic": 0.563
+   "classic": 0.438,
+   "cinematic": 0.562
   }
  },
  "top": [
@@ -202,7 +202,7 @@
   },
   {
    "hook": "xQc was SHOCKED saying GTA 6 is a 7.8 without Verya on PC",
-   "views": 1509
+   "views": 1510
   },
   {
    "hook": "No swear words tho",
