@@ -1,6 +1,6 @@
 {
  "insights": {
-  "updated": "2026-12-10T20:54:03Z",
+  "updated": "2026-12-10T22:56:22Z",
   "videos": 109,
   "v": 5,
   "findings": [
@@ -13,7 +13,7 @@
    {
     "feature": "streamer",
     "value": "xQc",
-    "x": 9.41,
+    "x": 9.4,
     "n": 3
    },
    {
@@ -85,7 +85,7 @@
    {
     "feature": "question",
     "value": "yes",
-    "x": 2.14,
+    "x": 2.15,
     "n": 12
    },
    {
@@ -151,7 +151,7 @@
   ],
   "guidance": [
    "AVOID: emotion word = STUNNED (0.28x views, 6 videos)",
-   "DO: question = yes (2.14x views, 12 videos)",
+   "DO: question = yes (2.15x views, 12 videos)",
    "AVOID: emotion word = SHOCKED (0.68x views, 13 videos)"
   ],
   "weights": {
@@ -211,7 +211,7 @@
    },
    {
     "hook": "Do you agree with Nick? 🤔",
-    "views": 1395
+    "views": 1422
    }
   ],
   "style_counts": {
@@ -405,7 +405,7 @@
    }
   ]
  },
- "updated": "2026-12-10T22:49:43Z",
+ "updated": "2026-12-10T22:56:22Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -4916,6 +4916,8 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-12-10T22:49:43Z",
- "log": []
+ "stats_updated": "2026-12-10T22:56:22Z",
+ "log": [
+  "[22:56:23Z] hook learner: 109 videos, 3 lessons"
+ ]
 }
