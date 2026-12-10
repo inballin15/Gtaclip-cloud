@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T18:51:29Z",
+ "updated": "2026-12-10T20:54:03Z",
  "videos": 109,
  "v": 5,
  "findings": [
@@ -126,7 +126,7 @@
   {
    "feature": "streamer",
    "value": "caseoh_",
-   "x": 1.88,
+   "x": 1.87,
    "n": 3
   },
   {
@@ -142,10 +142,10 @@
    "n": 13
   },
   {
-   "feature": "style:box",
-   "value": "white",
+   "feature": "posted",
+   "value": "night (19+)",
    "x": 0.59,
-   "n": 36
+   "n": 22
   }
  ],
  "guidance": [
