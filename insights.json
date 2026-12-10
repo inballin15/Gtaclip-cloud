@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T04:39:06Z",
+ "updated": "2026-12-10T06:39:41Z",
  "videos": 107,
  "v": 5,
  "findings": [
@@ -138,7 +138,7 @@
   {
    "feature": "style:cam",
    "value": "small",
-   "x": 0.59,
+   "x": 0.58,
    "n": 13
   },
   {
