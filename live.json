@@ -1,6 +1,6 @@
 {
  "insights": {
-  "updated": "2026-12-11T01:03:35Z",
+  "updated": "2026-12-11T03:07:26Z",
   "videos": 109,
   "v": 5,
   "findings": [
@@ -17,16 +17,16 @@
     "n": 3
    },
    {
+    "feature": "hook length",
+    "value": "long (90+)",
+    "x": 0.13,
+    "n": 4
+   },
+   {
     "feature": "hook style",
     "value": "quote",
     "x": 0.13,
     "n": 5
-   },
-   {
-    "feature": "hook length",
-    "value": "long (90+)",
-    "x": 0.14,
-    "n": 4
    },
    {
     "feature": "streamer",
@@ -67,7 +67,7 @@
    {
     "feature": "CAPS words",
     "value": "2-3",
-    "x": 0.43,
+    "x": 0.42,
     "n": 38
    },
    {
@@ -85,7 +85,7 @@
    {
     "feature": "question",
     "value": "yes",
-    "x": 2.15,
+    "x": 2.16,
     "n": 12
    },
    {
@@ -151,7 +151,7 @@
   ],
   "guidance": [
    "AVOID: emotion word = STUNNED (0.28x views, 6 videos)",
-   "DO: question = yes (2.15x views, 12 videos)",
+   "DO: question = yes (2.16x views, 12 videos)",
    "AVOID: emotion word = SHOCKED (0.68x views, 13 videos)"
   ],
   "weights": {
@@ -202,16 +202,16 @@
     "views": 2576
    },
    {
+    "hook": "Do you agree with Nick? 🤔",
+    "views": 1535
+   },
+   {
     "hook": "xQc was SHOCKED saying GTA 6 is a 7.8 without Verya on PC",
     "views": 1510
    },
    {
     "hook": "No swear words tho",
     "views": 1447
-   },
-   {
-    "hook": "Do you agree with Nick? 🤔",
-    "views": 1422
    }
   ],
   "style_counts": {
@@ -405,7 +405,7 @@
    }
   ]
  },
- "updated": "2026-12-11T03:02:16Z",
+ "updated": "2026-12-11T03:07:26Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -4916,6 +4916,8 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-12-11T03:02:16Z",
- "log": []
+ "stats_updated": "2026-12-11T03:07:26Z",
+ "log": [
+  "[03:07:27Z] hook learner: 109 videos, 3 lessons"
+ ]
 }
