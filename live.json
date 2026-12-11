@@ -405,7 +405,7 @@
    }
   ]
  },
- "updated": "2026-12-11T11:16:15Z",
+ "updated": "2026-12-11T11:21:09Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -1409,12 +1409,12 @@
  "submitted": {},
  "budget": {
   "day": "2026-12-11",
-  "used": 1,
+  "used": 2,
   "cap": 72,
   "slots": 3,
-  "remain30": 580,
+  "remain30": 579,
   "reset30": "2026-12-18T22:03:15Z",
-  "remain24": 599,
+  "remain24": 598,
   "active": [
    [
     11,
@@ -3522,7 +3522,7 @@
    "hook": "Do you agree with Nick? 🤔 #gta6 #gtavi #fyp",
    "clip": "",
    "streamer": "",
-   "views": 89,
+   "views": 91,
    "likes": 1,
    "comments": 0,
    "shares": 0,
@@ -3900,7 +3900,7 @@
    "hook": "Would you have stayed to film the alligator or run away immediately? 😳 Follow for daily Nick Eh 30 clips Nick Eh 30 panicked after finding a massive alligator under a car in GTA 6 Nick Eh 30 GTA 6 stream highlight 🎥 @nickeh30 #NickEh30 #GTA6 #GTAVI #gaming #fyp",
    "clip": "",
    "streamer": "nickeh30",
-   "views": 328,
+   "views": 332,
    "likes": 11,
    "comments": 0,
    "shares": 0,
@@ -3928,8 +3928,8 @@
    "hook": "Kai Cenat freaked out after his character randomly took a nap in GTA 6 😳 #KaiCenat #GTA6 #GTAVI #fyp",
    "clip": "ElatedFantasticFiddleheadsPoooound-2Ww-d_woCV0C2vcq",
    "streamer": "Kai Cenat",
-   "views": 2654,
-   "likes": 6,
+   "views": 2771,
+   "likes": 7,
    "comments": 0,
    "shares": 0,
    "reposts": 0,
@@ -4796,7 +4796,7 @@
    "hook": "IShowSpeed LOSES IT after ACCIDENTALLY deleting his ENTIRE GTA 6 save file 🎥 @ishowspeed #IShowSpeed #GTA6 #GTAVI #gaming #fyp",
    "clip": "IgnorantBraveBananaNononoCat-znG5sU9yfduBEaMi",
    "streamer": "IShowSpeed",
-   "views": 146,
+   "views": 147,
    "likes": 4,
    "comments": 0,
    "shares": 0,
@@ -4866,7 +4866,7 @@
    "hook": "Lacy stalking in gta 6  🎥 @lacy #Lacy #GTA6 #GTAVI #gaming #fyp",
    "clip": "",
    "streamer": "lacy",
-   "views": 402,
+   "views": 425,
    "likes": 15,
    "comments": 0,
    "shares": 0,
@@ -4916,6 +4916,6 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-12-11T11:16:15Z",
+ "stats_updated": "2026-12-11T11:21:09Z",
  "log": []
 }
