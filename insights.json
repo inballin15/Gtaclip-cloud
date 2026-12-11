@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T05:07:51Z",
+ "updated": "2026-12-11T07:08:52Z",
  "videos": 109,
  "v": 5,
  "findings": [
@@ -198,7 +198,7 @@
   },
   {
    "hook": "IShowSpeed lost it after staying awake for 3 days playing GTA 6",
-   "views": 2576
+   "views": 2577
   },
   {
    "hook": "Do you agree with Nick? 🤔",
