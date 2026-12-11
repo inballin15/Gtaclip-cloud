@@ -1,6 +1,6 @@
 {
  "insights": {
-  "updated": "2026-12-11T17:19:51Z",
+  "updated": "2026-12-11T19:21:09Z",
   "videos": 109,
   "v": 5,
   "findings": [
@@ -203,11 +203,11 @@
    },
    {
     "hook": "Do you agree with Nick? 🤔",
-    "views": 1729
+    "views": 1742
    },
    {
     "hook": "xQc was SHOCKED saying GTA 6 is a 7.8 without Verya on PC",
-    "views": 1510
+    "views": 1513
    },
    {
     "hook": "No swear words tho",
@@ -405,7 +405,7 @@
    }
   ]
  },
- "updated": "2026-12-11T19:16:23Z",
+ "updated": "2026-12-11T19:21:09Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -4916,6 +4916,8 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-12-11T19:16:23Z",
- "log": []
+ "stats_updated": "2026-12-11T19:21:09Z",
+ "log": [
+  "[19:21:10Z] hook learner: 109 videos, 3 lessons"
+ ]
 }
