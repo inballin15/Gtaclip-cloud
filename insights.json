@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T07:08:52Z",
+ "updated": "2026-12-11T09:09:18Z",
  "videos": 109,
  "v": 5,
  "findings": [
@@ -84,7 +84,7 @@
   {
    "feature": "question",
    "value": "yes",
-   "x": 2.17,
+   "x": 2.18,
    "n": 12
   },
   {
@@ -150,7 +150,7 @@
  ],
  "guidance": [
   "AVOID: emotion word = STUNNED (0.28x views, 6 videos)",
-  "DO: question = yes (2.17x views, 12 videos)",
+  "DO: question = yes (2.18x views, 12 videos)",
   "AVOID: emotion word = SHOCKED (0.68x views, 13 videos)"
  ],
  "weights": {
@@ -187,8 +187,8 @@
    "short": 0.489
   },
   "look": {
-   "classic": 0.433,
-   "cinematic": 0.567
+   "classic": 0.432,
+   "cinematic": 0.568
   }
  },
  "top": [
@@ -202,7 +202,7 @@
   },
   {
    "hook": "Do you agree with Nick? 🤔",
-   "views": 1655
+   "views": 1701
   },
   {
    "hook": "xQc was SHOCKED saying GTA 6 is a 7.8 without Verya on PC",
