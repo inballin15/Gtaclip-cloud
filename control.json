@@ -75,9 +75,9 @@
  "buffer_wait": "",
  "buffer_off": false,
  "budget": {
-  "day": "2026-12-10",
-  "used": 4,
-  "cap": 64,
+  "day": "2026-12-11",
+  "used": 0,
+  "cap": 72,
   "slots": 3,
   "remain30": 581,
   "reset30": "2026-12-18T22:03:15Z",
