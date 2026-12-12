@@ -1,0 +1,1829 @@
+{
+ "updated": "2026-12-12T04:23:42Z",
+ "scripts": [
+  {
+   "id": "s202612120423",
+   "made": "2026-12-12T04:23:42Z",
+   "game": "GTA 6",
+   "topic": "Hidden things and easter eggs in Leonida",
+   "title": "6 HIDDEN Things You MISSED in Leonida (GTA 6)",
+   "thumbnail": {
+    "text": "6 HIDDEN SECRETS",
+    "shot": "The player character standing in front of the floating invisible block in the Lummox County paper mill."
+   },
+   "description": "Stop playing GTA 6 until you see these hidden secrets in Leonida...\nThe ULTIMATE GTA 6 Leonida Easter Eggs Guide (NO SPOILERS)\nI am showing you six hidden things you probably missed in the world of Leonida.\n\nTimestamps:\n0:00 Intro\n0:26 Tip #1 - THE VERCETTI OUTFIT\n0:54 Tip #2 - MARIO BROS HATS\n1:22 Tip #3 - NINJA TURTLE REFERENCE\n1:49 Tip #4 - BABY DRIVER CAR\n2:11 Tip #5 - FINAL FANTASY NOD\n2:29 Tip #6 - THE MOST IMPORTANT TIP\n2:53 Outro",
+   "tags": [
+    "GTA 6",
+    "GTA VI",
+    "Leonida",
+    "Easter Eggs",
+    "Secrets",
+    "Tips and Tricks",
+    "Rockstar Games",
+    "GTA 6 Hidden Secrets",
+    "Leonida Guide",
+    "GTA 6 Gameplay",
+    "Jason and Lucia",
+    "Vice City",
+    "GTA 6 Easter Eggs",
+    "Hidden Locations",
+    "GTA 6 Secrets"
+   ],
+   "titles": [
+    "6 Hidden Secrets You Missed in Leonida",
+    "GTA 6: 6 Secret Easter Eggs You Must Find",
+    "Leonida Secrets: 6 Things You Missed",
+    "6 Hidden Details in Leonida (GTA 6)",
+    "GTA 6: Finding All 6 Hidden Leonida Secrets",
+    "6 Secret Locations in Leonida You Missed",
+    "Did You Find These 6 Leonida Secrets?",
+    "6 Hidden Things You Missed in Leonida",
+    "GTA 6: 6 Hidden Secrets in Leonida",
+    "6 Leonida Easter Eggs You Missed"
+   ],
+   "thumbnails": [
+    {
+     "shot": "The player character standing in front of the floating invisible block in the Lummox County paper mill.",
+     "text": "6 HIDDEN SECRETS",
+     "colors": "Yellow and Black",
+     "emotion": "Surprise"
+    },
+    {
+     "shot": "The player character wearing the Tommy Vercetti outfit after the substation puzzle.",
+     "text": "SECRET OUTFIT FOUND",
+     "colors": "Blue and Pink",
+     "emotion": "Excitement"
+    },
+    {
+     "shot": "The four turtles and the green goo near a sewer entrance.",
+     "text": "TMNT EASTER EGG",
+     "colors": "Green and Purple",
+     "emotion": "Curiosity"
+    }
+   ],
+   "hashtags": [
+    "#GTA6",
+    "#GTAVI",
+    "#Leonida"
+   ],
+   "shorts": [
+    {
+     "hook": "Stop playing until you see this.",
+     "say": [
+      "Did you know you can unlock the classic Tommy Vercetti outfit in Leonida?",
+      "You have to solve the twelve substation switch puzzle hidden across the map.",
+      "Then visit Reactor Two at the Turtle Head Power Station at night.",
+      "It opens a portal to a classic PS2-style club and gives you the shirt.",
+      "Stop playing until you see this."
+     ],
+     "loop": "Stop playing until you see this."
+    },
+    {
+     "hook": "Find these Mario hats right now.",
+     "say": [
+      "Head to the ruined paper mill in Lummox County to find secret hats.",
+      "Smoke a bong inside to reveal an invisible floating block in the air.",
+      "Shoot that block to drop the J and L baseball caps for Jason and Lucia.",
+      "Find these Mario hats right now."
+     ],
+     "loop": "Find these Mario hats right now."
+    },
+    {
+     "hook": "See the secret turtle hideout.",
+     "say": [
+      "Near a sewer entrance in Leonida, you can spot a hidden reference to the Ninja Turtles.",
+      "Look for the four turtles and the rat sitting right next to the green goo.",
+      "It is one of the coolest hidden movie references in the entire game.",
+      "See the secret turtle hideout."
+     ],
+     "loop": "See the secret turtle hideout."
+    },
+    {
+     "hook": "Unlock the secret black Sultan.",
+     "say": [
+      "Want a car that looks just like the one from Baby Driver?",
+      "Complete all of Moses’ car collection missions to get the black Sultan.",
+      "It is the exact body style from the movie opening, just without the red paint.",
+      "Unlock the secret black Sultan."
+     ],
+     "loop": "Unlock the secret black Sultan."
+    },
+    {
+     "hook": "Find the secret FF7 shoes.",
+     "say": [
+      "Check the Snapmatic app on your phone and look for the user at-erith.",
+      "They are advertising Strife shoes, a clear nod to Cloud and Aerith from Final Fantasy Seven.",
+      "Check the comments for a post by zackattack to see the full reference.",
+      "Find the secret FF7 shoes."
+     ],
+     "loop": "Find the secret FF7 shoes."
+    }
+   ],
+   "parts": [
+    {
+     "kind": "intro",
+     "n": 0,
+     "title": "HIDDEN LEONIDA SECRETS",
+     "say": [
+      "Stop playing GTA 6 until you watch this video right now.",
+      "If you are exploring Leonida without knowing these secrets, you are missing half the fun.",
+      "I am going through six hidden things I wish I knew when I first started.",
+      "We are going from some useful gear all the way to the biggest easter egg in the game."
+     ],
+     "record": "Show the player character walking through the dense Leonida swamps at night.",
+     "at": 0
+    },
+    {
+     "kind": "tip",
+     "n": 1,
+     "title": "THE VERCETTI OUTFIT",
+     "say": [
+      "Number one, you can actually unlock the classic Tommy Vercetti outfit for your characters.",
+      "You need to find and solve the twelve substation switch puzzles scattered all over Leonida.",
+      "Once they are done, head to Reactor Two at the Turtle Head Power Station at night.",
+      "You will open a portal to a PS2-style club and unlock the outfit and a bike."
+     ],
+     "record": "Show the player interacting with a power substation switch and then entering the glowing portal at the power station.",
+     "at": 26
+    },
+    {
+     "kind": "tip",
+     "n": 2,
+     "title": "MARIO BROS HATS",
+     "say": [
+      "Speaking of classic outfits, number two is the Mario and Luigi baseball caps.",
+      "Travel to the ruined paper mill in Lummox County and smoke a bong inside.",
+      "This reveals an invisible floating block, so just shoot it to make the hats drop.",
+      "The biggest mistake you can make is not subscribing. Nah, I'm kidding - but subscribe anyway, this channel covers everything GTA 6."
+     ],
+     "record": "Show the player character inside the paper mill, the screen distorting slightly, and shooting the floating block.",
+     "at": 54
+    },
+    {
+     "kind": "tip",
+     "n": 3,
+     "title": "NINJA TURTLE REFERENCE",
+     "say": [
+      "Now that you have your hats, tip number three is a secret sewer hideout.",
+      "Head near any major sewer entrance and keep your eyes peeled for four turtles and a rat.",
+      "You will also see the green goo that transformed them, which is a perfect movie nod.",
+      "The next one is a car you definitely want in your garage."
+     ],
+     "record": "Show the player walking near a sewer grate in the city, panning the camera to show the four turtles and the green liquid.",
+     "at": 82
+    },
+    {
+     "kind": "tip",
+     "n": 4,
+     "title": "BABY DRIVER CAR",
+     "say": [
+      "Since we are talking about rides, number four is the secret black Sultan.",
+      "You get this gifted to you by Moses after you finish his entire car collection list.",
+      "It is modeled after the Subaru from the movie Baby Driver, just in black instead of red."
+     ],
+     "record": "Show the player character receiving the car from Moses and then driving the black Sultan down a highway.",
+     "at": 109
+    },
+    {
+     "kind": "tip",
+     "n": 5,
+     "title": "FINAL FANTASY NOD",
+     "say": [
+      "Looking for more secrets, tip number five is found on your in-game phone.",
+      "Check the Snapmatic app and look for an account called at-erith.",
+      "They are selling Strife shoes, which references Cloud and Aerith from Final Fantasy Seven."
+     ],
+     "record": "Show the player character opening the phone, scrolling through the Snapmatic feed, and highlighting the post.",
+     "at": 131
+    },
+    {
+     "kind": "tip",
+     "n": 6,
+     "title": "THE MOST IMPORTANT TIP",
+     "say": [
+      "Finally, number six is the most important secret of all for your collection.",
+      "Make sure you explore the outskirts of the map during heavy storms, as there are unique weather-based triggers.",
+      "While not every mystery is solved yet, keeping an eye on these specific locations is key to finding hidden content."
+     ],
+     "record": "Show the player standing on a cliff edge during a heavy thunderstorm, looking out over the Leonida landscape.",
+     "at": 149
+    },
+    {
+     "kind": "outro",
+     "n": 0,
+     "title": "THANKS FOR WATCHING",
+     "say": [
+      "I hope these tips help you find every secret in Leonida.",
+      "Subscribe for more GTA 6 guides and I will see you in the next one."
+     ],
+     "record": "Show the player character walking into the sunset in the Leonida Keys.",
+     "at": 173
+    }
+   ],
+   "tips": 6,
+   "words": 404,
+   "minutes": 3.1,
+   "sources": [
+    {
+     "title": "Secrets and Easter Eggs in GTA VI",
+     "url": "https://gta.fandom.com/wiki/Secrets_and_Easter_Eggs_in_GTA_VI"
+    },
+    {
+     "title": "Secrets and Easter Eggs in GTA V",
+     "url": "https://gta.fandom.com/wiki/Secrets_and_Easter_Eggs_in_GTA_V"
+    },
+    {
+     "title": "Secrets",
+     "url": "https://gta.fandom.com/wiki/Secrets"
+    },
+    {
+     "title": "Secrets and Easter Eggs in GTA Online",
+     "url": "https://gta.fandom.com/wiki/Secrets_and_Easter_Eggs_in_GTA_Online"
+    },
+    {
+     "title": "Secrets and Easter Eggs in GTA IV",
+     "url": "https://gta.fandom.com/wiki/Secrets_and_Easter_Eggs_in_GTA_IV"
+    },
+    {
+     "title": "Leonida Keys",
+     "url": "https://gta.fandom.com/wiki/Leonida_Keys"
+    }
+   ],
+   "plan": "hidden things and easter eggs in Leonida"
+  },
+  {
+   "id": "s202612091757",
+   "made": "2026-12-09T17:57:44Z",
+   "game": "GTA 6",
+   "topic": "Best cars and where to find them in GTA 6",
+   "title": "5 BEST Cars You NEED in GTA 6 (Locations)",
+   "thumbnail": {
+    "text": "BEST CARS FOUND",
+    "shot": "The Pegassi Vitello parked in front of a Vice City mansion."
+   },
+   "description": "Stop walking around Vice City until you know how to secure these top-tier vehicles... The ULTIMATE GTA 6 Vehicle Guide (NO SPOILERS). This guide covers the best cars to hunt for and how to register them properly.\n\nTimestamps:\n0:00 Intro\n0:24 Tip #1 - Use the WAiNK app\n0:42 Tip #2 - Avoid police alerts\n1:02 Tip #3 - Find the Vitello\n1:29 Tip #4 - Check villa garages\n1:53 Tip #5 - Get Dante's Vitello\n2:15 Outro",
+   "tags": [
+    "GTA 6",
+    "GTA 6 Cars",
+    "GTA 6 Tips",
+    "Vice City",
+    "GTA 6 Best Vehicles",
+    "GTA 6 Guide",
+    "Pegassi Vitello",
+    "GTA 6 Gameplay",
+    "Leonida",
+    "GTA 6 Secrets",
+    "Vehicle Locations",
+    "GTA 6 Tricks",
+    "WAiNK App",
+    "GTA 6 Supercars",
+    "Grand Theft Auto 6"
+   ],
+   "titles": [
+    "Where to Find the Best Cars in GTA 6",
+    "5 Must-Have Cars in GTA 6 Right Now",
+    "How to Get Top Tier Cars in GTA 6",
+    "GTA 6: Best Vehicles and Where to Find Them",
+    "Don't Miss These 5 Cars in GTA 6",
+    "GTA 6: Finding the Best Supercars Fast",
+    "The Ultimate GTA 6 Car Hunting Guide",
+    "5 Rare Cars You Need in GTA 6",
+    "GTA 6: Vehicle Locations and Tips",
+    "Top 5 Cars to Steal in GTA 6"
+   ],
+   "thumbnails": [
+    {
+     "shot": "The Pegassi Vitello parked in front of a Vice City mansion.",
+     "text": "BEST CARS FOUND",
+     "colors": "Yellow and Blue",
+     "emotion": "Excitement"
+    },
+    {
+     "shot": "Player scanning a stolen car with the WAiNK app.",
+     "text": "STOP WALKING NOW",
+     "colors": "Red and Black",
+     "emotion": "Urgency"
+    },
+    {
+     "shot": "Dante's custom Vitello in a luxury garage.",
+     "text": "SECRET CAR LOCATION",
+     "colors": "Gold and Purple",
+     "emotion": "Curiosity"
+    }
+   ],
+   "hashtags": [
+    "#GTA6",
+    "#GTAVICE",
+    "#GTA6TIPS"
+   ],
+   "shorts": [
+    {
+     "hook": "Stop walking in GTA 6.",
+     "say": [
+      "Stop walking in GTA 6 and start driving the best cars.",
+      "The Pegassi Vitello is the ultimate supercar in Leonida.",
+      "You can find it parked near the Dominion Hotel.",
+      "Check back for more tips on finding rare rides."
+     ],
+     "loop": "Stop walking in GTA 6."
+    },
+    {
+     "hook": "Need a fast car?",
+     "say": [
+      "Need a fast car? Look for the Pegassi Vitello.",
+      "It features incredible speed and iconic scissor doors.",
+      "Search around Vice City's affluent areas to spot one.",
+      "Follow for more GTA 6 vehicle secrets."
+     ],
+     "loop": "Need a fast car?"
+    },
+    {
+     "hook": "Don't ignore your phone.",
+     "say": [
+      "Don't ignore your phone when you steal a car.",
+      "Use the WAiNK app to scan for security trackers.",
+      "Knowing your tracker status saves you from police alerts.",
+      "Subscribe for more GTA 6 survival tips."
+     ],
+     "loop": "Don't ignore your phone."
+    },
+    {
+     "hook": "Find secret cars today.",
+     "say": [
+      "Find secret cars today by visiting Starfish Island.",
+      "Dante's mansion hides a unique custom Pegassi Vitello.",
+      "You will need a key cloner to get inside.",
+      "Watch the full video for more locations."
+     ],
+     "loop": "Find secret cars today."
+    },
+    {
+     "hook": "Avoid the police alert.",
+     "say": [
+      "Avoid the police alert by checking your tracker status.",
+      "Advanced trackers report your location when you stop moving.",
+      "Drive fast to delay the signal until you reach safety.",
+      "Stay tuned for the best car guide."
+     ],
+     "loop": "Avoid the police alert."
+    }
+   ],
+   "parts": [
+    {
+     "kind": "intro",
+     "n": 0,
+     "title": "Stop playing GTA 6",
+     "say": [
+      "Stop playing GTA 6 until you know these car locations.",
+      "Driving the wrong vehicle in Leonida is a massive waste of time.",
+      "I am going through five tips I wish I knew about finding the best rides.",
+      "We start with basic scanning and go all the way to the rarest cars in the state."
+     ],
+     "record": "Show the player character walking on a busy street, then cut to a montage of high-end cars driving past.",
+     "at": 0
+    },
+    {
+     "kind": "tip",
+     "n": 1,
+     "title": "Use the WAiNK app",
+     "say": [
+      "Number one, always use the WAiNK app on your phone.",
+      "Before you steal a car, scan it to check for tracking devices.",
+      "Knowing if a car has an advanced tracker helps you plan your escape route."
+     ],
+     "record": "Show the player pulling out their phone, opening the WAiNK app, and pointing the camera at a parked car.",
+     "at": 24
+    },
+    {
+     "kind": "tip",
+     "n": 2,
+     "title": "Avoid police alerts",
+     "say": [
+      "Now that you can scan cars, tip number two is about avoiding police.",
+      "Advanced trackers trigger alerts to the police when your vehicle stops or slows down.",
+      "If you are in a stolen car, keep your speed up to delay the signal."
+     ],
+     "record": "Show the player driving a stolen car at high speed, then slowing down and showing a police alert icon appear.",
+     "at": 42
+    },
+    {
+     "kind": "tip",
+     "n": 3,
+     "title": "Find the Vitello",
+     "say": [
+      "Speaking of cars, number three is the Pegassi Vitello.",
+      "This supercar is one of the fastest in Vice City and has scissor doors.",
+      "You can find them spawning near the Dominion Hotel or in affluent areas of Leonida.",
+      "The biggest mistake you can make is not subscribing. Nah, I'm kidding - but subscribe anyway, this channel covers everything GTA 6."
+     ],
+     "record": "Show the Vitello driving through Vice Beach, then parked near the Dominion Hotel.",
+     "at": 62
+    },
+    {
+     "kind": "tip",
+     "n": 4,
+     "title": "Check villa garages",
+     "say": [
+      "With your eyes on the Vitello, tip number four is checking residential villas.",
+      "A standard Vitello often spawns in a villa garage off Flamingo Parkway in Waning Sands.",
+      "Checking these private garages is a great way to find high-performance vehicles without searching streets.",
+      "And the next one saves you the most money."
+     ],
+     "record": "Show the player walking up to a villa garage, opening it, and finding the car inside.",
+     "at": 89
+    },
+    {
+     "kind": "tip",
+     "n": 5,
+     "title": "Get Dante's Vitello",
+     "say": [
+      "Finally, number five, the most important tip is grabbing Dante's custom Vitello.",
+      "It is located at a mansion on Starfish Island in the western side of the island.",
+      "You will need a key cloner to access it, but it is worth the effort for the custom finish."
+     ],
+     "record": "Show the player entering Dante's mansion, using the key cloner on the garage door, and revealing the custom car.",
+     "at": 113
+    },
+    {
+     "kind": "outro",
+     "n": 0,
+     "title": "Thanks for watching",
+     "say": [
+      "I hope these tips help you build your perfect garage in Leonida.",
+      "Subscribe for more GTA 6 guides coming your way."
+     ],
+     "record": "Show the player driving away from the mansion in the custom Vitello into the sunset.",
+     "at": 135
+    }
+   ],
+   "tips": 5,
+   "words": 312,
+   "minutes": 2.5,
+   "sources": [
+    {
+     "title": "Vehicles in GTA VI",
+     "url": "https://gta.fandom.com/wiki/Vehicles_in_GTA_VI"
+    },
+    {
+     "title": "Vehicles in GTA VI/table",
+     "url": "https://gta.fandom.com/wiki/Vehicles_in_GTA_VI/table"
+    },
+    {
+     "title": "Vehicles in GTA VI/Sandbox",
+     "url": "https://gta.fandom.com/wiki/Vehicles_in_GTA_VI/Sandbox"
+    },
+    {
+     "title": "Vehicles in GTA VI/images",
+     "url": "https://gta.fandom.com/wiki/Vehicles_in_GTA_VI/images"
+    },
+    {
+     "title": "Vitello",
+     "url": "https://gta.fandom.com/wiki/Vitello"
+    },
+    {
+     "title": "Unnamed GTA VI Ford Mustang-inspired car",
+     "url": "https://gta.fandom.com/wiki/Unnamed_GTA_VI_Ford_Mustang-inspired_car"
+    }
+   ],
+   "plan": "best cars and where to find them"
+  },
+  {
+   "id": "s202612082232",
+   "made": "2026-12-08T22:32:12Z",
+   "game": "GTA 6",
+   "topic": "fastest ways to make money right now",
+   "title": "5 FASTEST Ways To Make MONEY Right Now (GTA 6)",
+   "thumbnail": {
+    "text": "GET RICH FAST",
+    "shot": "Jason Duval holding stacks of cash in front of Brian's Boat Works marina."
+   },
+   "description": "Stop running out of cash in Leonida before starting your next big score...\nThe ULTIMATE GTA 6 Fastest Ways To Make Money Right Now Guide (NO SPOILERS)\nDiscover the five fastest and most reliable methods to maximize your cash in hand and eliminate unnecessary costs.\n\nGTA 6, GTA 6 Money, Make Money Fast GTA 6, Leonida, Brian Heder, GTA 6 Tips\n\nTimestamps:\n0:00 Intro\n0:32 Tip #1 - Master Mission Payouts\n1:11 Tip #2 - Brian Heder Smuggling Runs\n1:43 Tip #3 - Collect Associate Debts\n2:16 Tip #4 - Secure Rent Free Housing\n2:48 Tip #5 - Cut Pay N Spray Expenses\n3:21 Outro",
+   "tags": [
+    "GTA 6",
+    "GTA 6 money guide",
+    "how to make money GTA 6",
+    "fastest way to make money GTA 6",
+    "GTA VI cash guide",
+    "GTA 6 tips and tricks",
+    "GTA 6 beginner guide",
+    "GTA 6 money glitch",
+    "GTA 6 Brian Heder",
+    "Leonida GTA 6",
+    "Vice City GTA 6",
+    "Jason Duval",
+    "Lucia Caminos",
+    "GTA 6 gameplay",
+    "GTA 6 walkthrough"
+   ],
+   "titles": [
+    "5 FASTEST Ways To Make MONEY Right Now (GTA 6)",
+    "How To Make MONEY Fast in GTA 6 (5 Tips)",
+    "5 Best Ways To Get RICH Fast in GTA 6",
+    "Top 5 FAST Cash Methods in GTA 6 Right Now",
+    "5 EASY Ways To Make Quick Money in GTA 6",
+    "How To Get RICH Fast in GTA 6 (5 Best Tips)",
+    "5 FASTEST Money Methods in GTA 6 Right Now",
+    "The 5 BEST Ways To Earn Cash Fast in GTA 6",
+    "Make MONEY Fast in GTA 6 With These 5 Tips",
+    "5 FAST Ways To Build Cash in GTA 6 Right Now"
+   ],
+   "thumbnails": [
+    {
+     "shot": "Jason Duval counting a thick stack of hundred dollar bills beside a smuggling boat in Leonida Keys.",
+     "text": "FAST CASH SECRETS",
+     "colors": "Neon pink and vibrant cyan with high contrast white text",
+     "emotion": "Excitement and intensity"
+    },
+    {
+     "shot": "Lucia Caminos standing outside Brian's Boat Works with the marina water and sunset behind her.",
+     "text": "NEVER GO BROKE",
+     "colors": "Bright golden yellow text over deep tropical sunset orange and navy blue",
+     "emotion": "Confident and urgent"
+    },
+    {
+     "shot": "Close-up of the in-game cash HUD counter rapidly multiplying next to Jason's sports car.",
+     "text": "EASY MILLIONS",
+     "colors": "Electric lime green and pure white against a dark neon Vice City backdrop",
+     "emotion": "Shock and intrigue"
+    }
+   ],
+   "hashtags": [
+    "#GTA6",
+    "#GTAVI",
+    "#GamingTips"
+   ],
+   "shorts": [
+    {
+     "hook": "Stop playing GTA six broke.",
+     "say": [
+      "Main story missions are your most reliable income source across Leonida.",
+      "Completing operations with Jason and Lucia drops direct cash stacks straight into your wallet.",
+      "You never have to guess about payouts when you stick to these verified criminal jobs."
+     ],
+     "loop": "That is why you must..."
+    },
+    {
+     "hook": "Make fast cash with Brian.",
+     "say": [
+      "Head down to Brian's Boat Works and Marina in the Leonida Keys.",
+      "Assisting Brian with drug trafficking water jobs pays out massive paper stacks.",
+      "Team up with Donnie Carter and Cal Hampton to maximize your smuggling run payouts."
+     ],
+     "loop": "So do not hesitate to..."
+    },
+    {
+     "hook": "Collect quick debts in Leonida.",
+     "say": [
+      "Working for Brian Heder unlocks lucrative debt collection jobs across the Keys.",
+      "Track down associates who owe Brian money and collect the payments directly.",
+      "This puts instant cash into your hand without needing expensive upfront gear."
+     ],
+     "loop": "Here is the best way to..."
+    },
+    {
+     "hook": "Never pay rent in Leonida.",
+     "say": [
+      "Buying safehouses will quickly drain your bankroll early in the story.",
+      "Instead, help Brian Heder with his smuggling operations in the Leonida Keys.",
+      "He lets you live rent-free in his properties, saving you thousands of dollars."
+     ],
+     "loop": "Which explains why you should..."
+    },
+    {
+     "hook": "Stop wasting cash at mechanics.",
+     "say": [
+      "Pay 'n' Spray charges you hundreds of dollars for vehicle resprays and repairs.",
+      "Careless driving will completely empty your cash counter before you even reach major missions.",
+      "Protect your vehicle to keep your hard-earned paper bill stacks intact."
+     ],
+     "loop": "To save your cash stack..."
+    }
+   ],
+   "parts": [
+    {
+     "kind": "intro",
+     "n": 0,
+     "title": "Stop Playing Broke",
+     "say": [
+      "Stop playing GTA six until you know these critical cash methods, or you will end up completely broke.",
+      "Cash in hand is everything in Leonida, and running out of money stops your progress dead in its tracks.",
+      "I'm going through five tips I wish I knew before stepping foot onto the sunny streets of Vice City.",
+      "We are covering everything from reliable early mission payouts all the way to massive property cost cuts."
+     ],
+     "record": "Capture Jason Duval walking through neon-lit downtown Vice City at night, showing the HUD cash counter.",
+     "at": 0
+    },
+    {
+     "kind": "tip",
+     "n": 1,
+     "title": "Master Mission Payouts",
+     "say": [
+      "Starting with your foundation, tip number one is prioritizing your main story missions as your most reliable income source.",
+      "Missions across Leonida provide steady cash payouts that build up the currency counter directly on your main screen display.",
+      "Taking on missions with Jason and Lucia ensures you always have thick paper bill stacks ready for essential purchases.",
+      "Every completed mission pushes your criminal empire forward while steadily stacking up your initial bankroll without risky guesswork.",
+      "Mastering these core missions sets you up for private smuggling runs that pay out even bigger stacks."
+     ],
+     "record": "Show Lucia and Jason completing a story mission cutscene and zooming in on the mission cash payout notification.",
+     "at": 32
+    },
+    {
+     "kind": "tip",
+     "n": 2,
+     "title": "Brian Heder Smuggling Runs",
+     "say": [
+      "Now that your mission payouts are rolling in, tip number two is running drug trafficking jobs for Brian Heder.",
+      "Head over to Brian's Boat Works and Marina down in the Leonida Keys to take on high-paying water transport gigs.",
+      "You will team up with pilot Donnie Carter and associate Cal Hampton to haul lucrative cargo through the waterways.",
+      "Stick around, because our fourth tip eliminates one of your biggest recurring living costs completely."
+     ],
+     "record": "Record Jason arriving at Brian's Boat Works and Marina in the Leonida Keys and boarding a smuggling boat.",
+     "at": 71
+    },
+    {
+     "kind": "tip",
+     "n": 3,
+     "title": "Collect Associate Debts",
+     "say": [
+      "Building on those smuggling runs, tip number three is collecting cash owed by Brian's associates across the Keys.",
+      "The biggest mistake you can make is not subscribing. Nah, I'm kidding, but definitely subscribe for everything GTA six.",
+      "Tracking down delinquent associates brings in direct cash payments that go straight into your character's active on-screen wallet.",
+      "Jason grew up around con artists, making these debt collection runs an easy way to score fast paper bills."
+     ],
+     "record": "Capture Jason confronting an associate in Kelly County and picking up a dropped stack of cash bills.",
+     "at": 103
+    },
+    {
+     "kind": "tip",
+     "n": 4,
+     "title": "Secure Rent Free Housing",
+     "say": [
+      "Once that collected cash is in your hands, tip number four saves your wallet through rent-free safehouse living.",
+      "In exchange for assisting Brian Heder with his operations, you get to live rent-free in one of his properties.",
+      "Cutting out safehouse property costs lets you preserve every single dollar bill you earn from your criminal operations.",
+      "Pay close attention now, because our final tip saves you the most money out of anything in the game."
+     ],
+     "record": "Show Jason walking inside Brian Heder's safehouse property in the Keys, displaying zero rent deducted on screen.",
+     "at": 136
+    },
+    {
+     "kind": "tip",
+     "n": 5,
+     "title": "Cut Pay N Spray Expenses",
+     "say": [
+      "Speaking of keeping your hard-earned stacks safe, tip number five is the absolute most important one on this list.",
+      "Visiting Pay 'n' Spray for vehicle repairs and resprays will constantly drain hundreds of dollars from your cash balance.",
+      "Drive carefully to avoid destroying your vehicles so you are not forced to waste funds on constant mechanic repairs.",
+      "Preserving your cash on health, armor, and vehicle maintenance keeps your pockets loaded for when you truly need them."
+     ],
+     "record": "Drive a damaged vehicle past a Pay 'n' Spray garage while zooming in on the player's saved cash wallet.",
+     "at": 168
+    },
+    {
+     "kind": "outro",
+     "n": 0,
+     "title": "Final Thoughts",
+     "say": [
+      "Thank you so much for hanging out with me and watching this guide today, it really means the world.",
+      "Hit that subscribe button right now for more daily GTA six tips, strategies, and full walkthroughs."
+     ],
+     "record": "Pan across the Vice City beach sunset with Jason and Lucia standing together beside a sports car.",
+     "at": 201
+    }
+   ],
+   "tips": 5,
+   "words": 497,
+   "minutes": 3.7,
+   "sources": [
+    {
+     "title": "Money",
+     "url": "https://gta.fandom.com/wiki/Money"
+    },
+    {
+     "title": "Main Page",
+     "url": "https://gta.fandom.com/wiki/Main_Page"
+    },
+    {
+     "title": "Grand Theft Auto VI",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI"
+    },
+    {
+     "title": "Robberies",
+     "url": "https://gta.fandom.com/wiki/Robberies"
+    }
+   ],
+   "plan": "fastest ways to make money right now"
+  },
+  {
+   "id": "s202612061926",
+   "made": "2026-12-06T19:26:18Z",
+   "game": "GTA 6",
+   "topic": "Mastering Gameplay Mechanics",
+   "title": "7 GTA 7 TIPS You Need To Know (GTA 6)",
+   "thumbnail": {
+    "text": "STOP PLAYING WRONG",
+    "shot": "Lucia standing in the middle of a busy Vice City street with the HUD visible."
+   },
+   "description": "Stop playing until you master these essential Leonida survival mechanics...\n\nTimestamps:\n0:00 Intro\n0:24 Tip #1 - Master The Focus\n0:45 Tip #2 - Tracking The Police\n1:08 Tip #3 - Target Weak Points\n1:30 Tip #4 - Boost Your Focus\n1:56 Tip #5 - Switching Is Key\n2:18 Tip #6 - Vehicle Component Shots\n2:39 Tip #7 - The Most Important Tip\n3:02 Outro",
+   "tags": [
+    "GTA 6",
+    "GTA 6 Tips",
+    "Grand Theft Auto VI",
+    "Leonida",
+    "Gameplay Guide",
+    "Rockstar Games"
+   ],
+   "parts": [
+    {
+     "kind": "intro",
+     "n": 0,
+     "title": "Stop Playing Now",
+     "say": [
+      "Stop playing GTA 6 until you know these essential mechanics.",
+      "You are likely missing out on features that make survival in Leonida much easier.",
+      "I am going through seven tips I truly wish I knew before starting.",
+      "We go from simple quality of life tricks all the way to the most important combat secret."
+     ],
+     "record": "Cinematic shots of Vice City streets transitioning to a close-up of Jason and Lucia.",
+     "at": 0
+    },
+    {
+     "kind": "tip",
+     "n": 1,
+     "title": "Master The Focus",
+     "say": [
+      "Tip number one is mastering the Focus mechanic.",
+      "This allows you to slow down time to identify threats or loot.",
+      "Use it outside of combat to highlight objects of interest and valuables.",
+      "It is your best tool for scanning the environment for hidden items."
+     ],
+     "record": "Show the player activating Focus mode to highlight loot items in an apartment.",
+     "at": 24
+    },
+    {
+     "kind": "tip",
+     "n": 2,
+     "title": "Tracking The Police",
+     "say": [
+      "Now that your loot is safe, tip number two is tracking police.",
+      "In GTA 6, police units do not automatically appear on your mini-map.",
+      "You must use the Focus ability during pursuits to highlight nearby officers.",
+      "This makes evading them much more manageable when you have a wanted level."
+     ],
+     "record": "Show a police pursuit where the player activates Focus to see police markers.",
+     "at": 45
+    },
+    {
+     "kind": "tip",
+     "n": 3,
+     "title": "Target Weak Points",
+     "say": [
+      "Speaking of combat, number three is using Focus for lethal shots.",
+      "When you are in a firefight, Focus highlights vulnerable areas on enemies.",
+      "Red indicators mark lethal targets, while yellow zones allow non-lethal incapacitation.",
+      "It is the perfect way to handle difficult encounters without wasting ammo."
+     ],
+     "record": "Show combat footage with red and yellow highlights on enemies.",
+     "at": 68
+    },
+    {
+     "kind": "tip",
+     "n": 4,
+     "title": "Boost Your Focus",
+     "say": [
+      "Tip number four is keeping your Focus meter topped off.",
+      "The biggest mistake you can make is not subscribing. Nah, I'm kidding - but subscribe anyway, this channel covers everything GTA 6.",
+      "You can consume healthy items like smoothies to boost your Focus levels.",
+      "Always carry some with you to ensure you can slow time when needed."
+     ],
+     "record": "Show the character menu and the player consuming a smoothie.",
+     "at": 90
+    },
+    {
+     "kind": "tip",
+     "n": 5,
+     "title": "Switching Is Key",
+     "say": [
+      "Now that you have your energy up, tip number five is character switching.",
+      "You can seamlessly switch between Jason and Lucia during gameplay.",
+      "Use this to your advantage during missions to handle different combat situations.",
+      "Each protagonist offers unique perspectives and can help you navigate dangerous territory."
+     ],
+     "record": "Show the character wheel being used to switch between Jason and Lucia.",
+     "at": 116
+    },
+    {
+     "kind": "tip",
+     "n": 6,
+     "title": "Vehicle Component Shots",
+     "say": [
+      "Since you are switching characters, tip number six involves vehicle combat.",
+      "When aiming at cars, Focus highlights specific vehicle components.",
+      "Targeting these parts is much more effective than just shooting the body.",
+      "It is a vital trick for stopping chases or disabling enemy vehicles quickly."
+     ],
+     "record": "Show the player shooting a vehicle engine or tire using Focus.",
+     "at": 138
+    },
+    {
+     "kind": "tip",
+     "n": 7,
+     "title": "The Most Important Tip",
+     "say": [
+      "Finally, tip number seven is the most important secret of all.",
+      "You can use Focus to gain extra reaction time while driving.",
+      "Unlike older games, this does not boost handling, but it helps you navigate.",
+      "Mastering this reaction time is the difference between life and death in Leonida."
+     ],
+     "record": "Show the player driving fast through traffic and slowing time to avoid a crash.",
+     "at": 159
+    },
+    {
+     "kind": "outro",
+     "n": 0,
+     "title": "Subscribe For More",
+     "say": [
+      "These tips will definitely change how you play in Leonida.",
+      "Stay tuned for more guides and subscribe for all the latest GTA 6 updates."
+     ],
+     "record": "Lucia walking away into the sunset in Vice City.",
+     "at": 182
+    }
+   ],
+   "tips": 7,
+   "words": 414,
+   "minutes": 3.3,
+   "sources": [
+    {
+     "title": "Grand Theft Auto VI",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI"
+    },
+    {
+     "title": "Grand Theft Auto VI: An Extended Look",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI%3A_An_Extended_Look"
+    },
+    {
+     "title": "Grand Theft Auto VI/Leaks",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI/Leaks"
+    },
+    {
+     "title": "Grand Theft Auto VI/Trailers",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI/Trailers"
+    },
+    {
+     "title": "Focus in Grand Theft Auto VI",
+     "url": "https://gta.fandom.com/wiki/Focus_in_Grand_Theft_Auto_VI"
+    },
+    {
+     "title": "Grand Theft Auto",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto"
+    }
+   ]
+  },
+  {
+   "id": "s202612051926",
+   "made": "2026-12-05T19:26:27Z",
+   "game": "GTA 6",
+   "topic": "Essential Gameplay Mechanics for GTA 6",
+   "title": "STOP Playing GTA 6 Until You Know These 5 TIPS",
+   "thumbnail": {
+    "text": "DO NOT START YET",
+    "shot": "Close up of the protagonist activating the Focus mode mechanic with color-coded enemy indicators visible."
+   },
+   "description": "Stop playing GTA 6 until you know these essential gameplay secrets... The ULTIMATE GTA 6 Gameplay Guide (NO SPOILERS). This video covers five critical mechanics you need to master immediately.\n\nTimestamps:\n0:00 Intro\n0:28 Tip #1 - Mastering the Focus Mechanic\n0:49 Tip #2 - Color-Coded Combat Targets\n1:13 Tip #3 - Boosting Your Focus Stats\n1:40 Tip #4 - Switching Between Protagonists\n2:03 Tip #5 - The Ultimate Survival Trick\n2:28 Outro",
+   "tags": [
+    "GTA 6",
+    "Grand Theft Auto VI",
+    "GTA 6 Tips",
+    "GTA 6 Guide",
+    "Lucia and Jason",
+    "Leonida"
+   ],
+   "parts": [
+    {
+     "kind": "intro",
+     "n": 0,
+     "title": "Essential Gameplay Tips",
+     "say": [
+      "Stop playing GTA 6 until you know these essential mechanics.",
+      "If you jump straight into the streets of Leonida without this knowledge, you are going to struggle.",
+      "I am going through five tips I wish I knew before I started my first mission.",
+      "We are going from some basic survival tricks all the way to the most important combat secret in the entire game."
+     ],
+     "record": "Gameplay of Jason and Lucia walking through a busy Vice City street, transitioning to a cinematic shot of the Leonida skyline.",
+     "at": 0
+    },
+    {
+     "kind": "tip",
+     "n": 1,
+     "title": "Mastering the Focus Mechanic",
+     "say": [
+      "Tip number one is mastering the Focus mechanic.",
+      "This is your biggest tool for survival in Leonida.",
+      "Activate it to slow down time during combat or while driving to spot police.",
+      "It is the only way to see officers on your map during a pursuit."
+     ],
+     "record": "Show the player activating Focus mode while in a car chase to highlight police units.",
+     "at": 28
+    },
+    {
+     "kind": "tip",
+     "n": 2,
+     "title": "Color-Coded Combat Targets",
+     "say": [
+      "Now that you can track the cops, tip number two is understanding combat highlights.",
+      "When you use Focus in a fight, enemies show up with color-coded indicators.",
+      "Red highlights mark lethal targets, while yellow highlights mark non-lethal zones.",
+      "Aim for the yellow zones if you want to incapacitate enemies without killing them."
+     ],
+     "record": "Show a combat encounter where the player switches between targeting red and yellow highlighted areas on NPCs.",
+     "at": 49
+    },
+    {
+     "kind": "tip",
+     "n": 3,
+     "title": "Boosting Your Focus Stats",
+     "say": [
+      "Speaking of combat, number three is how to keep your Focus meter full.",
+      "The biggest mistake you can make is not subscribing. Nah, I'm kidding - but subscribe anyway, this channel covers everything GTA 6.",
+      "You can actually drink healthy consumables like smoothies to boost your Focus levels.",
+      "Always keep some on you before heading into a dangerous mission."
+     ],
+     "record": "Show the player character consuming a smoothie from a menu or during gameplay to see the Focus bar increase.",
+     "at": 73
+    },
+    {
+     "kind": "tip",
+     "n": 4,
+     "title": "Switching Between Protagonists",
+     "say": [
+      "Now that your Focus is maxed out, tip number four is utilizing the character switch.",
+      "You can seamlessly switch between Jason and Lucia during gameplay.",
+      "Use this to your advantage when you are separated during high-stakes missions.",
+      "It is a game-changer for handling different combat scenarios on the fly."
+     ],
+     "record": "Show a quick transition between Jason and Lucia while in the middle of a mission sequence.",
+     "at": 100
+    },
+    {
+     "kind": "tip",
+     "n": 5,
+     "title": "The Ultimate Survival Trick",
+     "say": [
+      "Finally, the most important tip of all is using Focus to scan the environment.",
+      "Outside of combat, use it to scan for valuables, interactive objects, and hidden threats.",
+      "Think of it like the Eagle Eye mechanic from Red Dead Redemption two.",
+      "It will reveal items you would otherwise walk right past in this massive world."
+     ],
+     "record": "Show the player walking through an alleyway and using Focus to highlight hidden loot and interactive objects.",
+     "at": 123
+    },
+    {
+     "kind": "outro",
+     "n": 0,
+     "title": "Thanks for watching",
+     "say": [
+      "Those are the five things you need to master to survive in Leonida.",
+      "Go test these out and let me know which one helped you the most.",
+      "Subscribe for more essential GTA 6 guides."
+     ],
+     "record": "Cinematic shot of Jason and Lucia driving into the sunset in Vice City.",
+     "at": 148
+    }
+   ],
+   "tips": 5,
+   "words": 358,
+   "minutes": 2.8,
+   "sources": [
+    {
+     "title": "Grand Theft Auto VI: An Extended Look",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI%3A_An_Extended_Look"
+    },
+    {
+     "title": "Grand Theft Auto VI",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI"
+    },
+    {
+     "title": "Grand Theft Auto VI/Leaks",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI/Leaks"
+    },
+    {
+     "title": "Grand Theft Auto VI/Trailers",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI/Trailers"
+    },
+    {
+     "title": "Grand Theft Auto",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto"
+    },
+    {
+     "title": "Focus in Grand Theft Auto VI",
+     "url": "https://gta.fandom.com/wiki/Focus_in_Grand_Theft_Auto_VI"
+    }
+   ]
+  },
+  {
+   "id": "s202612041949",
+   "made": "2026-12-04T19:49:27Z",
+   "game": "GTA 6",
+   "topic": "Mastering the Focus Mechanic",
+   "title": "7 Things You MUST Know About GTA 6 Focus",
+   "thumbnail": {
+    "text": "STOP PLAYING WRONG",
+    "shot": "Close-up of Jason or Lucia activating Focus with the screen desaturated and enemies highlighted."
+   },
+   "description": "Stop playing GTA 6 until you know these crucial mechanics... The ULTIMATE GTA 6 Focus Guide (NO SPOILERS). This guide covers essential gameplay tricks.\n\nTimestamps:\n0:00 Intro\n0:23 Tip #1 - The Focus Mechanic\n0:41 Tip #2 - Tracking the Police\n1:00 Tip #3 - Color-Coded Combat\n1:17 Tip #4 - Boosting Your Focus\n1:39 Tip #5 - Spotting Hidden Loot\n1:59 Tip #6 - Driving With Precision\n2:18 Tip #7 - The Most Important Tip\n2:38 Outro",
+   "tags": [
+    "GTA 6",
+    "GTA VI",
+    "Grand Theft Auto 6",
+    "GTA 6 Tips",
+    "GTA 6 Gameplay",
+    "GTA 6 Guide"
+   ],
+   "parts": [
+    {
+     "kind": "intro",
+     "n": 0,
+     "title": "Stop playing right now",
+     "say": [
+      "Stop playing GTA 6 until you know these seven critical tips.",
+      "Your survival in Leonida depends on mastering mechanics the game barely explains.",
+      "I am going through seven tips I wish I knew from day one.",
+      "We are starting with basic survival all the way to the most important combat secret."
+     ],
+     "record": "Show the player character standing still in a busy Vice City street then look at the map.",
+     "at": 0
+    },
+    {
+     "kind": "tip",
+     "n": 1,
+     "title": "The Focus Mechanic",
+     "say": [
+      "First, you need to understand the Focus mechanic.",
+      "It slows down time to help you line up shots or find objectives.",
+      "Think of it like Eagle Eye from Red Dead Redemption two, but for modern combat."
+     ],
+     "record": "Activate the Focus ability while aiming at a distant target to show the slow-motion effect.",
+     "at": 23
+    },
+    {
+     "kind": "tip",
+     "n": 2,
+     "title": "Tracking the Police",
+     "say": [
+      "Now that you can slow time, tip number two is about escaping the cops.",
+      "Police do not appear on your minimap automatically during a pursuit.",
+      "You must activate Focus to highlight nearby officers so you can track and evade them."
+     ],
+     "record": "Trigger a wanted level and show the minimap empty, then activate Focus to reveal the police icons.",
+     "at": 41
+    },
+    {
+     "kind": "tip",
+     "n": 3,
+     "title": "Color-Coded Combat",
+     "say": [
+      "Speaking of combat, number three is using color-coded indicators.",
+      "When in Focus mode, enemies are highlighted in different colors.",
+      "Red marks lethal targets, while yellow highlights non-lethal zones to incapacitate enemies without killing them."
+     ],
+     "record": "Aim at an enemy during a shootout while in Focus mode to show the red and yellow highlights.",
+     "at": 60
+    },
+    {
+     "kind": "tip",
+     "n": 4,
+     "title": "Boosting Your Focus",
+     "say": [
+      "The biggest mistake you can make is not subscribing. Nah, I'm kidding - but subscribe anyway, this channel covers everything GTA 6.",
+      "Tip number four is keeping your Focus bar full.",
+      "You can drink healthy consumables like smoothies to boost your Focus levels alongside your stamina."
+     ],
+     "record": "Open the inventory menu, select a smoothie, and watch the Focus bar fill up.",
+     "at": 77
+    },
+    {
+     "kind": "tip",
+     "n": 5,
+     "title": "Spotting Hidden Loot",
+     "say": [
+      "Since your bar is full, tip number five is using Focus outside of fights.",
+      "Use it to scan your environment to spot interactive objects, loot, and other valuables.",
+      "It makes finding hidden items in dense areas like Vice City much easier."
+     ],
+     "record": "Walk through a cluttered apartment and activate Focus to see loot items glow or highlight.",
+     "at": 99
+    },
+    {
+     "kind": "tip",
+     "n": 6,
+     "title": "Driving With Precision",
+     "say": [
+      "Now that you have the loot, tip number six is using Focus while driving.",
+      "It gives you extra reaction time during high-speed pursuits without changing your vehicle handling.",
+      "It is perfect for navigating tight turns in the Leonida Keys."
+     ],
+     "record": "Drive a fast car through a narrow turn and trigger Focus to show the slowed-down movement.",
+     "at": 119
+    },
+    {
+     "kind": "tip",
+     "n": 7,
+     "title": "The Most Important Tip",
+     "say": [
+      "Finally, for the most important tip, remember that both Jason and Lucia have Focus.",
+      "Unlike GTA five, you do not need to choose a character for special abilities.",
+      "Switch between them seamlessly and use their shared Focus to control every high-stakes situation."
+     ],
+     "record": "Perform a character switch during a shootout and immediately activate Focus with the second character.",
+     "at": 138
+    },
+    {
+     "kind": "outro",
+     "n": 0,
+     "title": "Thanks for watching",
+     "say": [
+      "Master these mechanics and you will dominate the streets of Vice City.",
+      "Subscribe for more GTA 6 tips and tricks."
+     ],
+     "record": "Show the character walking into the sunset in Vice City.",
+     "at": 158
+    }
+   ],
+   "tips": 7,
+   "words": 349,
+   "minutes": 2.8,
+   "sources": [
+    {
+     "title": "Grand Theft Auto VI",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI"
+    },
+    {
+     "title": "Grand Theft Auto VI: An Extended Look",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI%3A_An_Extended_Look"
+    },
+    {
+     "title": "Grand Theft Auto VI/Leaks",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI/Leaks"
+    },
+    {
+     "title": "Grand Theft Auto VI/Trailers",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI/Trailers"
+    },
+    {
+     "title": "Focus in Grand Theft Auto VI",
+     "url": "https://gta.fandom.com/wiki/Focus_in_Grand_Theft_Auto_VI"
+    },
+    {
+     "title": "Grand Theft Auto",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto"
+    }
+   ]
+  },
+  {
+   "id": "s202612020912",
+   "made": "2026-12-02T09:12:18Z",
+   "game": "GTA 6",
+   "topic": "Essential Survival and Focus Mechanics",
+   "title": "7 Things I Wish I Knew EARLIER in GTA 6",
+   "thumbnail": {
+    "text": "STOP! WATCH THIS",
+    "shot": "Lucia and Jason back-to-back during a high-speed police pursuit in Vice City."
+   },
+   "description": "Don't get busted in Leonida just because you didn't check your settings...\n\nThe ULTIMATE GTA 6 Gameplay Guide (NO SPOILERS)\nLearn how to master the new Focus system and escape the police effectively.\n\nTimestamps:\n0:00 Intro\n0:25 Tip #1 - TRACKING THE LAW\n0:51 Tip #2 - MASTER YOUR FOCUS\n1:20 Tip #3 - DRINK FOR POWER\n1:47 Tip #4 - SCAN THE ROOM\n2:16 Tip #5 - SEAMLESS SWAPPING\n2:45 Tip #6 - SWAMP SURVIVAL\n3:14 Tip #7 - THE AC ESCAPE\n3:43 Outro",
+   "tags": [
+    "GTA 6",
+    "GTA VI Tips",
+    "GTA 6 Gameplay",
+    "Leonida",
+    "Vice City",
+    "Rockstar Games"
+   ],
+   "parts": [
+    {
+     "kind": "intro",
+     "n": 0,
+     "title": "STOP PLAYING NOW",
+     "say": [
+      "Stop playing GTA six until you know these.",
+      "If you're struggling with the new police or missing out on easy cash, you're doing it wrong.",
+      "I'm going through seven tips I wish I knew before I started.",
+      "This covers everything from basic survival all the way to a hidden escape mechanic that will save your life."
+     ],
+     "record": "Show a montage of Jason and Lucia in a shootout and driving through neon-soaked Vice City streets.",
+     "at": 0
+    },
+    {
+     "kind": "tip",
+     "n": 1,
+     "title": "TRACKING THE LAW",
+     "say": [
+      "Starting with the biggest change, number one is how you handle the law.",
+      "In this game, police do not automatically show up on your minimap during a chase.",
+      "You have to activate your Focus ability to highlight their positions through walls and traffic.",
+      "If you don't do this, you'll drive straight into a roadblock every single time."
+     ],
+     "record": "Show gameplay of a police pursuit where the minimap is empty, then activate Focus to see blue highlights of cop cars.",
+     "at": 25
+    },
+    {
+     "kind": "tip",
+     "n": 2,
+     "title": "MASTER YOUR FOCUS",
+     "say": [
+      "Now that you can actually see the cops, tip number two is mastering the color codes in combat.",
+      "When you aim and use Focus, the game highlights enemies in red and yellow.",
+      "Red marks are for lethal shots, but yellow highlights allow you to incapacitate enemies without killing them.",
+      "You can even use this to target specific vehicle components like tires or engines during a chase."
+     ],
+     "record": "Show Jason aiming in slow-motion Focus mode, highlighting an enemy with red and yellow zones.",
+     "at": 51
+    },
+    {
+     "kind": "tip",
+     "n": 3,
+     "title": "DRINK FOR POWER",
+     "say": [
+      "Since you need to keep that bar full, number three is about your consumables.",
+      "Don't just ignore the shops because you can buy healthy smoothies to boost your Focus and stamina.",
+      "These aren't just for health, they're essential for keeping your special abilities active during long shootouts.",
+      "Keep a few in your inventory before heading into a big mission."
+     ],
+     "record": "Capture Jason walking into a store and purchasing a smoothie, then show the Focus bar increasing.",
+     "at": 80
+    },
+    {
+     "kind": "tip",
+     "n": 4,
+     "title": "SCAN THE ROOM",
+     "say": [
+      "Speaking of staying healthy, tip number four is using Focus for more than just fighting.",
+      "The biggest mistake you can make is not subscribing. Nah, I'm kidding - but subscribe anyway, this channel covers everything GTA six.",
+      "When you're not aiming, Focus acts like a scanner for the environment.",
+      "It highlights interactive objects, valuables, and threats so you never leave money behind in a room."
+     ],
+     "record": "Show Lucia walking through an interior and using Focus to highlight a stack of cash or a lootable object.",
+     "at": 107
+    },
+    {
+     "kind": "tip",
+     "n": 5,
+     "title": "SEAMLESS SWAPPING",
+     "say": [
+      "Once you've grabbed all the gear, number five is the seamless protagonist swap.",
+      "You can switch between Jason and Lucia instantly during most gameplay sequences to get a better angle.",
+      "If Jason is pinned down, swap to Lucia to flank the attackers or use her specific weapons.",
+      "It's much faster than it was in the last game so use it constantly to stay alive."
+     ],
+     "record": "Show a combat sequence where the player swaps from Jason on the ground to Lucia on a balcony instantly.",
+     "at": 136
+    },
+    {
+     "kind": "tip",
+     "n": 6,
+     "title": "SWAMP SURVIVAL",
+     "say": [
+      "After you swap characters, tip number six is using the right transport for the terrain.",
+      "Leonida is massive and full of swamps, so you need to find an airboat for the Grassrivers area.",
+      "These are way faster than trying to drive a regular car through the mud and water.",
+      "You can also go scuba diving or kayaking if you want to find hidden spots off the coast."
+     ],
+     "record": "Capture an airboat speeding through the Grassrivers, passing a group of flamingos.",
+     "at": 165
+    },
+    {
+     "kind": "tip",
+     "n": 7,
+     "title": "THE AC ESCAPE",
+     "say": [
+      "While you're exploring Leonida, number seven is the most important trick for escaping tight spots.",
+      "If you're trapped in a building during a raid, look for an air conditioning unit near a window.",
+      "Lucia can actually kick the unit out to create an instant exit path.",
+      "This is a specific mechanic that can get you out of a shootout when the doors are blocked."
+     ],
+     "record": "Show Lucia in an apartment, kicking an AC unit out of a window and climbing through to escape.",
+     "at": 194
+    },
+    {
+     "kind": "outro",
+     "n": 0,
+     "title": "SUBSCRIBE FOR MORE",
+     "say": [
+      "Thanks for watching and I hope these tips help you run Vice City.",
+      "Subscribe for more guides just like this one."
+     ],
+     "record": "Show the GTA 6 logo over a sunset shot of the Vice City skyline.",
+     "at": 223
+    }
+   ],
+   "tips": 7,
+   "words": 519,
+   "minutes": 3.9,
+   "sources": [
+    {
+     "title": "Grand Theft Auto VI",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI"
+    },
+    {
+     "title": "Grand Theft Auto VI: An Extended Look",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI%3A_An_Extended_Look"
+    },
+    {
+     "title": "Grand Theft Auto VI/Leaks",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI/Leaks"
+    },
+    {
+     "title": "Grand Theft Auto VI/Trailers",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI/Trailers"
+    },
+    {
+     "title": "Focus in Grand Theft Auto VI",
+     "url": "https://gta.fandom.com/wiki/Focus_in_Grand_Theft_Auto_VI"
+    },
+    {
+     "title": "Grand Theft Auto",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto"
+    }
+   ]
+  },
+  {
+   "id": "s202612010012",
+   "made": "2026-12-01T00:12:21Z",
+   "game": "GTA 6",
+   "topic": "Essential Gameplay Mechanics and Combat Tips",
+   "title": "7 GTA 7 Tips You MUST Know Before Playing (GTA 6)",
+   "thumbnail": {
+    "text": "STOP PLAYING NOW",
+    "shot": "Close-up of Jason using Focus mode to highlight a police officer during a high-speed chase."
+   },
+   "description": "Do not start your next mission until you watch this... The ULTIMATE GTA 6 Mechanics Guide (NO SPOILERS). Essential tips for mastering Leonida.\n\nTimestamps:\n0:00 Intro\n0:22 Tip #1 - Use Your Smartphone Radio\n0:44 Tip #2 - Master the Focus Mechanic\n1:05 Tip #3 - Track Police with Focus\n1:25 Tip #4 - Boost Focus with Smoothies\n1:51 Tip #5 - Use Color-Coded Combat\n2:12 Tip #6 - Switch Protagonists Seamlessly\n2:33 Tip #7 - The Ultimate Combat Tip\n2:52 Outro",
+   "tags": [
+    "GTA 6",
+    "GTA 6 Tips",
+    "GTA 6 Gameplay",
+    "Leonida",
+    "Jason and Lucia",
+    "GTA VI Guide"
+   ],
+   "parts": [
+    {
+     "kind": "intro",
+     "n": 0,
+     "title": "Stop Before You Play",
+     "say": [
+      "Stop playing GTA 6 until you know these essential tips.",
+      "The mechanics in Leonida are a huge evolution from previous games.",
+      "I am going through seven tips I wish I knew when I started.",
+      "We are starting with basic survival all the way to the most important combat secret."
+     ],
+     "record": "Montage of Jason and Lucia walking through Vice City, then a quick cut to a cinematic shot of the Leonida skyline.",
+     "at": 0
+    },
+    {
+     "kind": "tip",
+     "n": 1,
+     "title": "Use Your Smartphone Radio",
+     "say": [
+      "Tip number one is a total game changer for immersion.",
+      "For the first time in the series, you can listen to music while walking.",
+      "Just use the headphones or earbuds connected to your smartphone.",
+      "You no longer need to be inside a vehicle to enjoy the radio."
+     ],
+     "record": "Show the player character walking down a street, opening the phone menu, and selecting a radio station.",
+     "at": 22
+    },
+    {
+     "kind": "tip",
+     "n": 2,
+     "title": "Master the Focus Mechanic",
+     "say": [
+      "Now that your music is playing, tip number two is mastering Focus.",
+      "This mechanic slows down time for both Jason and Lucia.",
+      "Use it to highlight loot, interactive objects, and potential threats.",
+      "Think of it like Eagle Eye from Red Dead Redemption two."
+     ],
+     "record": "Activate Focus mode in an alleyway to highlight glowing loot items and nearby NPCs.",
+     "at": 44
+    },
+    {
+     "kind": "tip",
+     "n": 3,
+     "title": "Track Police with Focus",
+     "say": [
+      "Speaking of Focus, number three is how to survive police pursuits.",
+      "Police do not automatically show up on your minimap anymore.",
+      "You must activate Focus to highlight nearby officers during a chase.",
+      "This is the only way to effectively track and evade them."
+     ],
+     "record": "Engage in a wanted level chase and activate Focus to show the glowing police markers on screen.",
+     "at": 65
+    },
+    {
+     "kind": "tip",
+     "n": 4,
+     "title": "Boost Focus with Smoothies",
+     "say": [
+      "Since Focus is vital, tip number four is keeping your attributes up.",
+      "The biggest mistake you can make is not subscribing. Nah, I'm kidding - but subscribe anyway, this channel covers everything GTA 6.",
+      "Drink healthy consumables like smoothies to boost your Focus meter.",
+      "These drinks also help improve your overall stamina during long missions."
+     ],
+     "record": "Show Jason or Lucia consuming a smoothie from a store menu to refill the Focus bar.",
+     "at": 85
+    },
+    {
+     "kind": "tip",
+     "n": 5,
+     "title": "Use Color-Coded Combat",
+     "say": [
+      "Now that your stamina is high, tip number five is combat precision.",
+      "When in Focus mode, aim at enemies to see color-coded indicators.",
+      "Red highlights mark lethal targets you need to take down.",
+      "Yellow highlights mark non-lethal zones if you want to incapacitate enemies."
+     ],
+     "record": "Aim a weapon at an enemy in Focus mode, clearly showing the red and yellow hit markers.",
+     "at": 111
+    },
+    {
+     "kind": "tip",
+     "n": 6,
+     "title": "Switch Protagonists Seamlessly",
+     "say": [
+      "Building on combat, tip number six is your character switching.",
+      "You can switch between Jason and Lucia seamlessly during gameplay.",
+      "Use this to get out of bad spots or cover different angles.",
+      "It is the fastest way to adapt when a fight goes south."
+     ],
+     "record": "Show a quick transition switch between Jason and Lucia during an active shootout.",
+     "at": 132
+    },
+    {
+     "kind": "tip",
+     "n": 7,
+     "title": "The Ultimate Combat Tip",
+     "say": [
+      "Finally, tip number seven, which is the most important one.",
+      "Always use Focus to check vehicle components for weak points.",
+      "You can target specific parts of cars to disable them quickly.",
+      "This is essential for stopping targets during high-speed vehicle chases."
+     ],
+     "record": "Aim at a fleeing car's engine or tires while in Focus mode to highlight the weak point.",
+     "at": 153
+    },
+    {
+     "kind": "outro",
+     "n": 0,
+     "title": "Good Luck in Leonida",
+     "say": [
+      "These tips will help you survive the streets of Leonida.",
+      "Subscribe for more guides as we uncover every secret in GTA 6."
+     ],
+     "record": "A beautiful sunset shot over Vice City with the protagonists walking toward the horizon.",
+     "at": 172
+    }
+   ],
+   "tips": 7,
+   "words": 388,
+   "minutes": 3.1,
+   "sources": [
+    {
+     "title": "Grand Theft Auto VI: An Extended Look",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI%3A_An_Extended_Look"
+    },
+    {
+     "title": "Grand Theft Auto VI",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI"
+    },
+    {
+     "title": "Grand Theft Auto VI/Leaks",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI/Leaks"
+    },
+    {
+     "title": "Grand Theft Auto VI/Trailers",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI/Trailers"
+    },
+    {
+     "title": "Radio Stations in GTA VI",
+     "url": "https://gta.fandom.com/wiki/Radio_Stations_in_GTA_VI"
+    },
+    {
+     "title": "Focus in Grand Theft Auto VI",
+     "url": "https://gta.fandom.com/wiki/Focus_in_Grand_Theft_Auto_VI"
+    }
+   ]
+  },
+  {
+   "id": "s202611292114",
+   "made": "2026-11-29T21:14:01Z",
+   "game": "GTA 6",
+   "topic": "money",
+   "title": "7 Ways to Get RICH Fast in GTA 6 (GTA 6)",
+   "thumbnail": {
+    "text": "GET RICH FAST",
+    "shot": "Jason or Lucia standing in front of an ATM with the BuckMe interface visible on their phone screen."
+   },
+   "description": "Stop playing GTA 6 until you know these money secrets...\n\nTimestamps:\n0:00 Intro\n0:24 Tip #1 - Use BuckMe App\n0:45 Tip #2 - Joint Savings Account\n1:08 Tip #3 - Complete Story Missions\n1:32 Tip #4 - Work for Brian\n1:55 Tip #5 - The Biggest Mistake\n2:21 Tip #6 - Avoid Being Broke\n2:45 Tip #7 - Most Important Tip\n3:09 Outro",
+   "tags": [
+    "GTA 6",
+    "GTA 6 Money",
+    "GTA 6 Tips",
+    "Lucia",
+    "Jason",
+    "Leonida"
+   ],
+   "parts": [
+    {
+     "kind": "intro",
+     "n": 0,
+     "title": "Stop Playing Now",
+     "say": [
+      "Stop playing GTA 6 until you know these crucial money secrets.",
+      "Making cash in Leonida is harder than you think if you ignore the mechanics.",
+      "I am going through seven tips I wish I knew when I started.",
+      "We go from simple banking tricks all the way to the biggest payout secrets."
+     ],
+     "record": "Close-up of the protagonist looking at their phone, then panning out to the sprawling city of Vice City.",
+     "at": 0
+    },
+    {
+     "kind": "tip",
+     "n": 1,
+     "title": "Use BuckMe App",
+     "say": [
+      "Do not start your next mission until you watch this.",
+      "Your first step is opening the BuckMe app on your phone.",
+      "This is your primary way to manage finances and deposit physical cash.",
+      "Use the ATM finder feature to locate nearby machines for your deposits."
+     ],
+     "record": "Open the in-game phone menu, navigate to the BuckMe app, and highlight the ATM finder feature.",
+     "at": 24
+    },
+    {
+     "kind": "tip",
+     "n": 2,
+     "title": "Joint Savings Account",
+     "say": [
+      "Now that your cash is safe, tip number two is about the future.",
+      "Inside BuckMe, you can contribute to the Family Savings account for Jason and Lucia.",
+      "Depositing money here is permanent and cannot be withdrawn later.",
+      "However, hitting financial milestones earns you interest bonuses to reach your goals faster."
+     ],
+     "record": "Navigate to the Family Savings tab in the BuckMe app and show the transfer process.",
+     "at": 45
+    },
+    {
+     "kind": "tip",
+     "n": 3,
+     "title": "Complete Story Missions",
+     "say": [
+      "Speaking of growing your wealth, number three is the most reliable method.",
+      "Missions are the core way to earn substantial amounts of money in Leonida.",
+      "Always prioritize main story jobs over random activities if you need quick funds.",
+      "It is the most consistent path to building your bank account early on."
+     ],
+     "record": "Show the mission start icon on the map and then a quick cut of a successful mission completion screen.",
+     "at": 68
+    },
+    {
+     "kind": "tip",
+     "n": 4,
+     "title": "Work for Brian",
+     "say": [
+      "Since you are working for cash, number four involves Brian Heder.",
+      "Jason can work for Brian at the marina in the Leonida Keys.",
+      "This involves drug trafficking and collecting money owed by his various associates.",
+      "Living rent-free in his properties is a great way to save your own cash."
+     ],
+     "record": "Show Jason at the marina talking to Brian Heder and then driving a boat to a delivery point.",
+     "at": 92
+    },
+    {
+     "kind": "tip",
+     "n": 5,
+     "title": "The Biggest Mistake",
+     "say": [
+      "The biggest mistake you can make is not subscribing. Nah, I am kidding - but subscribe anyway, this channel covers everything GTA 6.",
+      "Number five is about your spending habits while you are broke.",
+      "Avoid unnecessary purchases early in the game before you have a steady income.",
+      "Keep your checking account healthy to handle transactions exceeding one thousand dollars."
+     ],
+     "record": "Show the character walking past a clothing store or weapon shop without entering.",
+     "at": 115
+    },
+    {
+     "kind": "tip",
+     "n": 6,
+     "title": "Avoid Being Broke",
+     "say": [
+      "Now that you know how to save, number six is avoiding the Buckin Broke status.",
+      "If you do not transfer money to your savings, your level stays low.",
+      "Keep your contributions consistent to avoid the negative labels in the app.",
+      "Higher savings levels can even influence interactions between Jason and Lucia."
+     ],
+     "record": "Show the BuckMe app interface displaying the user's current savings status.",
+     "at": 141
+    },
+    {
+     "kind": "tip",
+     "n": 7,
+     "title": "Most Important Tip",
+     "say": [
+      "Finally, number seven is the most important secret for your success.",
+      "Contribute to Family Savings as often as you can to unlock those interest bonuses.",
+      "This balance actually affects the outcome of the story and your shared future.",
+      "Manage your digital funds wisely to ensure you make it out of Leonida alive."
+     ],
+     "record": "Show the final balance screen of the Family Savings account after a large deposit.",
+     "at": 165
+    },
+    {
+     "kind": "outro",
+     "n": 0,
+     "title": "Stay Tuned",
+     "say": [
+      "That is how you master the economy of Leonida.",
+      "Good luck out there, and subscribe for more GTA 6 guides."
+     ],
+     "record": "The character walks into the sunset in Vice City, looking out over the water.",
+     "at": 189
+    }
+   ],
+   "tips": 7,
+   "words": 429,
+   "minutes": 3.3,
+   "sources": [
+    {
+     "title": "Money",
+     "url": "https://gta.fandom.com/wiki/Money"
+    },
+    {
+     "title": "BuckMe",
+     "url": "https://gta.fandom.com/wiki/BuckMe"
+    },
+    {
+     "title": "Grand Theft Auto VI",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI"
+    },
+    {
+     "title": "Main Page",
+     "url": "https://gta.fandom.com/wiki/Main_Page"
+    },
+    {
+     "title": "Grand Theft Auto Online",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_Online"
+    },
+    {
+     "title": "Robberies",
+     "url": "https://gta.fandom.com/wiki/Robberies"
+    }
+   ]
+  },
+  {
+   "id": "s202611292108",
+   "made": "2026-11-29T21:08:09Z",
+   "game": "GTA 6",
+   "topic": "money",
+   "title": "7 WAYS to get RICH fast in GTA 6 (TIPS AND TRICKS)",
+   "thumbnail": {
+    "text": "GET RICH FAST",
+    "shot": "The player character opening the BuckMe app on their smartphone with a high balance visible."
+   },
+   "description": "Stop playing GTA 6 until you know these money secrets...\n\nTimestamps:\n0:00 Intro\n0:28 Tip #1 - Use your BuckMe app\n0:49 Tip #2 - Deposit cash at ATMs\n1:09 Tip #3 - The Family Savings account\n1:31 Tip #4 - Aim for interest bonuses\n1:57 Tip #5 - Check your BuckMe level\n2:19 Tip #6 - The most important tip\n2:38 Outro",
+   "tags": [
+    "GTA 6",
+    "GTA VI",
+    "Money Guide",
+    "BuckMe",
+    "Tips and Tricks",
+    "Leonida"
+   ],
+   "parts": [
+    {
+     "kind": "intro",
+     "n": 0,
+     "title": "Stop playing right now",
+     "say": [
+      "Stop playing GTA 6 until you know these money secrets.",
+      "Money in Leonida is different this time and you need to manage it correctly or you will fall behind.",
+      "I am going through seven tips I wish I knew before starting my run.",
+      "We are starting with the basics and going all the way to the most important life-saving mechanic in the game."
+     ],
+     "record": "A montage of the player character looking at their phone and walking through the streets of Vice City.",
+     "at": 0
+    },
+    {
+     "kind": "tip",
+     "n": 1,
+     "title": "Use your BuckMe app",
+     "say": [
+      "Now that your money is sorted, tip number one is to use the BuckMe app.",
+      "This digital banking app on your phone lets you manage finances without visiting a physical bank.",
+      "It is essential for storing your cash safely and making larger electronic purchases."
+     ],
+     "record": "Open the in-game phone menu and select the BuckMe app icon to show the interface.",
+     "at": 28
+    },
+    {
+     "kind": "tip",
+     "n": 2,
+     "title": "Deposit cash at ATMs",
+     "say": [
+      "Now that your money is sorted, tip number two is to deposit your physical cash at ATMs.",
+      "You can find these machines scattered all over Leonida.",
+      "Keeping your money in your checking account allows you to make purchases exceeding one thousand dollars."
+     ],
+     "record": "Walk up to an ATM on the street and interact with it to deposit physical cash.",
+     "at": 49
+    },
+    {
+     "kind": "tip",
+     "n": 3,
+     "title": "The Family Savings account",
+     "say": [
+      "Now that your money is sorted, tip number three is to use the Family Savings account.",
+      "You can contribute money toward a shared future for Jason and Lucia using the Buck Yourself option.",
+      "Just remember, money deposited here is permanently locked and cannot be withdrawn or spent."
+     ],
+     "record": "Navigate to the Family Savings section within the BuckMe app and select the transfer option.",
+     "at": 69
+    },
+    {
+     "kind": "tip",
+     "n": 4,
+     "title": "Aim for interest bonuses",
+     "say": [
+      "Now that your money is sorted, tip number four is to aim for those interest bonuses.",
+      "The biggest mistake you can make is not subscribing. Nah, I am kidding - but subscribe anyway, this channel covers everything GTA 6.",
+      "If you meet your savings targets in the family account, you receive bonuses to help reach future goals."
+     ],
+     "record": "Show the screen inside the BuckMe app that displays the savings milestones and interest progress.",
+     "at": 91
+    },
+    {
+     "kind": "tip",
+     "n": 5,
+     "title": "Check your BuckMe level",
+     "say": [
+      "Now that your money is sorted, tip number five is to watch your BuckMe level.",
+      "If you do not transfer money often or only send tiny amounts, your status drops to Buckin Broke.",
+      "Keep your savings consistent to maintain a better financial standing in the game."
+     ],
+     "record": "Show the profile page in the BuckMe app where the account status is displayed.",
+     "at": 117
+    },
+    {
+     "kind": "tip",
+     "n": 6,
+     "title": "The most important tip",
+     "say": [
+      "Now that your money is sorted, tip number six is the most important one.",
+      "Your accumulated savings balance can actually influence interactions between Jason and Lucia.",
+      "It might even change the outcome of your story, so keep that savings account growing."
+     ],
+     "record": "A cinematic shot of Jason and Lucia talking, followed by a close-up of the growing savings balance on the phone screen.",
+     "at": 139
+    },
+    {
+     "kind": "outro",
+     "n": 0,
+     "title": "Thanks for watching",
+     "say": [
+      "That is all for now, but keep building that stash.",
+      "Subscribe for more GTA 6 guides."
+     ],
+     "record": "The player character walking into the sunset in Vice City.",
+     "at": 158
+    }
+   ],
+   "tips": 6,
+   "words": 356,
+   "minutes": 2.8,
+   "sources": [
+    {
+     "title": "Money",
+     "url": "https://gta.fandom.com/wiki/Money"
+    },
+    {
+     "title": "BuckMe",
+     "url": "https://gta.fandom.com/wiki/BuckMe"
+    },
+    {
+     "title": "Grand Theft Auto VI",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI"
+    },
+    {
+     "title": "Main Page",
+     "url": "https://gta.fandom.com/wiki/Main_Page"
+    },
+    {
+     "title": "Grand Theft Auto Online",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_Online"
+    },
+    {
+     "title": "Robberies",
+     "url": "https://gta.fandom.com/wiki/Robberies"
+    }
+   ]
+  }
+ ]
+}
