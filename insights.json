@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T23:23:28Z",
+ "updated": "2026-12-12T01:28:26Z",
  "videos": 109,
  "v": 5,
  "findings": [
@@ -154,7 +154,7 @@
   "AVOID: emotion word = SHOCKED (0.68x views, 13 videos)"
  ],
  "weights": {
-  "formula": 0.07,
+  "formula": 0.069,
   "news": 0.069,
   "quote": 0.069,
   "question": 0.069,
@@ -202,7 +202,7 @@
   },
   {
    "hook": "Do you agree with Nick? 🤔",
-   "views": 1748
+   "views": 1756
   },
   {
    "hook": "xQc was SHOCKED saying GTA 6 is a 7.8 without Verya on PC",
