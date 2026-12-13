@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T14:10:59Z",
+ "updated": "2026-12-13T16:13:11Z",
  "videos": 109,
  "v": 5,
  "findings": [
@@ -100,16 +100,16 @@
    "n": 34
   },
   {
+   "feature": "hook style",
+   "value": "formula",
+   "x": 0.51,
+   "n": 19
+  },
+  {
    "feature": "streamer",
    "value": "Kai",
    "x": 1.93,
    "n": 3
-  },
-  {
-   "feature": "hook style",
-   "value": "formula",
-   "x": 0.52,
-   "n": 19
   },
   {
    "feature": "style:box",
@@ -202,7 +202,7 @@
   },
   {
    "hook": "Do you agree with Nick? 🤔",
-   "views": 1856
+   "views": 1858
   },
   {
    "hook": "xQc was SHOCKED saying GTA 6 is a 7.8 without Verya on PC",
