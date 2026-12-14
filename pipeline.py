@@ -2066,7 +2066,14 @@ def view_check(video: Path, lay: str, info: dict | None) -> tuple[bool, str]:
     cap.release()
     if not frames:
         return False, "the video won't open"
-    if max(float(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY).mean()) for f in frames) < 22:
+    def _lum(f):   # Dec 14: in Full screen (cinematic edits) the black bars above / below the stream are the look -
+        g_ = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)   # judge only the picture band, else a normal stream reads as "black"
+        if lay == "full":
+            rows = g_.mean(axis=1) >= 8
+            if rows.mean() >= 0.2:
+                return float(g_[rows].mean())
+        return float(g_.mean())
+    if max(_lum(f) for f in frames) < 22:
         probs.append("the picture is black / too dark")
     elif lay != "full":   # Nov 25: a dead black band (an empty gap in the layout) anywhere on screen, in most frames
                          # (Nov 30: not in Full screen - the black bars above / below the stream ARE the look)
@@ -3456,6 +3463,22 @@ def main() -> None:
                 n += 1
         if n:
             log(f"your clips: {n} re-made plain (no AI caption, no follow pop-up)")
+    if st.get("dark_recheck_v", 0) < 1:   # one time (Dec 14): Full screen clips held back as "too dark" only because
+        st["dark_recheck_v"] = 1         # of their black bars get the fixed check again
+        n = 0
+        for cid0, c0 in clips.items():
+            f0 = VID / f"{cid0}_final.mp4"
+            lay0 = c0.get("layout_used") or c0.get("layout") or "split"
+            if c0["status"] == "new" and lay0 == "full" and "too dark" in (c0.get("view_why") or "") and f0.exists():
+                try:
+                    ok0, why0 = view_check(f0, lay0, None)
+                    if "too dark" not in why0:
+                        c0["view_ok"], c0["view_why"] = (not why0), why0
+                        n += 1
+                except Exception as e:  # noqa: BLE001
+                    log(f"re-check {cid0}: {e}")
+        if n:
+            log(f"view check: {n} Full screen clips no longer held back as too dark")
     if st.get("band_recheck_v", 0) < 2:   # one time (Nov 25): black-band check only looks where people can see
         st["band_recheck_v"] = 2         # (v2 Nov 30: Full screen clips are never held back for their black bars)
         n = 0
