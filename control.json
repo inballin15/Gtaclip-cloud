@@ -70,18 +70,18 @@
  "yt_channel": "UCtxm_iDQ0Y7baG2mwrGGcSg",
  "yt_check": "failed: HTTP Error 503: Service Unavailable",
  "tt_check": "ok",
- "manual_check": "2026-12-15T05:56:56Z",
- "stats_at": "2026-12-15T00:03:54Z",
+ "manual_check": "2026-12-15T06:07:59Z",
+ "stats_at": "2026-12-15T06:07:59Z",
  "buffer_wait": "",
  "buffer_off": false,
  "budget": {
   "day": "2026-12-15",
-  "used": 0,
+  "used": 1,
   "cap": 145,
   "slots": 3,
-  "remain30": 565,
+  "remain30": 564,
   "reset30": "2026-12-18T22:03:15Z",
-  "remain24": 596
+  "remain24": 599
  },
  "yt_verified_v": 1,
  "you_post": [
