@@ -68,9 +68,9 @@
   "ZanyMistySandstormTriHard-vwje4dB6O6NlJsMD"
  ],
  "yt_channel": "UCtxm_iDQ0Y7baG2mwrGGcSg",
- "yt_check": "ok",
+ "yt_check": "failed: HTTP Error 503: Service Unavailable",
  "tt_check": "ok",
- "manual_check": "2026-12-15T04:26:36Z",
+ "manual_check": "2026-12-15T04:36:44Z",
  "stats_at": "2026-12-15T00:03:54Z",
  "buffer_wait": "",
  "buffer_off": false,
