@@ -405,7 +405,7 @@
    }
   ]
  },
- "updated": "2026-12-16T08:31:46Z",
+ "updated": "2026-12-16T08:36:33Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -4916,10 +4916,6 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-12-16T08:31:46Z",
- "log": [
-  "[08:31:49Z] couldn't read dashboard requests (503)",
-  "[08:31:51Z] couldn't read dashboard requests (503)",
-  "[08:31:53Z] couldn't read dashboard requests (503)"
- ]
+ "stats_updated": "2026-12-16T08:36:33Z",
+ "log": []
 }
