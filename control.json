@@ -70,7 +70,7 @@
  "yt_channel": "UCtxm_iDQ0Y7baG2mwrGGcSg",
  "yt_check": "ok",
  "tt_check": "failed: HTTP Error 429: Too Many Requests",
- "manual_check": "2026-12-17T08:19:09Z",
+ "manual_check": "2026-12-17T08:34:19Z",
  "stats_at": "2026-12-17T06:28:10Z",
  "buffer_wait": "",
  "buffer_off": false,
