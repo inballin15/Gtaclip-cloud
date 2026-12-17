@@ -405,7 +405,7 @@
    }
   ]
  },
- "updated": "2026-12-17T06:58:24Z",
+ "updated": "2026-12-17T07:03:34Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -1396,7 +1396,7 @@
    "streamer": "xQc"
   }
  ],
- "videos_checked": "2026-12-17T06:53:18Z",
+ "videos_checked": "2026-12-17T07:03:34Z",
  "buffer_ok": true,
  "buffer_error": "",
  "buffer_off": false,
@@ -1437,9 +1437,9 @@
  "ai_off": false,
  "follow_voice": "am_puck",
  "channel_check": {
-  "at": "2026-12-17T06:53:18Z",
+  "at": "2026-12-17T07:03:34Z",
   "youtube": "failed: HTTP Error 503: Service Unavailable",
-  "tiktok": "ok"
+  "tiktok": "failed: HTTP Error 429: Too Many Requests"
  },
  "errors": [
   {
@@ -4916,6 +4916,6 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-12-17T06:58:24Z",
+ "stats_updated": "2026-12-17T07:03:34Z",
  "log": []
 }
