@@ -68,9 +68,9 @@
   "ZanyMistySandstormTriHard-vwje4dB6O6NlJsMD"
  ],
  "yt_channel": "UCtxm_iDQ0Y7baG2mwrGGcSg",
- "yt_check": "ok",
- "tt_check": "failed: HTTP Error 429: Too Many Requests",
- "manual_check": "2026-12-17T04:36:31Z",
+ "yt_check": "failed: HTTP Error 503: Service Unavailable",
+ "tt_check": "ok",
+ "manual_check": "2026-12-17T04:46:50Z",
  "stats_at": "2026-12-17T00:24:28Z",
  "buffer_wait": "",
  "buffer_off": false,
