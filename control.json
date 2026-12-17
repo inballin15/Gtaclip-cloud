@@ -71,17 +71,17 @@
  "yt_check": "ok",
  "tt_check": "ok",
  "manual_check": "2026-12-17T12:25:52Z",
- "stats_at": "2026-12-17T06:28:10Z",
+ "stats_at": "2026-12-17T12:34:29Z",
  "buffer_wait": "",
  "buffer_off": false,
  "budget": {
   "day": "2026-12-17",
-  "used": 1,
+  "used": 2,
   "cap": 200,
   "slots": 3,
-  "remain30": 556,
-  "reset30": "2026-12-18T22:03:15Z",
-  "remain24": 599
+  "remain30": 555,
+  "reset30": "2026-12-18T22:03:16Z",
+  "remain24": 598
  },
  "yt_verified_v": 1,
  "you_post": [
