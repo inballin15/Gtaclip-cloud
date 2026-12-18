@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T02:45:43Z",
+ "updated": "2026-12-18T04:46:04Z",
  "videos": 109,
  "v": 5,
  "findings": [
@@ -16,16 +16,16 @@
    "n": 3
   },
   {
+   "feature": "hook style",
+   "value": "quote",
+   "x": 0.12,
+   "n": 5
+  },
+  {
    "feature": "hook length",
    "value": "long (90+)",
    "x": 0.13,
    "n": 4
-  },
-  {
-   "feature": "hook style",
-   "value": "quote",
-   "x": 0.13,
-   "n": 5
   },
   {
    "feature": "streamer",
