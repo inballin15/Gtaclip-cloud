@@ -1,6 +1,6 @@
 {
  "insights": {
-  "updated": "2026-12-18T19:02:19Z",
+  "updated": "2026-12-18T21:02:59Z",
   "videos": 109,
   "v": 5,
   "findings": [
@@ -13,7 +13,7 @@
    {
     "feature": "streamer",
     "value": "xQc",
-    "x": 9.38,
+    "x": 9.4,
     "n": 3
    },
    {
@@ -207,7 +207,7 @@
    },
    {
     "hook": "xQc was SHOCKED saying GTA 6 is a 7.8 without Verya on PC",
-    "views": 1519
+    "views": 1526
    },
    {
     "hook": "No swear words tho",
@@ -405,7 +405,7 @@
    }
   ]
  },
- "updated": "2026-12-18T20:58:53Z",
+ "updated": "2026-12-18T21:02:59Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -4916,6 +4916,8 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-12-18T20:58:53Z",
- "log": []
+ "stats_updated": "2026-12-18T21:02:59Z",
+ "log": [
+  "[21:02:59Z] hook learner: 109 videos, 3 lessons"
+ ]
 }
