@@ -405,7 +405,7 @@
    }
   ]
  },
- "updated": "2026-12-18T04:55:06Z",
+ "updated": "2026-12-18T05:01:30Z",
  "paused": true,
  "switched_at": "2026-11-30T18:26:05Z",
  "postnow": [],
@@ -1408,8 +1408,8 @@
  "yt_per_day": 2,
  "submitted": {},
  "budget": {
-  "day": "2026-12-17",
-  "used": 4,
+  "day": "2026-12-18",
+  "used": 0,
   "cap": 200,
   "slots": 3,
   "remain30": 553,
@@ -4916,6 +4916,6 @@
    "saves": 0
   }
  ],
- "stats_updated": "2026-12-18T04:55:06Z",
+ "stats_updated": "2026-12-18T05:01:30Z",
  "log": []
 }
